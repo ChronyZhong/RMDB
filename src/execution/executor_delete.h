@@ -37,6 +37,34 @@ class DeleteExecutor : public AbstractExecutor {
     }
 
     std::unique_ptr<RmRecord> Next() override {
+        // 遍历需要删除的所有记录
+        for (auto &rid : rids_) {
+            // 获取要删除的记录
+            std::unique_ptr<RmRecord> record = fh_->get_record(rid, context_);
+            
+            // 删除记录前，需要更新相关索引
+            // 遍历表的所有索引
+            for (size_t i = 0; i < tab_.indexes.size(); ++i) {
+                auto &index = tab_.indexes[i];
+                auto ih = sm_manager_->ihs_.at(sm_manager_->get_ix_manager()->get_index_name(tab_name_, index.cols)).get();
+                
+                // 构建索引键值
+                char key[index.col_tot_len];
+                int offset = 0;
+                for (size_t j = 0; j < index.col_num; ++j) {
+                    memcpy(key + offset, record->data + index.cols[j].offset, index.cols[j].len);
+                    offset += index.cols[j].len;
+                }
+                
+                // 从索引中删除键值对
+                ih->delete_entry(key, context_->txn_);  // 只使用key和事务参数
+            }
+            
+            // 删除记录
+            fh_->delete_record(rid, context_);
+        }
+        
+        // 删除操作完成后返回nullptr
         return nullptr;
     }
 

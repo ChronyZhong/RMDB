@@ -10,13 +10,14 @@ See the Mulan PSL v2 for more details. */
 
 #include "execution_manager.h"
 
-#include "executor_delete.h"
-#include "executor_index_scan.h"
-#include "executor_insert.h"
-#include "executor_nestedloop_join.h"
-#include "executor_projection.h"
-#include "executor_seq_scan.h"
-#include "executor_update.h"
+// 从包含的头文件可以看出系统实现了以下算子：
+#include "executor_delete.h"       // 删除算子 - 用于删除表中的记录
+#include "executor_index_scan.h"   // 索引扫描算子 - 通过索引查找记录
+#include "executor_insert.h"       // 插入算子 - 向表中插入新记录
+#include "executor_nestedloop_join.h" // 嵌套循环连接算子 - 用于表连接操作
+#include "executor_projection.h"   // 投影算子 - 只选择部分列
+#include "executor_seq_scan.h"     // 顺序扫描算子 - 顺序读取表中所有记录
+#include "executor_update.h"       // 更新算子 - 修改表中的记录
 #include "index/ix.h"
 #include "record_printer.h"
 

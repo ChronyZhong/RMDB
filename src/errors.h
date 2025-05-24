@@ -93,6 +93,12 @@ class DatabaseExistsError : public RMDBError {
     DatabaseExistsError(const std::string &db_name) : RMDBError("Database already exists: " + db_name) {}
 };
 
+class DatabaseNotOpenError : public RMDBError
+{
+public:
+    DatabaseNotOpenError(const std::string &db_name) : RMDBError("Database not open: " + db_name) {}
+};
+
 class TableNotFoundError : public RMDBError {
    public:
     TableNotFoundError(const std::string &tab_name) : RMDBError("Table not found: " + tab_name) {}
@@ -129,6 +135,20 @@ class IndexExistsError : public RMDBError {
             _msg += col_names[i];
         }
         _msg += ")";
+    }
+};
+
+class NonUniqueIndexError : public RMDBError {
+   public:
+    NonUniqueIndexError(const std::string &tab_name, const std::vector<std::string> &index_names) {
+        _msg += "Non-unique index error: ";
+        if (!tab_name.empty()) {
+            _msg += tab_name + ".";
+        }
+        for(size_t i = 0; i < index_names.size(); ++i) {
+            if(i > 0) _msg += ", ";
+            _msg += index_names[i];
+        }
     }
 };
 
