@@ -45,7 +45,7 @@ void SmManager::create_db(const std::string& db_name) {
     if (chdir(db_name.c_str()) < 0) {  // 进入名为db_name的目录
         throw UnixError();
     }
-    //创建系统目录
+    //创建和初始化数据库的元数据对象
     DbMeta *new_db = new DbMeta();
     new_db->name_ = db_name;
 
