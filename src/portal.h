@@ -23,6 +23,7 @@ See the Mulan PSL v2 for more details. */
 #include "execution/executor_insert.h"
 #include "execution/executor_delete.h"
 #include "execution/execution_sort.h"
+#include "execution/executor_aggregate.h"
 #include "common/common.h"
 
 typedef enum portalTag{
@@ -173,8 +174,59 @@ class Portal
                                 std::move(right), std::move(x->conds_));
             return join;
         } else if(auto x = std::dynamic_pointer_cast<SortPlan>(plan)) {
-            return std::make_unique<SortExecutor>(convert_plan_executor(x->subplan_, context), 
-                                            x->sel_col_, x->is_desc_);
+            // 支持LIMIT的SortExecutor创建
+            if (x->has_limit_) {
+                std::vector<SortKey> keys = {SortKey{x->sel_col_, x->is_desc_}};
+                return std::make_unique<SortExecutor>(convert_plan_executor(x->subplan_, context), 
+                                                     keys, x->limit_count_);
+            } else {
+                return std::make_unique<SortExecutor>(convert_plan_executor(x->subplan_, context), 
+                                                     x->sel_col_, x->is_desc_);
+            }
+        } else if(auto x = std::dynamic_pointer_cast<AggregatePlan>(plan)) {
+            // 创建聚合执行器
+            // 转换分组列
+            std::vector<TabCol> group_by_cols = x->group_bys_;
+            
+            // 转换聚合表达式 - 改进表达式创建逻辑
+            std::vector<std::shared_ptr<ast::BoundExpr>> agg_exprs;
+            for (size_t i = 0; i < x->sel_cols_.size(); ++i) {
+                auto bound_expr = std::make_shared<ast::BoundExpr>(
+                    std::make_shared<ast::Col>(x->sel_cols_[i].tab_name, x->sel_cols_[i].col_name),
+                    i < x->agg_types_.size() ? x->agg_types_[i] : AGG_COL
+                );
+                
+                // 设置别名（如果需要）
+                if (bound_expr->type != AGG_COL) {
+                    std::string func_name;
+                    switch (bound_expr->type) {
+                        case AGG_COUNT: func_name = "COUNT"; break;
+                        case AGG_SUM: func_name = "SUM"; break;
+                        case AGG_AVG: func_name = "AVG"; break;
+                        case AGG_MAX: func_name = "MAX"; break;
+                        case AGG_MIN: func_name = "MIN"; break;
+                        default: func_name = "UNKNOWN"; break;
+                    }
+                    
+                    if (bound_expr->col && !bound_expr->col->col_name.empty()) {
+                        bound_expr->alias = func_name + "(" + bound_expr->col->col_name + ")";
+                    } else {
+                        bound_expr->alias = func_name + "(*)";
+                    }
+                }
+                
+                agg_exprs.push_back(bound_expr);
+            }
+            
+            // 转换HAVING条件
+            std::vector<Condition> having_conds = x->havings_;
+            
+            return std::make_unique<AggregateExecutor>(
+                convert_plan_executor(x->subplan_, context),
+                group_by_cols,
+                agg_exprs,
+                having_conds
+            );
         }
         return nullptr;
     }

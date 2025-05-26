@@ -15,11 +15,14 @@ See the Mulan PSL v2 for more details. */
 #include <memory>
 #include <string>
 #include <vector>
+#include <unordered_map>
 #include "parser/ast.h"
 
 #include "parser/parser.h"
+#include "common/common.h"
 
-typedef enum PlanTag{
+typedef enum PlanTag
+{
     T_Invalid = 1,
     T_Help,
     T_ShowTable,
@@ -40,9 +43,10 @@ typedef enum PlanTag{
     T_SeqScan,
     T_IndexScan,
     T_NestLoop,
-    T_SortMerge,    // sort merge join
+    T_SortMerge, // sort merge join
     T_Sort,
-    T_Projection
+    T_Projection,
+    T_Aggregate
 } PlanTag;
 
 // 查询执行计划
@@ -119,19 +123,60 @@ class ProjectionPlan : public Plan
 class SortPlan : public Plan
 {
     public:
+        // 保持原有构造函数，向后兼容
         SortPlan(PlanTag tag, std::shared_ptr<Plan> subplan, TabCol sel_col, bool is_desc)
         {
             Plan::tag = tag;
             subplan_ = std::move(subplan);
             sel_col_ = sel_col;
             is_desc_ = is_desc;
+            has_limit_ = false;
+            limit_count_ = 0;
         }
+        
+        // 新增LIMIT支持的构造函数
+        SortPlan(PlanTag tag, std::shared_ptr<Plan> subplan, TabCol sel_col, bool is_desc, size_t limit)
+        {
+            Plan::tag = tag;
+            subplan_ = std::move(subplan);
+            sel_col_ = sel_col;
+            is_desc_ = is_desc;
+            has_limit_ = true;
+            limit_count_ = limit;
+        }
+        
         ~SortPlan(){}
+        
         std::shared_ptr<Plan> subplan_;
         TabCol sel_col_;
         bool is_desc_;
-        
+        bool has_limit_;
+        size_t limit_count_;
 };
+
+class AggregatePlan : public Plan {
+public:
+    AggregatePlan(PlanTag tag, std::shared_ptr<Plan> subplan, std::vector<TabCol> sel_cols,
+                  std::vector<AggType> agg_types,
+                  std::vector<TabCol> group_bys, std::vector<Condition> havings) : subplan_(std::move(subplan)),
+                                                                                   sel_cols_(std::move(sel_cols)), agg_types_(std::move(agg_types)),
+                                                                                   group_bys_(std::move(group_bys)), havings_(std::move(havings))
+    {
+        Plan::tag = tag;
+    }
+
+    ~AggregatePlan()
+    {
+    }
+
+    std::shared_ptr<Plan> subplan_;
+    std::vector<TabCol> sel_cols_;
+    std::vector<AggType> agg_types_;
+
+    std::vector<TabCol> group_bys_;
+    std::vector<Condition> havings_;
+};
+
 
 // dml语句，包括insert; delete; update; select语句　
 class DMLPlan : public Plan

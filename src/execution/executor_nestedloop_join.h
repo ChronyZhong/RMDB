@@ -192,9 +192,18 @@ private:
                   const std::vector<ColMeta> &rec_cols) {
         // 左边必然为列值
         const auto &lhs_col_meta = get_col(rec_cols, cond.lhs_col);
-        const char *lhs_data = lhs_rec->data + lhs_col_meta->offset;
+        const char *lhs_data;
         const char *rhs_data;
         ColType rhs_type;
+
+        // 确定左值数据位置 - 根据列所属表决定从哪个记录中取数据
+        if (lhs_col_meta->offset < left_->tupleLen()) {
+            // 左表列
+            lhs_data = lhs_rec->data + lhs_col_meta->offset;
+        } else {
+            // 右表列，需要从右表记录中获取，并调整偏移量
+            lhs_data = rhs_rec->data + (lhs_col_meta->offset - left_->tupleLen());
+        }
 
         // 提取右值的数据和类型
         if (cond.is_rhs_val) {
@@ -205,8 +214,15 @@ private:
             // 列值
             const auto &rhs_col_meta = get_col(rec_cols, cond.rhs_col);
             rhs_type = rhs_col_meta->type;
-            // 对右表记录的偏移量处理，减去左表长度以得到正确的位置
-            rhs_data = rhs_rec->data + rhs_col_meta->offset - left_->tupleLen();
+            
+            // 根据右侧列所属表决定数据位置
+            if (rhs_col_meta->offset < left_->tupleLen()) {
+                // 左表列
+                rhs_data = lhs_rec->data + rhs_col_meta->offset;
+            } else {
+                // 右表列
+                rhs_data = rhs_rec->data + (rhs_col_meta->offset - left_->tupleLen());
+            }
         }
 
         // 类型检查
