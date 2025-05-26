@@ -32,8 +32,8 @@ std::shared_ptr<Query> Analyze::do_analyze(std::shared_ptr<ast::TreeNode> parse)
             }
         }
         // 处理target list，再target list中添加上表名，例如 a.id
-        for (auto &sv_sel_col : x->cols) {
-            TabCol sel_col = {.tab_name = sv_sel_col->tab_name, .col_name = sv_sel_col->col_name};
+        for (auto &sv_sel_col : x->select_list) {
+            TabCol sel_col = {.tab_name = sv_sel_col->col->tab_name, .col_name = sv_sel_col->col->col_name};
             query->cols.push_back(sel_col);
         }
         
