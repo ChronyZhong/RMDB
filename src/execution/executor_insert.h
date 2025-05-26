@@ -43,11 +43,22 @@ class InsertExecutor : public AbstractExecutor {
         for (size_t i = 0; i < values_.size(); i++) {
             auto &col = tab_.cols[i];
             auto &val = values_[i];
+            
+            // 类型兼容性检查和转换
             if (col.type != val.type) {
-                throw IncompatibleTypeError(coltype2str(col.type), coltype2str(val.type));
+                // 允许 INT 到 FLOAT 的隐式转换
+                if (col.type == TYPE_FLOAT && val.type == TYPE_INT) {
+                    Value float_val;
+                    float_val.set_float(static_cast<float>(val.int_val));
+                    float_val.init_raw(col.len);
+                    memcpy(rec.data + col.offset, float_val.raw->data, col.len);
+                } else {
+                    throw IncompatibleTypeError(coltype2str(col.type), coltype2str(val.type));
+                }
+            } else {
+                val.init_raw(col.len);
+                memcpy(rec.data + col.offset, val.raw->data, col.len);
             }
-            val.init_raw(col.len);
-            memcpy(rec.data + col.offset, val.raw->data, col.len);
         }
         // Insert into record file
         rid_ = fh_->insert_record(rec.data, context_);

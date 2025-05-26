@@ -52,6 +52,26 @@ struct Value {
         type = TYPE_STRING;
         str_val = std::move(str_val_);
     }
+    
+    // 添加类型转换方法
+    Value convert_to_float() const {
+        if (type == TYPE_INT) {
+            Value float_val;
+            float_val.set_float(static_cast<float>(int_val));
+            return float_val;
+        } else if (type == TYPE_FLOAT) {
+            return *this;  // 已经是浮点数
+        } else {
+            throw IncompatibleTypeError(coltype2str(type), "FLOAT");
+        }
+    }
+    
+    // 检查是否可以转换为指定类型
+    bool can_convert_to(ColType target_type) const {
+        if (type == target_type) return true;
+        if (type == TYPE_INT && target_type == TYPE_FLOAT) return true;
+        return false;
+    }
 
     void init_raw(int len) {
         assert(raw == nullptr);

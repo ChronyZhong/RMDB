@@ -98,8 +98,41 @@ std::shared_ptr<Query> Analyze::do_analyze(std::shared_ptr<ast::TreeNode> parse)
         check_clause({x->tab_name}, query->conds);        
     } else if (auto x = std::dynamic_pointer_cast<ast::InsertStmt>(parse)) {
         // 处理insert 的values值
-        for (auto &sv_val : x->vals) {
-            query->values.push_back(convert_sv_value(sv_val));
+        query->tables = {x->tab_name};
+        
+        // 检查表是否存在
+        if (!sm_manager_->db_.is_table(x->tab_name)) {
+            throw TableNotFoundError(x->tab_name);
+        }
+        
+        // 获取表元数据
+        TabMeta &tab = sm_manager_->db_.get_table(x->tab_name);
+        
+        // 检查值的数量是否匹配
+        if (x->vals.size() != tab.cols.size()) {
+            throw InvalidValueCountError();
+        }
+        
+        // 处理每个值并进行类型检查/转换
+        for (size_t i = 0; i < x->vals.size(); i++) {
+            auto &sv_val = x->vals[i];
+            auto &col = tab.cols[i];
+            
+            Value val = convert_sv_value(sv_val);
+            
+            // 类型兼容性检查和转换
+            if (col.type != val.type) {
+                // 允许 INT 到 FLOAT 的隐式转换
+                if (col.type == TYPE_FLOAT && val.type == TYPE_INT) {
+                    Value float_val;
+                    float_val.set_float(static_cast<float>(val.int_val));
+                    query->values.push_back(float_val);
+                } else {
+                    throw IncompatibleTypeError(coltype2str(col.type), coltype2str(val.type));
+                }
+            } else {
+                query->values.push_back(val);
+            }
         }
     } else {
         // do nothing
