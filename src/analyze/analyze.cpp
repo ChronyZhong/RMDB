@@ -75,16 +75,24 @@ std::shared_ptr<Query> Analyze::do_analyze(std::shared_ptr<ast::TreeNode> parse)
             // 正确使用SetClause的结构：col_name和val
             TabCol tab_col = {.tab_name = x->tab_name, .col_name = sv_set_clause->col_name};
             set_clause.lhs = check_column(all_cols, tab_col);  // 推断表名
-            set_clause.rhs = convert_sv_value(sv_set_clause->val);
-
-            // 类型检查
+            set_clause.rhs = convert_sv_value(sv_set_clause->val);            // 类型检查和转换
             TabMeta &tab = sm_manager_->db_.get_table(set_clause.lhs.tab_name);
             auto col = tab.get_col(set_clause.lhs.col_name);
-            set_clause.rhs.init_raw(col->len);
-            if (col->type != set_clause.rhs.type)
-            {
-                throw IncompatibleTypeError(coltype2str(col->type), coltype2str(set_clause.rhs.type));
+            
+            // 允许 INT 到 FLOAT 的隐式转换
+            if (col->type != set_clause.rhs.type) {
+                if (col->type == TYPE_FLOAT && set_clause.rhs.type == TYPE_INT) {
+                    // 进行 INT 到 FLOAT 的转换
+                    Value float_val;
+                    float_val.type = TYPE_FLOAT;
+                    float_val.float_val = static_cast<float>(set_clause.rhs.int_val);
+                    set_clause.rhs = float_val;
+                } else {
+                    throw IncompatibleTypeError(coltype2str(col->type), coltype2str(set_clause.rhs.type));
+                }
             }
+            
+            set_clause.rhs.init_raw(col->len);
 
             query->set_clauses.push_back(set_clause);
         }

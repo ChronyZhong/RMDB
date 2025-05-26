@@ -43,22 +43,29 @@ class UpdateExecutor : public AbstractExecutor {
             // 获取原始记录并创建副本用于索引处理
             std::unique_ptr<RmRecord> record = fh_->get_record(rid, context_);
             auto old_record = std::make_unique<RmRecord>(*record);
-            
-            // 根据set_clauses_更新记录内容
+              // 根据set_clauses_更新记录内容
             for (const auto &set_clause : set_clauses_) {
                 // 获取列信息
                 auto col = tab_.get_col(set_clause.lhs.col_name);
                 
-                // 确保数据类型匹配
+                // 类型兼容性检查和转换
                 if (col->type != set_clause.rhs.type) {
-                    throw IncompatibleTypeError(coltype2str(col->type), coltype2str(set_clause.rhs.type));
+                    // 允许 INT 到 FLOAT 的隐式转换
+                    if (col->type == TYPE_FLOAT && set_clause.rhs.type == TYPE_INT) {
+                        Value float_val;
+                        float_val.type = TYPE_FLOAT;
+                        float_val.float_val = static_cast<float>(set_clause.rhs.int_val);
+                        float_val.init_raw(col->len);
+                        memcpy(record->data + col->offset, float_val.raw->data, col->len);
+                    } else {
+                        throw IncompatibleTypeError(coltype2str(col->type), coltype2str(set_clause.rhs.type));
+                    }
+                } else {
+                    // 类型匹配，直接使用set_clause.rhs.raw->data修改记录
+                    memcpy(record->data + col->offset, set_clause.rhs.raw->data, col->len);
                 }
-                
-                // 直接使用set_clause.rhs.raw->data修改记录
-                memcpy(record->data + col->offset, set_clause.rhs.raw->data, col->len);
             }
-            
-            // 先检查索引的唯一性约束
+              // 先检查索引的唯一性约束
             for (size_t i = 0; i < tab_.indexes.size(); ++i) {
                 auto& index = tab_.indexes[i];
                 auto ih = sm_manager_->ihs_.at(sm_manager_->get_ix_manager()->get_index_name(tab_name_, index.cols)).get();
@@ -71,24 +78,25 @@ class UpdateExecutor : public AbstractExecutor {
                     offset += index.cols[j].len;
                 }
                 
-                // 检查唯一性 - 使用get_value替代is_unique
-                if (context_ != nullptr && context_->txn_ != nullptr) {
-                    std::vector<Rid> result;
-                    if (ih->get_value(key, &result, context_->txn_)) {
-                        // 如果找到了记录，检查是否是自己
-                        bool is_self = false;
-                        for (const auto& found_rid : result) {
-                            if (found_rid == rid) {
-                                is_self = true;
-                                break;
-                            }
+                // 检查唯一性约束
+                std::vector<Rid> result;
+                bool key_exists = ih->get_value(key, &result, context_->txn_);
+                
+                if (key_exists) {
+                    // 如果找到了记录，检查是否是当前记录自己
+                    bool is_self = false;
+                    for (const auto& found_rid : result) {
+                        if (found_rid == rid) {
+                            is_self = true;
+                            break;
                         }
-                        
-                        // 如果不是自己，说明键值已存在，违反唯一性约束
-                        if (!is_self) {
-                            delete[] key;
-                            throw NonUniqueIndexError("", {sm_manager_->get_ix_manager()->get_index_name(tab_name_, index.cols)});
-                        }
+                    }
+                    
+                    // 如果不是自己，说明键值已存在，违反唯一性约束
+                    if (!is_self) {
+                        delete[] key;
+                        std::string index_name = sm_manager_->get_ix_manager()->get_index_name(tab_name_, index.cols);
+                        throw NonUniqueIndexError(tab_name_, {index_name});
                     }
                 }
                 delete[] key;
