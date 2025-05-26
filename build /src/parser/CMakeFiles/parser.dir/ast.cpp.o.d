@@ -1,6 +1,6 @@
 src/parser/CMakeFiles/parser.dir/ast.cpp.o: \
- /home/zry/db2025/rmdb/src/parser/ast.cpp /usr/include/stdc-predef.h \
- /home/zry/db2025/rmdb/src/parser/ast.h /usr/include/c++/11/vector \
+ /home/zry/rmdb/src/parser/ast.cpp /usr/include/stdc-predef.h \
+ /home/zry/rmdb/src/parser/ast.h /usr/include/c++/11/vector \
  /usr/include/c++/11/bits/stl_algobase.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \

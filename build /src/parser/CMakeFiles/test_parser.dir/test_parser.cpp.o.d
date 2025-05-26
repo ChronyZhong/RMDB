@@ -1,6 +1,6 @@
 src/parser/CMakeFiles/test_parser.dir/test_parser.cpp.o: \
- /home/zry/db2025/rmdb/src/parser/test_parser.cpp \
- /usr/include/stdc-predef.h /usr/include/c++/11/cassert \
+ /home/zry/rmdb/src/parser/test_parser.cpp /usr/include/stdc-predef.h \
+ /usr/include/c++/11/cassert \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \
  /usr/include/features.h /usr/include/features-time64.h \
@@ -12,10 +12,9 @@ src/parser/CMakeFiles/test_parser.dir/test_parser.cpp.o: \
  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/cpu_defines.h \
  /usr/include/c++/11/pstl/pstl_config.h /usr/include/assert.h \
- /home/zry/db2025/rmdb/src/parser/parser.h \
- /home/zry/db2025/rmdb/src/parser/ast_printer.h \
- /home/zry/db2025/rmdb/src/parser/ast.h /usr/include/c++/11/vector \
- /usr/include/c++/11/bits/stl_algobase.h \
+ /home/zry/rmdb/src/parser/parser.h \
+ /home/zry/rmdb/src/parser/ast_printer.h /home/zry/rmdb/src/parser/ast.h \
+ /usr/include/c++/11/vector /usr/include/c++/11/bits/stl_algobase.h \
  /usr/include/c++/11/bits/functexcept.h \
  /usr/include/c++/11/bits/exception_defines.h \
  /usr/include/c++/11/bits/cpp_type_traits.h \
@@ -180,5 +179,4 @@ src/parser/CMakeFiles/test_parser.dir/test_parser.cpp.o: \
  /usr/include/c++/11/bits/stl_map.h \
  /usr/include/c++/11/bits/stl_multimap.h \
  /usr/include/c++/11/bits/erase_if.h \
- /home/zry/db2025/rmdb/src/parser/parser_defs.h \
- /home/zry/db2025/rmdb/src/defs.h
+ /home/zry/rmdb/src/parser/parser_defs.h /home/zry/rmdb/src/defs.h

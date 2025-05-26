@@ -1,6 +1,6 @@
 # CMake generated Testfile for 
-# Source directory: /home/zry/db2025/rmdb/src/record
-# Build directory: /home/zry/db2025/rmdb/build/src/record
+# Source directory: /home/zry/rmdb/src/record
+# Build directory: /home/zry/rmdb/build /src/record
 # 
 # This file includes the relevant testing commands required for 
 # testing this directory and lists subdirectories to be tested as well.

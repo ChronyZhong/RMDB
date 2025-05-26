@@ -1,8 +1,7 @@
 src/record/CMakeFiles/record.dir/rm_scan.cpp.o: \
- /home/zry/db2025/rmdb/src/record/rm_scan.cpp /usr/include/stdc-predef.h \
- /home/zry/db2025/rmdb/src/record/rm_scan.h \
- /home/zry/db2025/rmdb/src/record/rm_defs.h \
- /home/zry/db2025/rmdb/src/defs.h /usr/include/c++/11/iostream \
+ /home/zry/rmdb/src/record/rm_scan.cpp /usr/include/stdc-predef.h \
+ /home/zry/rmdb/src/record/rm_scan.h /home/zry/rmdb/src/record/rm_defs.h \
+ /home/zry/rmdb/src/defs.h /usr/include/c++/11/iostream \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \
  /usr/include/features.h /usr/include/features-time64.h \
@@ -157,8 +156,8 @@ src/record/CMakeFiles/record.dir/rm_scan.cpp.o: \
  /usr/include/c++/11/bits/invoke.h \
  /usr/include/c++/11/bits/stl_multimap.h \
  /usr/include/c++/11/bits/erase_if.h \
- /home/zry/db2025/rmdb/src/storage/buffer_pool_manager.h \
- /usr/include/fcntl.h /usr/include/x86_64-linux-gnu/bits/fcntl.h \
+ /home/zry/rmdb/src/storage/buffer_pool_manager.h /usr/include/fcntl.h \
+ /usr/include/x86_64-linux-gnu/bits/fcntl.h \
  /usr/include/x86_64-linux-gnu/bits/fcntl-linux.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_iovec.h \
  /usr/include/linux/falloc.h /usr/include/x86_64-linux-gnu/bits/stat.h \
@@ -182,7 +181,7 @@ src/record/CMakeFiles/record.dir/rm_scan.cpp.o: \
  /usr/include/c++/11/bits/stl_vector.h \
  /usr/include/c++/11/bits/stl_bvector.h \
  /usr/include/c++/11/bits/vector.tcc \
- /home/zry/db2025/rmdb/src/storage/disk_manager.h \
+ /home/zry/rmdb/src/storage/disk_manager.h \
  /usr/include/x86_64-linux-gnu/sys/stat.h \
  /usr/include/x86_64-linux-gnu/bits/statx.h /usr/include/linux/stat.h \
  /usr/include/linux/types.h /usr/include/x86_64-linux-gnu/asm/types.h \
@@ -201,19 +200,18 @@ src/record/CMakeFiles/record.dir/rm_scan.cpp.o: \
  /usr/include/c++/11/fstream /usr/include/c++/11/bits/codecvt.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/basic_file.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++io.h \
- /usr/include/c++/11/bits/fstream.tcc \
- /home/zry/db2025/rmdb/src/common/config.h /usr/include/c++/11/chrono \
- /usr/include/c++/11/ratio /usr/include/c++/11/limits \
- /usr/include/c++/11/ctime /usr/include/c++/11/bits/parse_numbers.h \
- /home/zry/db2025/rmdb/src/errors.h /usr/include/c++/11/cstring \
- /usr/include/string.h /usr/include/strings.h \
- /home/zry/db2025/rmdb/src/storage/page.h \
- /home/zry/db2025/rmdb/src/replacer/lru_replacer.h \
- /usr/include/c++/11/mutex /usr/include/c++/11/bits/std_mutex.h \
+ /usr/include/c++/11/bits/fstream.tcc /home/zry/rmdb/src/common/config.h \
+ /usr/include/c++/11/chrono /usr/include/c++/11/ratio \
+ /usr/include/c++/11/limits /usr/include/c++/11/ctime \
+ /usr/include/c++/11/bits/parse_numbers.h /home/zry/rmdb/src/errors.h \
+ /usr/include/c++/11/cstring /usr/include/string.h /usr/include/strings.h \
+ /home/zry/rmdb/src/storage/page.h \
+ /home/zry/rmdb/src/replacer/lru_replacer.h /usr/include/c++/11/mutex \
+ /usr/include/c++/11/bits/std_mutex.h \
  /usr/include/c++/11/bits/unique_lock.h \
- /home/zry/db2025/rmdb/src/replacer/replacer.h \
- /home/zry/db2025/rmdb/src/record/rm_file_handle.h \
- /usr/include/c++/11/memory /usr/include/c++/11/bits/stl_tempbuf.h \
+ /home/zry/rmdb/src/replacer/replacer.h \
+ /home/zry/rmdb/src/record/rm_file_handle.h /usr/include/c++/11/memory \
+ /usr/include/c++/11/bits/stl_tempbuf.h \
  /usr/include/c++/11/bits/stl_raw_storage_iter.h \
  /usr/include/c++/11/bits/align.h /usr/include/c++/11/bit \
  /usr/include/c++/11/bits/unique_ptr.h \
@@ -224,18 +222,17 @@ src/record/CMakeFiles/record.dir/rm_scan.cpp.o: \
  /usr/include/c++/11/backward/auto_ptr.h \
  /usr/include/c++/11/pstl/glue_memory_defs.h \
  /usr/include/c++/11/pstl/execution_defs.h \
- /home/zry/db2025/rmdb/src/record/bitmap.h /usr/include/c++/11/cinttypes \
- /usr/include/inttypes.h /home/zry/db2025/rmdb/src/common/context.h \
- /home/zry/db2025/rmdb/src/transaction/transaction.h \
- /usr/include/c++/11/deque /usr/include/c++/11/bits/stl_deque.h \
- /usr/include/c++/11/bits/deque.tcc /usr/include/c++/11/thread \
- /usr/include/c++/11/bits/std_thread.h \
+ /home/zry/rmdb/src/record/bitmap.h /usr/include/c++/11/cinttypes \
+ /usr/include/inttypes.h /home/zry/rmdb/src/common/context.h \
+ /home/zry/rmdb/src/transaction/transaction.h /usr/include/c++/11/deque \
+ /usr/include/c++/11/bits/stl_deque.h /usr/include/c++/11/bits/deque.tcc \
+ /usr/include/c++/11/thread /usr/include/c++/11/bits/std_thread.h \
  /usr/include/c++/11/bits/this_thread_sleep.h \
  /usr/include/c++/11/unordered_set \
  /usr/include/c++/11/bits/unordered_set.h \
- /home/zry/db2025/rmdb/src/common/common.h \
- /home/zry/db2025/rmdb/src/transaction/txn_defs.h \
- /home/zry/db2025/rmdb/src/transaction/concurrency/lock_manager.h \
+ /home/zry/rmdb/src/common/common.h \
+ /home/zry/rmdb/src/transaction/txn_defs.h \
+ /home/zry/rmdb/src/transaction/concurrency/lock_manager.h \
  /usr/include/c++/11/condition_variable \
- /home/zry/db2025/rmdb/src/recovery/log_manager.h \
- /home/zry/db2025/rmdb/src/recovery/log_defs.h
+ /home/zry/rmdb/src/recovery/log_manager.h \
+ /home/zry/rmdb/src/recovery/log_defs.h

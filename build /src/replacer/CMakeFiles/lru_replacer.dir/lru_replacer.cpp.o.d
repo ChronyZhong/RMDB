@@ -1,8 +1,7 @@
 src/replacer/CMakeFiles/lru_replacer.dir/lru_replacer.cpp.o: \
- /home/zry/db2025/rmdb/src/replacer/lru_replacer.cpp \
- /usr/include/stdc-predef.h \
- /home/zry/db2025/rmdb/src/replacer/lru_replacer.h \
- /usr/include/c++/11/list /usr/include/c++/11/bits/stl_algobase.h \
+ /home/zry/rmdb/src/replacer/lru_replacer.cpp /usr/include/stdc-predef.h \
+ /home/zry/rmdb/src/replacer/lru_replacer.h /usr/include/c++/11/list \
+ /usr/include/c++/11/bits/stl_algobase.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \
  /usr/include/features.h /usr/include/features-time64.h \
@@ -148,12 +147,11 @@ src/replacer/CMakeFiles/lru_replacer.dir/lru_replacer.cpp.o: \
  /usr/include/c++/11/bits/stl_uninitialized.h \
  /usr/include/c++/11/bits/stl_vector.h \
  /usr/include/c++/11/bits/stl_bvector.h \
- /usr/include/c++/11/bits/vector.tcc \
- /home/zry/db2025/rmdb/src/common/config.h /usr/include/c++/11/atomic \
- /usr/include/c++/11/bits/atomic_base.h \
+ /usr/include/c++/11/bits/vector.tcc /home/zry/rmdb/src/common/config.h \
+ /usr/include/c++/11/atomic /usr/include/c++/11/bits/atomic_base.h \
  /usr/include/c++/11/bits/atomic_lockfree_defines.h \
- /home/zry/db2025/rmdb/src/replacer/replacer.h \
- /usr/include/c++/11/unordered_map /usr/include/c++/11/bits/hashtable.h \
+ /home/zry/rmdb/src/replacer/replacer.h /usr/include/c++/11/unordered_map \
+ /usr/include/c++/11/bits/hashtable.h \
  /usr/include/c++/11/bits/hashtable_policy.h \
  /usr/include/c++/11/bits/enable_special_members.h \
  /usr/include/c++/11/bits/node_handle.h \

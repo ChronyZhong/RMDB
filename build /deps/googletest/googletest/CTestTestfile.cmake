@@ -1,6 +1,6 @@
 # CMake generated Testfile for 
-# Source directory: /home/zry/db2025/rmdb/deps/googletest/googletest
-# Build directory: /home/zry/db2025/rmdb/build/deps/googletest/googletest
+# Source directory: /home/zry/rmdb/deps/googletest/googletest
+# Build directory: /home/zry/rmdb/build /deps/googletest/googletest
 # 
 # This file includes the relevant testing commands required for 
 # testing this directory and lists subdirectories to be tested as well.

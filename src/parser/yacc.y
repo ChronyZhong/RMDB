@@ -45,15 +45,17 @@ COUNT MAX MIN SUM AVG AS GROUP HAVING IN
 %type <sv_str> tbName colName alias asClause
 %type <sv_strs> tableList colNameList
 %type <sv_col> col
-%type <sv_cols> colList group_by_clause
+%type <sv_cols> colList group_by_clause selector
 %type <sv_bound> select_item
 %type <sv_bounds> select_list
 %type <sv_havings> having_clause having_clauses
+%type <sv_conds> optWhereClause whereClause
+%type <sv_cond> condition
+%type <sv_having> having_condition
 %type <sv_set_clause> setClause
 %type <sv_set_clauses> setClauses
-%type <sv_cond> condition
 %type <sv_in_expr> in_condition
-%type <sv_orderby>  order_clause opt_order_clause
+%type <sv_orderby> order_clause opt_order_clause
 %type <sv_orderby_dir> opt_asc_desc
 %type <sv_setKnobType> set_knob_type
 
@@ -160,7 +162,7 @@ dml:
     }
     |   SELECT select_list FROM tableList optWhereClause group_by_clause having_clauses opt_order_clause
     {
-        $$ = std::static_pointer_cast<Expr>(std::make_shared<SelectStmt>($2, $4, $5, $6, $7, $8));
+        $$ = std::make_shared<SelectStmt>($2, $4, $5, $6, $7, $8);
     }
     ;
 
@@ -284,7 +286,10 @@ in_condition:
     ;
 
 optWhereClause:
-        /* epsilon */ { /* ignore*/ }
+        /* epsilon */ 
+    { 
+        $$ = {}; 
+    }
     |   WHERE whereClause
     {
         $$ = $2;
@@ -404,6 +409,9 @@ selector:
         $$ = {};
     }
     |   colList
+    {
+        $$ = $1;
+    }
     ;
 
 tableList:
@@ -426,7 +434,10 @@ opt_order_clause:
     { 
         $$ = $3; 
     }
-    |   /* epsilon */ { /* ignore*/ }
+    |   /* epsilon */ 
+    { 
+        $$ = nullptr; 
+    }
     ;
 
 order_clause:
@@ -447,7 +458,10 @@ group_by_clause:
     {
         $$ = $3;
     }
-    |   /* epsilon */ { /* ignore*/ }
+    |   /* epsilon */ 
+    { 
+        $$ = {}; 
+    }
     ;
 
 having_clause:
@@ -468,12 +482,26 @@ having_condition:
     }
     ;
 
+expr:
+        value
+    {
+        $$ = $1;
+    }
+    |   col
+    {
+        $$ = $1;
+    }
+    ;
+
 having_clauses:
         HAVING having_clause
     {
         $$ = $2;
     }
-    |   /* epsilon */ { /* ignore*/ }
+    |   /* epsilon */ 
+    { 
+        $$ = {}; 
+    }
     ;
 
 set_knob_type:

@@ -1,4 +1,4 @@
-# Install script for directory: /home/zry/db2025/rmdb/deps
+# Install script for directory: /home/zry/rmdb/deps
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -44,6 +44,6 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/zry/db2025/rmdb/build/deps/googletest/cmake_install.cmake")
+  include("/home/zry/rmdb/build /deps/googletest/cmake_install.cmake")
 endif()
 

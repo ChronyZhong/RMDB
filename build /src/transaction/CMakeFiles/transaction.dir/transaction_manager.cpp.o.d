@@ -1,7 +1,7 @@
 src/transaction/CMakeFiles/transaction.dir/transaction_manager.cpp.o: \
- /home/zry/db2025/rmdb/src/transaction/transaction_manager.cpp \
+ /home/zry/rmdb/src/transaction/transaction_manager.cpp \
  /usr/include/stdc-predef.h \
- /home/zry/db2025/rmdb/src/transaction/transaction_manager.h \
+ /home/zry/rmdb/src/transaction/transaction_manager.h \
  /usr/include/c++/11/atomic /usr/include/c++/11/bits/atomic_base.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \
@@ -160,9 +160,9 @@ src/transaction/CMakeFiles/transaction.dir/transaction_manager.cpp.o: \
  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
  /usr/include/c++/11/bits/charconv.h \
  /usr/include/c++/11/bits/basic_string.tcc \
- /home/zry/db2025/rmdb/src/transaction/transaction.h \
- /usr/include/c++/11/deque /usr/include/c++/11/bits/stl_deque.h \
- /usr/include/c++/11/bits/deque.tcc /usr/include/c++/11/memory \
+ /home/zry/rmdb/src/transaction/transaction.h /usr/include/c++/11/deque \
+ /usr/include/c++/11/bits/stl_deque.h /usr/include/c++/11/bits/deque.tcc \
+ /usr/include/c++/11/memory \
  /usr/include/c++/11/bits/stl_raw_storage_iter.h \
  /usr/include/c++/11/bits/align.h /usr/include/c++/11/bit \
  /usr/include/c++/11/bits/unique_ptr.h \
@@ -178,9 +178,9 @@ src/transaction/CMakeFiles/transaction.dir/transaction_manager.cpp.o: \
  /usr/include/c++/11/bits/this_thread_sleep.h \
  /usr/include/c++/11/unordered_set \
  /usr/include/c++/11/bits/unordered_set.h \
- /home/zry/db2025/rmdb/src/common/common.h /usr/include/c++/11/cassert \
+ /home/zry/rmdb/src/common/common.h /usr/include/c++/11/cassert \
  /usr/include/assert.h /usr/include/c++/11/cstring /usr/include/string.h \
- /usr/include/strings.h /home/zry/db2025/rmdb/src/defs.h \
+ /usr/include/strings.h /home/zry/rmdb/src/defs.h \
  /usr/include/c++/11/iostream /usr/include/c++/11/ostream \
  /usr/include/c++/11/ios /usr/include/c++/11/bits/ios_base.h \
  /usr/include/c++/11/bits/locale_classes.h \
@@ -198,9 +198,9 @@ src/transaction/CMakeFiles/transaction.dir/transaction_manager.cpp.o: \
  /usr/include/c++/11/bits/istream.tcc /usr/include/c++/11/map \
  /usr/include/c++/11/bits/stl_tree.h /usr/include/c++/11/bits/stl_map.h \
  /usr/include/c++/11/bits/stl_multimap.h \
- /home/zry/db2025/rmdb/src/record/rm_defs.h \
- /home/zry/db2025/rmdb/src/storage/buffer_pool_manager.h \
- /usr/include/fcntl.h /usr/include/x86_64-linux-gnu/bits/fcntl.h \
+ /home/zry/rmdb/src/record/rm_defs.h \
+ /home/zry/rmdb/src/storage/buffer_pool_manager.h /usr/include/fcntl.h \
+ /usr/include/x86_64-linux-gnu/bits/fcntl.h \
  /usr/include/x86_64-linux-gnu/bits/fcntl-linux.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_iovec.h \
  /usr/include/linux/falloc.h /usr/include/x86_64-linux-gnu/bits/stat.h \
@@ -213,7 +213,7 @@ src/transaction/CMakeFiles/transaction.dir/transaction_manager.cpp.o: \
  /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
  /usr/include/linux/close_range.h /usr/include/c++/11/list \
  /usr/include/c++/11/bits/stl_list.h /usr/include/c++/11/bits/list.tcc \
- /home/zry/db2025/rmdb/src/storage/disk_manager.h \
+ /home/zry/rmdb/src/storage/disk_manager.h \
  /usr/include/x86_64-linux-gnu/sys/stat.h \
  /usr/include/x86_64-linux-gnu/bits/statx.h /usr/include/linux/stat.h \
  /usr/include/linux/types.h /usr/include/x86_64-linux-gnu/asm/types.h \
@@ -230,29 +230,25 @@ src/transaction/CMakeFiles/transaction.dir/transaction_manager.cpp.o: \
  /usr/include/c++/11/fstream /usr/include/c++/11/bits/codecvt.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/basic_file.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++io.h \
- /usr/include/c++/11/bits/fstream.tcc \
- /home/zry/db2025/rmdb/src/common/config.h \
- /home/zry/db2025/rmdb/src/errors.h \
- /home/zry/db2025/rmdb/src/storage/page.h \
- /home/zry/db2025/rmdb/src/replacer/lru_replacer.h \
- /usr/include/c++/11/mutex /usr/include/c++/11/bits/unique_lock.h \
- /home/zry/db2025/rmdb/src/replacer/replacer.h \
- /home/zry/db2025/rmdb/src/transaction/txn_defs.h \
- /home/zry/db2025/rmdb/src/transaction/watermark.h \
- /home/zry/db2025/rmdb/src/recovery/log_manager.h \
- /home/zry/db2025/rmdb/src/recovery/log_defs.h \
- /home/zry/db2025/rmdb/src/transaction/concurrency/lock_manager.h \
+ /usr/include/c++/11/bits/fstream.tcc /home/zry/rmdb/src/common/config.h \
+ /home/zry/rmdb/src/errors.h /home/zry/rmdb/src/storage/page.h \
+ /home/zry/rmdb/src/replacer/lru_replacer.h /usr/include/c++/11/mutex \
+ /usr/include/c++/11/bits/unique_lock.h \
+ /home/zry/rmdb/src/replacer/replacer.h \
+ /home/zry/rmdb/src/transaction/txn_defs.h \
+ /home/zry/rmdb/src/transaction/watermark.h \
+ /home/zry/rmdb/src/recovery/log_manager.h \
+ /home/zry/rmdb/src/recovery/log_defs.h \
+ /home/zry/rmdb/src/transaction/concurrency/lock_manager.h \
  /usr/include/c++/11/condition_variable \
- /home/zry/db2025/rmdb/src/system/sm_manager.h \
- /home/zry/db2025/rmdb/src/index/ix.h \
- /home/zry/db2025/rmdb/src/index/ix_scan.h \
- /home/zry/db2025/rmdb/src/index/ix_defs.h \
- /home/zry/db2025/rmdb/src/index/ix_index_handle.h \
- /home/zry/db2025/rmdb/src/index/ix_manager.h \
- /home/zry/db2025/rmdb/src/system/sm_meta.h /usr/include/c++/11/algorithm \
+ /home/zry/rmdb/src/system/sm_manager.h /home/zry/rmdb/src/index/ix.h \
+ /home/zry/rmdb/src/index/ix_scan.h /home/zry/rmdb/src/index/ix_defs.h \
+ /home/zry/rmdb/src/index/ix_index_handle.h \
+ /home/zry/rmdb/src/index/ix_manager.h \
+ /home/zry/rmdb/src/system/sm_meta.h /usr/include/c++/11/algorithm \
  /usr/include/c++/11/pstl/glue_algorithm_defs.h \
- /home/zry/db2025/rmdb/src/system/sm_defs.h \
- /home/zry/db2025/rmdb/src/record/rm_file_handle.h \
- /home/zry/db2025/rmdb/src/record/bitmap.h /usr/include/c++/11/cinttypes \
- /usr/include/inttypes.h /home/zry/db2025/rmdb/src/common/context.h \
- /home/zry/db2025/rmdb/src/common/exception.h
+ /home/zry/rmdb/src/system/sm_defs.h \
+ /home/zry/rmdb/src/record/rm_file_handle.h \
+ /home/zry/rmdb/src/record/bitmap.h /usr/include/c++/11/cinttypes \
+ /usr/include/inttypes.h /home/zry/rmdb/src/common/context.h \
+ /home/zry/rmdb/src/common/exception.h

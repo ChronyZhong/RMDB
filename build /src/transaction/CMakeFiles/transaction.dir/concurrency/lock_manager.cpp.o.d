@@ -1,7 +1,7 @@
 src/transaction/CMakeFiles/transaction.dir/concurrency/lock_manager.cpp.o: \
- /home/zry/db2025/rmdb/src/transaction/concurrency/lock_manager.cpp \
+ /home/zry/rmdb/src/transaction/concurrency/lock_manager.cpp \
  /usr/include/stdc-predef.h \
- /home/zry/db2025/rmdb/src/transaction/concurrency/lock_manager.h \
+ /home/zry/rmdb/src/transaction/concurrency/lock_manager.h \
  /usr/include/c++/11/mutex /usr/include/c++/11/tuple \
  /usr/include/c++/11/utility \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
@@ -148,8 +148,8 @@ src/transaction/CMakeFiles/transaction.dir/concurrency/lock_manager.cpp.o: \
  /usr/include/c++/11/bits/refwrap.h /usr/include/c++/11/bits/unique_ptr.h \
  /usr/include/c++/11/ext/aligned_buffer.h \
  /usr/include/c++/11/ext/concurrence.h \
- /home/zry/db2025/rmdb/src/transaction/transaction.h \
- /usr/include/c++/11/atomic /usr/include/c++/11/bits/atomic_base.h \
+ /home/zry/rmdb/src/transaction/transaction.h /usr/include/c++/11/atomic \
+ /usr/include/c++/11/bits/atomic_base.h \
  /usr/include/c++/11/bits/atomic_lockfree_defines.h \
  /usr/include/c++/11/deque /usr/include/c++/11/bits/stl_uninitialized.h \
  /usr/include/c++/11/bits/stl_deque.h /usr/include/c++/11/bits/deque.tcc \
@@ -170,12 +170,12 @@ src/transaction/CMakeFiles/transaction.dir/concurrency/lock_manager.cpp.o: \
  /usr/include/c++/11/bits/erase_if.h /usr/include/c++/11/vector \
  /usr/include/c++/11/bits/stl_vector.h \
  /usr/include/c++/11/bits/stl_bvector.h \
- /usr/include/c++/11/bits/vector.tcc \
- /home/zry/db2025/rmdb/src/common/common.h /usr/include/c++/11/cassert \
- /usr/include/assert.h /usr/include/c++/11/cstring /usr/include/string.h \
- /usr/include/strings.h /home/zry/db2025/rmdb/src/defs.h \
- /usr/include/c++/11/iostream /usr/include/c++/11/ostream \
- /usr/include/c++/11/ios /usr/include/c++/11/bits/ios_base.h \
+ /usr/include/c++/11/bits/vector.tcc /home/zry/rmdb/src/common/common.h \
+ /usr/include/c++/11/cassert /usr/include/assert.h \
+ /usr/include/c++/11/cstring /usr/include/string.h /usr/include/strings.h \
+ /home/zry/rmdb/src/defs.h /usr/include/c++/11/iostream \
+ /usr/include/c++/11/ostream /usr/include/c++/11/ios \
+ /usr/include/c++/11/bits/ios_base.h \
  /usr/include/c++/11/bits/locale_classes.h \
  /usr/include/c++/11/bits/locale_classes.tcc \
  /usr/include/c++/11/streambuf /usr/include/c++/11/bits/streambuf.tcc \
@@ -191,9 +191,9 @@ src/transaction/CMakeFiles/transaction.dir/concurrency/lock_manager.cpp.o: \
  /usr/include/c++/11/bits/istream.tcc /usr/include/c++/11/map \
  /usr/include/c++/11/bits/stl_tree.h /usr/include/c++/11/bits/stl_map.h \
  /usr/include/c++/11/bits/stl_multimap.h \
- /home/zry/db2025/rmdb/src/record/rm_defs.h \
- /home/zry/db2025/rmdb/src/storage/buffer_pool_manager.h \
- /usr/include/fcntl.h /usr/include/x86_64-linux-gnu/bits/fcntl.h \
+ /home/zry/rmdb/src/record/rm_defs.h \
+ /home/zry/rmdb/src/storage/buffer_pool_manager.h /usr/include/fcntl.h \
+ /usr/include/x86_64-linux-gnu/bits/fcntl.h \
  /usr/include/x86_64-linux-gnu/bits/fcntl-linux.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_iovec.h \
  /usr/include/linux/falloc.h /usr/include/x86_64-linux-gnu/bits/stat.h \
@@ -208,7 +208,7 @@ src/transaction/CMakeFiles/transaction.dir/concurrency/lock_manager.cpp.o: \
  /usr/include/c++/11/bits/stl_list.h /usr/include/c++/11/bits/list.tcc \
  /usr/include/c++/11/unordered_map \
  /usr/include/c++/11/bits/unordered_map.h \
- /home/zry/db2025/rmdb/src/storage/disk_manager.h \
+ /home/zry/rmdb/src/storage/disk_manager.h \
  /usr/include/x86_64-linux-gnu/sys/stat.h \
  /usr/include/x86_64-linux-gnu/bits/statx.h /usr/include/linux/stat.h \
  /usr/include/linux/types.h /usr/include/x86_64-linux-gnu/asm/types.h \
@@ -225,10 +225,8 @@ src/transaction/CMakeFiles/transaction.dir/concurrency/lock_manager.cpp.o: \
  /usr/include/c++/11/fstream /usr/include/c++/11/bits/codecvt.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/basic_file.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++io.h \
- /usr/include/c++/11/bits/fstream.tcc \
- /home/zry/db2025/rmdb/src/common/config.h \
- /home/zry/db2025/rmdb/src/errors.h \
- /home/zry/db2025/rmdb/src/storage/page.h \
- /home/zry/db2025/rmdb/src/replacer/lru_replacer.h \
- /home/zry/db2025/rmdb/src/replacer/replacer.h \
- /home/zry/db2025/rmdb/src/transaction/txn_defs.h
+ /usr/include/c++/11/bits/fstream.tcc /home/zry/rmdb/src/common/config.h \
+ /home/zry/rmdb/src/errors.h /home/zry/rmdb/src/storage/page.h \
+ /home/zry/rmdb/src/replacer/lru_replacer.h \
+ /home/zry/rmdb/src/replacer/replacer.h \
+ /home/zry/rmdb/src/transaction/txn_defs.h

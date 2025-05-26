@@ -1,6 +1,6 @@
 # CMake generated Testfile for 
-# Source directory: /home/zry/db2025/rmdb/deps
-# Build directory: /home/zry/db2025/rmdb/build/deps
+# Source directory: /home/zry/rmdb/deps
+# Build directory: /home/zry/rmdb/build /deps
 # 
 # This file includes the relevant testing commands required for 
 # testing this directory and lists subdirectories to be tested as well.
