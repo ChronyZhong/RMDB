@@ -265,7 +265,7 @@ namespace ast {
         HavingExpr(std::shared_ptr<BoundExpr> lhs_, SvCompOp op_, std::shared_ptr<Expr> rhs_) : lhs(std::move(lhs_)),op(op_),rhs(std::move(rhs_)){}
     };
     // TODO
-    struct SelectStmt : public TreeNode, public Expr
+    struct SelectStmt : public TreeNode
     {
         std::vector<std::shared_ptr<BoundExpr>> select_list;
         std::vector<std::string> tabs;
@@ -286,8 +286,8 @@ namespace ast {
                 std::vector<std::shared_ptr<HavingExpr>> havings_,
                 std::shared_ptr<OrderBy> order_) : select_list(std::move(select_list_)),
                                                     tabs(std::move(tabs_)),
-                                                    conds(std::move(conds_)),
                                                     group_bys(std::move(group_bys_)),
+                                                    conds(std::move(conds_)),
                                                     havings(std::move(havings_)),
                                                     order(std::move(order_))
         {

@@ -66,7 +66,7 @@ public:
         printf("log_type_: %s\n", LogTypeStr[log_type_].c_str());
         printf("lsn: %d\n", lsn_);
         printf("log_tot_len: %d\n", log_tot_len_);
-        printf("log_tid: %d\n", log_tid_);
+        printf("log_tid: %ld\n", log_tid_);
         printf("prev_lsn: %d\n", prev_lsn_);
     }
 };
@@ -211,7 +211,7 @@ public:
 /* 日志管理器，负责把日志写入日志缓冲区，以及把日志缓冲区中的内容写入磁盘中 */
 class LogManager {
 public:
-    LogManager(DiskManager* disk_manager) { disk_manager_ = disk_manager; }
+    LogManager(DiskManager* disk_manager) : disk_manager_(disk_manager), persist_lsn_(0) {}
     
     lsn_t add_log_to_buffer(LogRecord* log_record);
     void flush_log_to_disk();
@@ -224,4 +224,4 @@ private:
     LogBuffer log_buffer_;              // 日志缓冲区
     lsn_t persist_lsn_;                 // 记录已经持久化到磁盘中的最后一条日志的日志号
     DiskManager* disk_manager_;
-}; 
+};
