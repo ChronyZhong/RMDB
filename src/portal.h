@@ -68,13 +68,22 @@ class Portal
             return std::make_shared<PortalStmt>(PORTAL_MULTI_QUERY, std::vector<TabCol>(), std::unique_ptr<AbstractExecutor>(),plan);
         } else if (auto x = std::dynamic_pointer_cast<DMLPlan>(plan)) {
             switch(x->tag) {
-                case T_select:
+            case T_select:
+            {
+                std::shared_ptr<ProjectionPlan> p = std::dynamic_pointer_cast<ProjectionPlan>(x->subplan_);
+                std::unique_ptr<AbstractExecutor> root = convert_plan_executor(p, context);
+                std::vector<TabCol> show_cols = p->sel_cols_;
+                for (std::size_t i = 0; i < p->alias_.size(); ++i)
                 {
-                    std::shared_ptr<ProjectionPlan> p = std::dynamic_pointer_cast<ProjectionPlan>(x->subplan_);
-                    std::unique_ptr<AbstractExecutor> root= convert_plan_executor(p, context);
-                    return std::make_shared<PortalStmt>(PORTAL_ONE_SELECT, std::move(p->sel_cols_), std::move(root), plan);
+                    if (!p->alias_[i].empty())
+                    {
+                        show_cols[i].col_name = std::move(p->alias_[i]);
+                    }
                 }
-                    
+                return std::make_shared<PortalStmt>(PORTAL_ONE_SELECT, std::move(show_cols), std::move(root),
+                                                    plan);
+            }
+
                 case T_Update:
                 {
                     std::unique_ptr<AbstractExecutor> scan= convert_plan_executor(x->subplan_, context);

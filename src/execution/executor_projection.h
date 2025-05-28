@@ -39,6 +39,8 @@ public:
                 proj_cols_.back().offset = offset;
                 offset += col_meta.len;
             }
+            // 这里是引用不能拷贝，聚合调用 begin 后会自动调整 offset
+            // proj_cols_ = prev_cols_;
         }
         else
         {
@@ -68,6 +70,7 @@ public:
         {
             return std::move(prev_->Next());
         }
+        // 满足谓词条件的原记录（这里不能使用std::move，字符串乱码？）
         auto &&prev_record = prev_->Next();
         // 要投影的记录
         auto &&proj_record = std::make_unique<RmRecord>(len_);

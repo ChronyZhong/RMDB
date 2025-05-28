@@ -509,8 +509,6 @@ private:
         const ColMeta& col_meta = *it;
         Value v;
         v.type = col_meta.type;
-        // 这里需要对v.raw做出修改吗？
-
         if (col_meta.type == TYPE_INT) {
             const int a = *reinterpret_cast<const int *>(rm_record->data + col_meta.offset);
             v.set_int(a);
