@@ -23,7 +23,8 @@ using namespace ast;
 // keywords
 %token SHOW TABLES CREATE TABLE DROP DESC INSERT INTO VALUES DELETE FROM ASC ORDER BY
 WHERE UPDATE SET SELECT INT CHAR FLOAT INDEX AND JOIN EXIT HELP TXN_BEGIN TXN_COMMIT TXN_ABORT TXN_ROLLBACK ORDER_BY ENABLE_NESTLOOP ENABLE_SORTMERGE
-COUNT MAX MIN SUM AVG AS GROUP HAVING IN
+COUNT MAX MIN SUM AVG AS GROUP HAVING IN STATIC_CHECKPOINT
+
 // non-keywords
 %token LEQ NEQ GEQ T_EOF
 
@@ -45,17 +46,15 @@ COUNT MAX MIN SUM AVG AS GROUP HAVING IN
 %type <sv_str> tbName colName alias asClause
 %type <sv_strs> tableList colNameList
 %type <sv_col> col
-%type <sv_cols> colList group_by_clause selector
+%type <sv_cols> colList group_by_clause
 %type <sv_bound> select_item
 %type <sv_bounds> select_list
 %type <sv_havings> having_clause having_clauses
-%type <sv_conds> optWhereClause whereClause
-%type <sv_cond> condition
-%type <sv_having> having_condition
 %type <sv_set_clause> setClause
 %type <sv_set_clauses> setClauses
-%type <sv_in_expr> in_condition
-%type <sv_orderby> order_clause opt_order_clause
+%type <sv_cond> condition
+%type <sv_conds> whereClause optWhereClause
+%type <sv_orderby>  order_clause opt_order_clause
 %type <sv_orderby_dir> opt_asc_desc
 %type <sv_setKnobType> set_knob_type
 
@@ -115,6 +114,10 @@ dbStmt:
     {
         $$ = std::make_shared<ShowTables>();
     }
+    |   SHOW INDEX FROM tbName
+    {
+        $$ = std::make_shared<ShowIndexs>($4);
+    }
     ;
 
 setStmt:
@@ -128,6 +131,10 @@ ddl:
         CREATE TABLE tbName '(' fieldList ')'
     {
         $$ = std::make_shared<CreateTable>($3, $5);
+    }
+    |   CREATE STATIC_CHECKPOINT
+    {
+        $$ = std::make_shared<CreateStaticCheckpoint>();
     }
     |   DROP TABLE tbName
     {
@@ -162,7 +169,7 @@ dml:
     }
     |   SELECT select_list FROM tableList optWhereClause group_by_clause having_clauses opt_order_clause
     {
-        $$ = std::make_shared<SelectStmt>($2, $4, $5, $6, $7, $8);
+        $$ = std::static_pointer_cast<Expr>(std::make_shared<SelectStmt>($2, $4, $5, $6, $7, $8));
     }
     ;
 
@@ -240,56 +247,19 @@ value:
     }
     ;
 
-op:
-        '='
-    {
-        $$ = SV_OP_EQ;
-    }
-    |   '<'
-    {
-        $$ = SV_OP_LT;
-    }
-    |   '>'
-    {
-        $$ = SV_OP_GT;
-    }
-    |   NEQ
-    {
-        $$ = SV_OP_NE;
-    }
-    |   LEQ
-    {
-        $$ = SV_OP_LE;
-    }
-    |   GEQ
-    {
-        $$ = SV_OP_GE;
-    }
-    |   IN
-    {
-        $$ = SV_OP_IN;
-    }
-    ;
-
 condition:
         col op expr
     {
         $$ = std::make_shared<BinaryExpr>($1, $2, $3);
     }
-    ;
-
-in_condition:
-        col IN '(' valueList ')'
+    |   col op '(' valueList ')'
     {
-        $$ = std::make_shared<InExpr>($1, $4);
+        $$ = std::make_shared<BinaryExpr>($1, $2, $4);
     }
     ;
 
 optWhereClause:
-        /* epsilon */ 
-    { 
-        $$ = {}; 
-    }
+        /* epsilon */ { /* ignore*/ }
     |   WHERE whereClause
     {
         $$ = $2;
@@ -329,6 +299,52 @@ colList:
     }
     ;
 
+op:
+        '='
+    {
+        $$ = SV_OP_EQ;
+    }
+    |   '<'
+    {
+        $$ = SV_OP_LT;
+    }
+    |   '>'
+    {
+        $$ = SV_OP_GT;
+    }
+    |   NEQ
+    {
+        $$ = SV_OP_NE;
+    }
+    |   LEQ
+    {
+        $$ = SV_OP_LE;
+    }
+    |   GEQ
+    {
+        $$ = SV_OP_GE;
+    }
+    |   IN
+    {
+        $$ = SV_OP_IN;
+    }
+    ;
+
+expr:
+        value
+    {
+        $$ = std::static_pointer_cast<Expr>($1);
+    }
+    |   col
+    {
+        $$ = std::static_pointer_cast<Expr>($1);
+    }
+    |   '(' SELECT select_list FROM tableList optWhereClause group_by_clause having_clauses opt_order_clause ')'
+    {
+        $$ = std::make_shared<SelectStmt>($3, $5, $6, $7, $8, $9);
+    }
+    ;
+
 setClauses:
         setClause
     {
@@ -352,10 +368,8 @@ asClause:
     {
         $$ = $2;
     }
-    |   /* epsilon */ { $$ = ""; }
+    |   { $$ = ""; }
     ;
-
-alias: IDENTIFIER;
 
 select_item:
         col asClause
@@ -403,17 +417,6 @@ select_list:
     }
     ;
 
-selector:
-        '*'
-    {
-        $$ = {};
-    }
-    |   colList
-    {
-        $$ = $1;
-    }
-    ;
-
 tableList:
         tbName
     {
@@ -434,10 +437,7 @@ opt_order_clause:
     { 
         $$ = $3; 
     }
-    |   /* epsilon */ 
-    { 
-        $$ = nullptr; 
-    }
+    |   /* epsilon */ { /* ignore*/ }
     ;
 
 order_clause:
@@ -458,39 +458,19 @@ group_by_clause:
     {
         $$ = $3;
     }
-    |   /* epsilon */ 
-    { 
-        $$ = {}; 
-    }
+    |   /* epsilon */ { /* ignore*/ }
     ;
 
 having_clause:
-        having_condition
-    {
-        $$ = std::vector<std::shared_ptr<HavingExpr>>{$1};
-    }
-    |   having_clause AND having_condition
-    {
-        $$.push_back($3);
-    }
-    ;
-
-having_condition:
         select_item op expr
     {
-        $$ = std::make_shared<HavingExpr>($1, $2, $3);
+        $$.emplace_back(std::make_shared<HavingExpr>($1, $2, $3));
     }
-    ;
-
-expr:
-        value
+    |   having_clause AND select_item op expr
     {
-        $$ = $1;
+        $$.emplace_back(std::make_shared<HavingExpr>($3, $4, $5));
     }
-    |   col
-    {
-        $$ = $1;
-    }
+    |   /* epsilon */ { /* ignore*/ }
     ;
 
 having_clauses:
@@ -498,10 +478,7 @@ having_clauses:
     {
         $$ = $2;
     }
-    |   /* epsilon */ 
-    { 
-        $$ = {}; 
-    }
+    |   /* epsilon */ { /* ignore*/ }
     ;
 
 set_knob_type:
@@ -512,4 +489,6 @@ set_knob_type:
 tbName: IDENTIFIER;
 
 colName: IDENTIFIER;
+
+alias: IDENTIFIER;
 %%

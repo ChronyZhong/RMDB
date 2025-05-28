@@ -58,6 +58,13 @@ namespace ast {
     struct ShowTables : public TreeNode {
     };
 
+    struct ShowIndexs : public TreeNode
+    {
+        std::string tab_name;
+        ShowIndexs(std::string tab_name_) : tab_name(std::move(tab_name_))
+        {}
+    };
+
     struct TxnBegin : public TreeNode {
     };
 
@@ -124,6 +131,10 @@ namespace ast {
                 tab_name(std::move(tab_name_)), col_names(std::move(col_names_)) {}
     };
 
+    struct CreateStaticCheckpoint : public TreeNode
+    {
+    };
+
     struct Expr : public TreeNode {
     };
 
@@ -158,8 +169,10 @@ namespace ast {
         std::string tab_name;
         std::string col_name;
 
-        Col(std::string tab_name_, std::string col_name_) :
-                tab_name(std::move(tab_name_)), col_name(std::move(col_name_)) {}
+        Col(std::string tab_name_, std::string col_name_) : tab_name(std::move(tab_name_)),
+                                                            col_name(std::move(col_name_))
+        {
+        }
     };
 
     struct SetClause : public TreeNode {
@@ -170,24 +183,24 @@ namespace ast {
                 col_name(std::move(col_name_)), val(std::move(val_)) {}
     };
 
-    struct BinaryExpr : public TreeNode {
+    struct BinaryExpr : public TreeNode
+    {
         std::shared_ptr<Col> lhs;
         SvCompOp op;
-        std::shared_ptr<Expr> rhs;  // 对于 IN 操作，这里可能需要支持值列表
+        std::shared_ptr<Expr> rhs;                    
+        std::vector<std::shared_ptr<Value>> rhs_list; 
 
-        BinaryExpr(std::shared_ptr<Col> lhs_, SvCompOp op_, std::shared_ptr<Expr> rhs_) :
-                lhs(std::move(lhs_)), op(op_), rhs(std::move(rhs_)) {}
+        BinaryExpr(std::shared_ptr<Col> lhs_, SvCompOp op_, std::shared_ptr<Expr> rhs_) : lhs(std::move(lhs_)), op(op_),
+                                                                                          rhs(std::move(rhs_))
+        {
+        }
+
+        BinaryExpr(std::shared_ptr<Col> lhs_, SvCompOp op_,
+                   std::vector<std::shared_ptr<Value>> rhs_list_) : lhs(std::move(lhs_)), op(op_),
+                                                                    rhs_list(std::move(rhs_list_))
+        {
+        }
     };
-
-    // 可能需要添加新的节点类型来支持 IN (value1, value2, ...)
-    struct InExpr : public TreeNode {
-        std::shared_ptr<Col> lhs;
-        std::vector<std::shared_ptr<Value>> value_list;
-
-        InExpr(std::shared_ptr<Col> lhs_, std::vector<std::shared_ptr<Value>> value_list_) :
-                lhs(std::move(lhs_)), value_list(std::move(value_list_)) {}
-    };
-
     struct OrderBy : public TreeNode
     {
         std::shared_ptr<Col> cols;
@@ -203,15 +216,13 @@ namespace ast {
         AggType type;
         std::string alias; // 别名
 
-        // BoundExpr(std::shared_ptr<Col> col_) : col(std::move(col_)) {}
-
         BoundExpr(std::shared_ptr<Col> col_, AggType type_) : col(std::move(col_)),
-                                                            type(type_)
+                                                              type(type_)
         {
         }
 
         BoundExpr(std::shared_ptr<Col> col_, AggType type_, std::string alias_) : col(std::move(col_)),
-                                                                                type(type_), alias(std::move(alias_))
+                                                                                  type(type_), alias(std::move(alias_))
         {
         }
 
@@ -265,7 +276,7 @@ namespace ast {
         HavingExpr(std::shared_ptr<BoundExpr> lhs_, SvCompOp op_, std::shared_ptr<Expr> rhs_) : lhs(std::move(lhs_)),op(op_),rhs(std::move(rhs_)){}
     };
     // TODO
-    struct SelectStmt : public TreeNode
+    struct SelectStmt : public Expr
     {
         std::vector<std::shared_ptr<BoundExpr>> select_list;
         std::vector<std::string> tabs;
@@ -352,8 +363,6 @@ namespace ast {
         std::shared_ptr<OrderBy> sv_orderby;
 
         SetKnobType sv_setKnobType;
-        
-        std::shared_ptr<InExpr> sv_in_expr;
     };
 
     extern std::shared_ptr<ast::TreeNode> parse_tree;

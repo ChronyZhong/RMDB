@@ -96,6 +96,7 @@ single_op ";"|"("|")"|","|"*"|"="|">"|"<"|"."
 "GROUP" { return GROUP; }
 "HAVING" { return HAVING; }
 "IN" { return IN; }
+"STATIC_CHECKPOINT" { return STATIC_CHECKPOINT; }
 "TRUE" { 
     yylval->sv_bool = true;
     return VALUE_BOOL; 

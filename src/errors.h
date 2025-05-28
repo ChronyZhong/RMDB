@@ -112,6 +112,10 @@ class TableExistsError : public RMDBError {
 class ColumnNotFoundError : public RMDBError {
    public:
     ColumnNotFoundError(const std::string &col_name) : RMDBError("Column not found: " + col_name) {}
+    
+    // 重载版本，提供更详细的信息
+    ColumnNotFoundError(const std::string &col_name, const std::string &context) 
+        : RMDBError("Column not found: " + col_name + ". " + context) {}
 };
 
 class IndexNotFoundError : public RMDBError {
@@ -178,4 +182,9 @@ class PageNotExistError : public RMDBError {
    public:
     PageNotExistError(const std::string &table_name, int page_no)
         : RMDBError("Page " + std::to_string(page_no) + " in table " + table_name + "not exits") {}
+};
+
+class AggregateError : public RMDBError {
+   public:
+    AggregateError(const std::string &msg) : RMDBError("Aggregate function error: " + msg) {}
 };

@@ -17,11 +17,11 @@
             "MIMode": "gdb"
         },
         {
-            "name": "query_test_db",
+            "name": "agg_test_db",
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/build/bin/rmdb",
-            "args": ["query_test_db"],
+            "args": ["executor_aggregate_db"],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}/build",
             "environment": [],

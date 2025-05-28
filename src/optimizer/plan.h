@@ -107,17 +107,23 @@ class JoinPlan : public Plan
 
 class ProjectionPlan : public Plan
 {
-    public:
-        ProjectionPlan(PlanTag tag, std::shared_ptr<Plan> subplan, std::vector<TabCol> sel_cols)
-        {
-            Plan::tag = tag;
-            subplan_ = std::move(subplan);
-            sel_cols_ = std::move(sel_cols);
-        }
-        ~ProjectionPlan(){}
-        std::shared_ptr<Plan> subplan_;
-        std::vector<TabCol> sel_cols_;
-        
+public:
+    ProjectionPlan(PlanTag tag, std::shared_ptr<Plan> subplan, std::vector<TabCol> sel_cols,
+                   std::vector<std::string> alias)
+    {
+        Plan::tag = tag;
+        subplan_ = std::move(subplan);
+        sel_cols_ = std::move(sel_cols);
+        alias_ = std::move(alias);
+    }
+
+    ~ProjectionPlan()
+    {
+    }
+
+    std::shared_ptr<Plan> subplan_;
+    std::vector<TabCol> sel_cols_;
+    std::vector<std::string> alias_;
 };
 
 class SortPlan : public Plan
@@ -154,29 +160,30 @@ class SortPlan : public Plan
         size_t limit_count_;
 };
 
-class AggregatePlan : public Plan {
+class AggregatePlan : public Plan
+{
 public:
-    AggregatePlan(PlanTag tag, std::shared_ptr<Plan> subplan, std::vector<TabCol> sel_cols,
-                  std::vector<AggType> agg_types,
-                  std::vector<TabCol> group_bys, std::vector<Condition> havings) : subplan_(std::move(subplan)),
-                                                                                   sel_cols_(std::move(sel_cols)), agg_types_(std::move(agg_types)),
-                                                                                   group_bys_(std::move(group_bys)), havings_(std::move(havings))
-    {
-        Plan::tag = tag;
-    }
-
-    ~AggregatePlan()
-    {
-    }
-
     std::shared_ptr<Plan> subplan_;
     std::vector<TabCol> sel_cols_;
     std::vector<AggType> agg_types_;
-
     std::vector<TabCol> group_bys_;
     std::vector<Condition> havings_;
-};
 
+    AggregatePlan(PlanTag tag,
+                  std::shared_ptr<Plan> subplan,
+                  const std::vector<TabCol> &sel_cols,
+                  const std::vector<AggType> &agg_types,
+                  const std::vector<TabCol> &group_bys,
+                  const std::vector<Condition> &havings = {})
+        : subplan_(std::move(subplan)),
+          sel_cols_(sel_cols),
+          agg_types_(agg_types),
+          group_bys_(group_bys),
+          havings_(havings)
+    {
+        Plan::tag = tag;
+    }
+};
 
 // dml语句，包括insert; delete; update; select语句　
 class DMLPlan : public Plan

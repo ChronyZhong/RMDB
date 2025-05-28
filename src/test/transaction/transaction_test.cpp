@@ -139,18 +139,15 @@ void start_test() {
 
 
 int main(int argc, char *argv[]) {
-    int ret = 0;  // set_terminal_noncanonical();
-                  //    if (ret < 0) {
-                  //        printf("Warning: failed to set terminal non canonical. Long command may be "
-                  //               "handled incorrect\n");
-                  //    }
-
-    const char *unix_socket_path = nullptr;
-    const char *server_host = "127.0.0.1";  // 127.0.0.1 192.168.31.25
-    int server_port = PORT_DEFAULT;
     int opt;
-    std::string test_name = argv[1];
+    const char *unix_socket_path = nullptr;
+    const char *server_host = "127.0.0.1";
+    int server_port = 8765;
+    std::string test_name;
     
+    if (argc > 1) {
+        test_name = argv[1];
+    }
 
     while ((opt = getopt(argc, argv, "s:h:p:")) > 0) {
         switch (opt) {
@@ -158,8 +155,7 @@ int main(int argc, char *argv[]) {
                 unix_socket_path = optarg;
                 break;
             case 'p':
-                char *ptr;
-                server_port = (int)strtol(optarg, &ptr, 10);
+                server_port = atoi(optarg);
                 break;
             case 'h':
                 server_host = optarg;

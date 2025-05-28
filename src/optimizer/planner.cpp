@@ -415,8 +415,10 @@ std::shared_ptr<Plan> Planner::generate_sort_plan(std::shared_ptr<Query> query, 
     // 找到排序列对应的具体列信息
     TabCol sel_col;
     for (auto &col : all_cols) {
-        if(col.name.compare(x->order->cols->col_name) == 0 )
-        sel_col = {.tab_name = col.tab_name, .col_name = col.name};
+        if(col.name.compare(x->order->cols->col_name) == 0) {
+            sel_col = {.tab_name = col.tab_name, .col_name = col.name};
+            break;
+        }
     }
     
     // 创建排序计划，指定排序方向
@@ -426,27 +428,40 @@ std::shared_ptr<Plan> Planner::generate_sort_plan(std::shared_ptr<Query> query, 
 
 /**
  * @brief 生成SELECT查询的执行计划
- *
- * @param query 查询语句
- * @param context 执行上下文
- * @return SELECT查询的执行计划
- * 
- * 处理流程：
- * 1. 进行逻辑优化
- * 2. 进行物理优化
- * 3. 添加投影操作
  */
-std::shared_ptr<Plan> Planner::generate_select_plan(std::shared_ptr<Query> query, Context *context) {
+std::shared_ptr<Plan> Planner::generate_select_plan(std::shared_ptr<Query> query, Context *context)
+{
     // 逻辑优化
     query = logical_optimization(std::move(query), context);
 
     // 物理优化
     auto sel_cols = query->cols;
     std::shared_ptr<Plan> plannerRoot = physical_optimization(query, context);
-    
-    // 添加投影操作，只保留需要的列
-    plannerRoot = std::make_shared<ProjectionPlan>(T_Projection, std::move(plannerRoot), 
-                                                        std::move(sel_cols));
+
+    // 检查是否是聚合语句，有 group 要走聚合
+    bool is_agg = !query->group_bys.empty();
+    if (!is_agg)
+    {
+        for (auto &agg_type : query->agg_types)
+        {
+            if (agg_type != AGG_COL)
+            {
+                is_agg = true;
+                break;
+            }
+        }
+    }
+
+    // 生成聚合计划
+    if (is_agg)
+    {
+        plannerRoot = std::make_shared<AggregatePlan>(T_Aggregate, std::move(plannerRoot), query->cols,
+                                                      query->agg_types, query->group_bys, query->havings);
+    }
+
+    // TODO 待会处理别名
+    plannerRoot = std::make_shared<ProjectionPlan>(T_Projection, std::move(plannerRoot),
+                                                   std::move(sel_cols), std::move(query->alias));
 
     return plannerRoot;
 }

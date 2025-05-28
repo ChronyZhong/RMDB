@@ -1,6 +1,6 @@
-import os;
-import time;
-import sys;
+import os
+import time
+import sys
 # test : basic_query
 NUM_TESTS = 5
 SCORES = [25, 15, 15, 15, 30]
@@ -82,11 +82,14 @@ def run(test_file):
         if value != 0:
             match = False
             if value > 0:
-                print('In basic query test'+str(test_index),'Mismatch,your answer lack items')
+                print('In basic query test'+str(test_index),'Mismatch,your answer lacks items:', key)
             else :
-                print('In basic query test'+str(test_index),'Mismatch,your answer has redundant items')
+                print('In basic query test'+str(test_index),'Mismatch,your answer has redundant items:', key)
     if match :
         score += SCORES[test_index-1]
+        print(f'Test {test_index} passed. Score: {SCORES[test_index-1]}')
+    else:
+        print(f'Test {test_index} failed.')
     # close server
     os.system("ps -ef | grep rmdb | grep -v grep | awk '{print $2}' | xargs kill -9")
     print("finish kill")

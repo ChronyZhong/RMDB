@@ -20,6 +20,7 @@ See the Mulan PSL v2 for more details. */
 #include "executor_update.h"       // 更新算子 - 修改表中的记录
 #include "index/ix.h"
 #include "record_printer.h"
+#include "executor_aggregate.h"
 
 const char *help_info = "Supported SQL syntax:\n"
                    "  command ;\n"
@@ -165,26 +166,47 @@ void QlManager::select_from(std::unique_ptr<AbstractExecutor> executorTreeRoot, 
     for(int i = 0; i < captions.size(); ++i) {
         outfile << " " << captions[i] << " |";
     }
-    outfile << "\n";
-
-    // Print records
+    outfile << "\n";    // Print records
     size_t num_rec = 0;
     // 执行query_plan
     for (executorTreeRoot->beginTuple(); !executorTreeRoot->is_end(); executorTreeRoot->nextTuple()) {
         auto Tuple = executorTreeRoot->Next();
         std::vector<std::string> columns;
-        for (auto &col : executorTreeRoot->cols()) {
-            std::string col_str;
-            char *rec_buf = Tuple->data + col.offset;
-            if (col.type == TYPE_INT) {
-                col_str = std::to_string(*(int *)rec_buf);
-            } else if (col.type == TYPE_FLOAT) {
-                col_str = std::to_string(*(float *)rec_buf);
-            } else if (col.type == TYPE_STRING) {
-                col_str = std::string((char *)rec_buf, col.len);
-                col_str.resize(strlen(col_str.c_str()));
+        
+        // 获取执行器返回的所有列信息
+        const auto& cols_info = executorTreeRoot->cols();
+        
+        if (cols_info.size() == sel_cols.size()) {
+            // 如果列数相同（这是常见情况），直接按顺序处理每一列
+            for (auto &col : cols_info) {
+                std::string col_str;
+                char *rec_buf = Tuple->data + col.offset;
+                if (col.type == TYPE_INT) {
+                    col_str = std::to_string(*(int *)rec_buf);
+                } else if (col.type == TYPE_FLOAT) {
+                    col_str = std::to_string(*(float *)rec_buf);
+                } else if (col.type == TYPE_STRING) {
+                    col_str = std::string((char *)rec_buf, col.len);
+                    col_str.resize(strlen(col_str.c_str()));
+                }
+                columns.push_back(col_str);
             }
-            columns.push_back(col_str);
+        } else {
+            // 错误情况，输出一个警告信息并尝试按照执行器列输出
+            std::cerr << "Warning: Column count mismatch between selected columns and executor output" << std::endl;
+            for (auto &col : cols_info) {
+                std::string col_str;
+                char *rec_buf = Tuple->data + col.offset;
+                if (col.type == TYPE_INT) {
+                    col_str = std::to_string(*(int *)rec_buf);
+                } else if (col.type == TYPE_FLOAT) {
+                    col_str = std::to_string(*(float *)rec_buf);
+                } else if (col.type == TYPE_STRING) {
+                    col_str = std::string((char *)rec_buf, col.len);
+                    col_str.resize(strlen(col_str.c_str()));
+                }
+                columns.push_back(col_str);
+            }
         }
         // print record into buffer
         rec_printer.print_record(columns, context);

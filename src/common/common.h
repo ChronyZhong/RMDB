@@ -13,11 +13,19 @@ See the Mulan PSL v2 for more details. */
 #include <cassert>
 #include <cstring>
 #include <memory>
+#include <set>
 #include <string>
+#include <utility>
 #include <vector>
+#include <parser/ast.h>
+
 #include "defs.h"
 #include "record/rm_defs.h"
 
+class Plan;
+// 这里使用前置声明避免头文件互相包含 common.h - analyze.h
+class Query;
+class AbstractExecutor;
 
 struct TabCol {
     std::string tab_name;
@@ -90,16 +98,40 @@ struct Value {
             memcpy(raw->data, str_val.c_str(), str_val.size());
         }
     }
+    
+    bool operator==(const Value &other) const
+    {
+        if (type != other.type)
+            return false;
+        switch (type)
+        {
+        case TYPE_INT:
+            return int_val == other.int_val;
+        case TYPE_FLOAT:
+            return float_val == other.float_val;
+        case TYPE_STRING:
+            return str_val == other.str_val;
+        default:
+            return false;
+        }
+    }
 };
 
-enum CompOp { OP_EQ, OP_NE, OP_LT, OP_GT, OP_LE, OP_GE };
+enum CompOp { OP_EQ, OP_NE, OP_LT, OP_GT, OP_LE, OP_GE, OP_IN };
 
-struct Condition {
-    TabCol lhs_col;   // left-hand side column
-    CompOp op;        // comparison operator
-    bool is_rhs_val;  // true if right-hand side is a value (not a column)
-    TabCol rhs_col;   // right-hand side column
-    Value rhs_val;    // right-hand side value
+struct Condition
+{
+    AggType agg_type;
+    TabCol lhs_col;                         // left-hand side column
+    CompOp op;                              // comparison operator
+    bool is_rhs_val;                        // true if right-hand side is a value (not a column)
+    bool is_sub_query;                      // 是否是子查询
+    std::shared_ptr<Query> sub_query;       // 子查询
+    std::shared_ptr<Plan> sub_query_plan;   // 子查询计划
+    std::shared_ptr<AbstractExecutor> prev; // 子查询算子
+    TabCol rhs_col;                         // right-hand side column
+    Value rhs_val;                          // right-hand side value
+    std::vector<Value> rhs_value_list;      // 值列表
 };
 
 struct SetClause {

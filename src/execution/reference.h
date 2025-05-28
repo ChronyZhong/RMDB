@@ -285,7 +285,8 @@ private:
     bool is_empty_table_{false};
 
 public:
-    AggregateExecutor(std::unique_ptr<AbstractExecutor> prev, const std::vector<TabCol> &sel_cols,
+    AggregateExecutor(std::unique_ptr<AbstractExecutor> prev,
+                      const std::vector<TabCol> &sel_cols,
                       std::vector<AggType> agg_types, const std::vector<TabCol> &group_bys,
                       std::vector<Condition> having_conds,
                       Context *context)
