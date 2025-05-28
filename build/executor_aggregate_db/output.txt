@@ -1,45 +1,14 @@
 | max_id |
+| 4 |
+| min_score |
+| 74.500000 |
+| avg_score |
+| 90.125000 |
+| course_num |
+| 8 |
+| row_num |
+| 8 |
+| row_num |
 | 0 |
-| max_id |
-| 0 |
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-failure
-| id |
-| 4 |
-| id |
-| 4 |
-| max_id |
-| 4 |
-| max_id |
-| 4 |
-| max_id |
-| 4 |
-| max_id |
-| 4 |
-| max_id |
-| 4 |
-| max_id |
-| 4 |
+| sum_score |
+| 189.000000 |
