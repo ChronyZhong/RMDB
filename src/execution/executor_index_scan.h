@@ -33,27 +33,41 @@ class IndexScanExecutor : public AbstractExecutor {
     std::unique_ptr<RecScan> scan_;
 
     SmManager *sm_manager_;
+    bool gap_mode_;
 
-   public:
-    IndexScanExecutor(SmManager *sm_manager, std::string tab_name, std::vector<Condition> conds, std::vector<std::string> index_col_names,
-                    Context *context) {
+public:
+    IndexScanExecutor(SmManager *sm_manager, std::string tab_name, std::vector<Condition> conds,
+                      std::vector<std::string> index_col_names,
+                      Context *context, bool gap_mode = false) : sm_manager_(sm_manager),
+                                                                 tab_name_(std::move(tab_name)),
+                                                                 conds_(std::move(conds)),
+                                                                 index_col_names_(std::move(index_col_names)),
+                                                                 gap_mode_(gap_mode)
+    {
         sm_manager_ = sm_manager;
         context_ = context;
         tab_name_ = std::move(tab_name);
         tab_ = sm_manager_->db_.get_table(tab_name_);
         conds_ = std::move(conds);
         // index_no_ = index_no;
-        index_col_names_ = index_col_names; 
+        index_col_names_ = index_col_names;
         index_meta_ = *(tab_.get_index_meta(index_col_names_));
         fh_ = sm_manager_->fhs_.at(tab_name_).get();
         cols_ = tab_.cols;
         len_ = cols_.back().offset + cols_.back().len;
         std::map<CompOp, CompOp> swap_op = {
-            {OP_EQ, OP_EQ}, {OP_NE, OP_NE}, {OP_LT, OP_GT}, {OP_GT, OP_LT}, {OP_LE, OP_GE}, {OP_GE, OP_LE},
+            {OP_EQ, OP_EQ},
+            {OP_NE, OP_NE},
+            {OP_LT, OP_GT},
+            {OP_GT, OP_LT},
+            {OP_LE, OP_GE},
+            {OP_GE, OP_LE},
         };
 
-        for (auto &cond : conds_) {
-            if (cond.lhs_col.tab_name != tab_name_) {
+        for (auto &cond : conds_)
+        {
+            if (cond.lhs_col.tab_name != tab_name_)
+            {
                 // lhs is on other table, now rhs must be on this table
                 assert(!cond.is_rhs_val && cond.rhs_col.tab_name == tab_name_);
                 // swap lhs and rhs

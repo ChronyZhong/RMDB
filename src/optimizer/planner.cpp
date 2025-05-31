@@ -459,7 +459,6 @@ std::shared_ptr<Plan> Planner::generate_select_plan(std::shared_ptr<Query> query
                                                       query->agg_types, query->group_bys, query->havings);
     }
 
-    // TODO 待会处理别名
     plannerRoot = std::make_shared<ProjectionPlan>(T_Projection, std::move(plannerRoot),
                                                    std::move(sel_cols), std::move(query->alias));
 

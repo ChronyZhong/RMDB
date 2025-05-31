@@ -1,14 +1,4 @@
 | max_id |
-| 4 |
-| min_score |
-| 74.500000 |
-| avg_score |
-| 90.125000 |
-| course_num |
-| 8 |
-| row_num |
-| 8 |
-| row_num |
-| 0 |
-| sum_score |
-| 189.000000 |
+| 1 |
+| id | max_score | min_score | sum_score |
+| 1 | 99.000000 | 92.000000 | 286.000000 |

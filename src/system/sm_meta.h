@@ -20,22 +20,31 @@ See the Mulan PSL v2 for more details. */
 #include "sm_defs.h"
 
 /* 字段元数据 */
-struct ColMeta {
-    std::string tab_name;   // 字段所属表名称
-    std::string name;       // 字段名称
-    ColType type;           // 字段类型
-    int len;                // 字段长度
-    int offset;             // 字段位于记录中的偏移量
-    bool index;             /** unused */
+struct ColMeta
+{
+    std::string tab_name; // 字段所属表名称
+    std::string name;     // 字段名称
+    ColType type;         // 字段类型
+    int len;              // 字段长度
+    int offset;           // 字段位于记录中的偏移量
+    bool index;           /** unused */
 
-    friend std::ostream &operator<<(std::ostream &os, const ColMeta &col) {
+    friend std::ostream &operator<<(std::ostream &os, const ColMeta &col)
+    {
         // ColMeta中有各个基本类型的变量，然后调用重载的这些变量的操作符<<（具体实现逻辑在defs.h）
         return os << col.tab_name << ' ' << col.name << ' ' << col.type << ' ' << col.len << ' ' << col.offset << ' '
                   << col.index;
     }
 
-    friend std::istream &operator>>(std::istream &is, ColMeta &col) {
+    friend std::istream &operator>>(std::istream &is, ColMeta &col)
+    {
         return is >> col.tab_name >> col.name >> col.type >> col.len >> col.offset >> col.index;
+    }
+
+    // 重载相等运算符
+    bool operator==(const ColMeta &other) const
+    {
+        return tab_name == other.tab_name && name == other.name;
     }
 };
 
