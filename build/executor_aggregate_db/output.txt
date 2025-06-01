@@ -1,4 +1,20 @@
 | max_id |
-| 1 |
-| id | max_score | min_score | sum_score |
-| 1 | 99.000000 | 92.000000 | 286.000000 |
+| 4 |
+| min_score |
+| 74.500000 |
+| min_score |
+| 74.500000 |
+| avg_score |
+| 360.500000 |
+| avg_score |
+| 360.500000 |
+| avg_score |
+| 360.500000 |
+| avg_score |
+| 360.500000 |
+| avg_score |
+| 23.750000 |
+| avg_score |
+| 0.000000 |
+| avg_score |
+| 90.125000 |

@@ -98,6 +98,8 @@ private:
     std::vector<ColMeta> group_bys_;      // 分组列元数据
     std::vector<Condition> having_conds_; // HAVING条件
     std::vector<ColMeta> having_cols_;
+    int count = 0;
+    int having_count = 0;
 
     // 结果存储
     std::unordered_map<AggregateKey, AggregateValue, AggregateKeyHash, AggregateKeyEqual> hash_table_;
@@ -213,6 +215,12 @@ public:
                     v.init_raw(sizeof(int));
                     values.emplace_back(v);
                 }
+                else if (agg_types_[i] == AGG_AVG)
+                {
+                    values.emplace_back(extractColumnValue(record.get(), sel_cols_[i]));
+                    count++;
+                }
+
                 else if (agg_types_[i] != AGG_COL)
                 {
                     values.emplace_back(extractColumnValue(record.get(), sel_cols_[i]));
@@ -234,6 +242,11 @@ public:
                     v.init_raw(sizeof(int));
                     having_values.emplace_back(v);
                 }
+                else if (having_conds_[i].agg_type == AGG_AVG) 
+                {
+                    having_values.emplace_back(extractColumnValue(record.get(), having_cols_[i]));
+                    having_count++;
+                }
                 else
                 {
                     having_values.emplace_back(extractColumnValue(record.get(), having_cols_[i]));
@@ -245,7 +258,67 @@ public:
         }
 
         it_ = hash_table_.begin();
-        
+
+        // 处理AVG聚合函数的结果计算
+        for (auto &[key, agg_val] : hash_table_)
+        {
+            // 处理SELECT中的AVG聚合
+            for (std::size_t i = 0; i < agg_types_.size(); ++i)
+            {
+                if (agg_types_[i] == AGG_AVG)
+                {
+                    auto &value = agg_val.values[i];
+                    switch (value.type)
+                    {
+                        case TYPE_INT:
+                        {
+                            const int *intPtr = reinterpret_cast<const int *>(value.raw->data);
+                            const int intValue = *intPtr;
+                            const int res = intValue / count;  // 计算平均值
+                            memcpy(value.raw->data, &res, sizeof(int));  // 将结果写回原内存
+                            break;
+                        }
+                        case TYPE_FLOAT:
+                        {
+                            const float *floatPtr = reinterpret_cast<const float *>(value.raw->data);
+                            const float floatValue = *floatPtr;
+                            const float res = floatValue / count;  // 计算平均值
+                            memcpy(value.raw->data, &res, sizeof(float));  // 将结果写回原内存
+                            break;
+                        }
+                    }
+                }
+            }
+            
+            // 处理HAVING中的AVG聚合
+            for (std::size_t i = 0; i < having_conds_.size(); ++i)
+            {
+                if (having_conds_[i].agg_type == AGG_AVG)
+                {
+                    auto &having_value = agg_val.having_values[i];
+                    switch (having_value.type)
+                    {
+                        case TYPE_INT:
+                        {
+                            const int *intPtr = reinterpret_cast<const int *>(having_value.raw->data);
+                            const int intValue = *intPtr;
+                            const int res = intValue / having_count;  // 计算平均值
+                            memcpy(having_value.raw->data, &res, sizeof(int));  // 将结果写回原内存
+                            break;
+                        }
+                        case TYPE_FLOAT:
+                        {
+                            const float *floatPtr = reinterpret_cast<const float *>(having_value.raw->data);
+                            const float floatValue = *floatPtr;
+                            const float res = floatValue / having_count;  // 计算平均值
+                            memcpy(having_value.raw->data, &res, sizeof(float));  // 将结果写回原内存
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
         // 处理空表情况
         if (it_ == hash_table_.end())
         {
@@ -321,13 +394,13 @@ public:
         // 输出聚合结果
         for (std::size_t i = 0; i < agg_types_.size(); ++i)
         {
+            auto &value = it_->second.values[i];
             if (agg_types_[i] == AGG_COL)
             {
                 continue;
             }
-            auto &value = it_->second.values[i];
             
-            if (agg_types_[i] == AGG_COUNT)
+            else if (agg_types_[i] == AGG_COUNT )
             {
                 memcpy(record->data + offset, &value.int_val, sel_cols_[i].len);
             }
@@ -472,6 +545,7 @@ private:
         return {values, having_values};
     }
 
+
     void combineAggregateValues(AggregateValue *result, const AggregateValue &input)
     {
         for (std::size_t i = 0; i < agg_types_.size(); i++)
@@ -502,6 +576,12 @@ private:
                 break;
             }
             case AGG_SUM:
+            {
+                auto &lhs = result->values[i];
+                const auto &rhs = input.values[i];
+                add(lhs.raw->data, rhs.raw->data, lhs.type);
+                break;
+            }
             case AGG_AVG:
             {
                 auto &lhs = result->values[i];
@@ -518,37 +598,43 @@ private:
         {
             switch (having_conds_[i].agg_type)
             {
-            case AGG_COUNT:
-                result->having_values[i].int_val += 1;
-                break;
-            case AGG_MAX:
-            {
-                auto &lhs = result->having_values[i];
-                auto &rhs = input.having_values[i];
-                if (compare(lhs.raw->data, rhs.raw->data, lhs.str_val.size(), lhs.type) < 0)
+                case AGG_COUNT:
+                    result->having_values[i].int_val += 1;
+                    break;
+                case AGG_MAX:
                 {
-                    lhs = rhs;
+                    auto &lhs = result->having_values[i];
+                    auto &rhs = input.having_values[i];
+                    if (compare(lhs.raw->data, rhs.raw->data, lhs.str_val.size(), lhs.type) < 0)
+                    {
+                        lhs = rhs;
+                    }
+                    break;
                 }
-                break;
-            }
-            case AGG_MIN:
-            {
-                auto &lhs = result->having_values[i];
-                const auto &rhs = input.having_values[i];
-                if (compare(lhs.raw->data, rhs.raw->data, lhs.str_val.size(), lhs.type) > 0)
+                case AGG_MIN:
                 {
-                    lhs = rhs;
+                    auto &lhs = result->having_values[i];
+                    const auto &rhs = input.having_values[i];
+                    if (compare(lhs.raw->data, rhs.raw->data, lhs.str_val.size(), lhs.type) > 0)
+                    {
+                        lhs = rhs;
+                    }
+                    break;
                 }
-                break;
-            }
-            case AGG_SUM:
-            case AGG_AVG:
-            {
-                auto &lhs = result->having_values[i];
-                const auto &rhs = input.having_values[i];
-                add(lhs.raw->data, rhs.raw->data, lhs.type);
-                break;
-            }
+                case AGG_SUM:
+                {
+                    auto &lhs = result->having_values[i];
+                    const auto &rhs = input.having_values[i];
+                    add(lhs.raw->data, rhs.raw->data, lhs.type);
+                    break;
+                }
+                case AGG_AVG:
+                {
+                    auto &lhs = result->having_values[i];
+                    const auto &rhs = input.having_values[i];
+                    add(lhs.raw->data, rhs.raw->data, lhs.type);
+                    break;
+                }
             }
         }
     }
