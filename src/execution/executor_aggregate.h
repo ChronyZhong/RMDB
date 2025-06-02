@@ -22,12 +22,56 @@ struct AggregateValue
 {
     std::vector<Value> values;        // select 里面的聚合值
     std::vector<Value> having_values; // having 里面的聚合值
+    std::vector<int> counts;          // select 中每个聚合函数的计数
+    std::vector<int> having_counts;   // having 中每个聚合函数的计数
 };
 
 // 聚合键
 struct AggregateKey
 {
     std::vector<Value> group_bys;
+
+    bool operator<(const AggregateKey &other) const
+    {
+        if (group_bys.size() != other.group_bys.size())
+        {
+            return group_bys.size() < other.group_bys.size();
+        }
+
+        for (size_t i = 0; i < group_bys.size(); ++i)
+        {
+            const auto &lhs = group_bys[i];
+            const auto &rhs = other.group_bys[i];
+
+            if (lhs.type != rhs.type)
+            {
+                return lhs.type < rhs.type;
+            }
+
+            switch (lhs.type)
+            {
+            case TYPE_INT:
+                if (lhs.int_val != rhs.int_val)
+                {
+                    return lhs.int_val < rhs.int_val;
+                }
+                break;
+            case TYPE_FLOAT:
+                if (lhs.float_val != rhs.float_val)
+                {
+                    return lhs.float_val < rhs.float_val;
+                }
+                break;
+            case TYPE_STRING:
+                if (lhs.str_val != rhs.str_val)
+                {
+                    return lhs.str_val < rhs.str_val;
+                }
+                break;
+            }
+        }
+        return false; // 相等
+    }
 };
 
 struct AggregateKeyHash
@@ -98,12 +142,10 @@ private:
     std::vector<ColMeta> group_bys_;      // 分组列元数据
     std::vector<Condition> having_conds_; // HAVING条件
     std::vector<ColMeta> having_cols_;
-    int count = 0;
-    int having_count = 0;
 
     // 结果存储
-    std::unordered_map<AggregateKey, AggregateValue, AggregateKeyHash, AggregateKeyEqual> hash_table_;
-    std::unordered_map<AggregateKey, AggregateValue, AggregateKeyHash, AggregateKeyEqual>::iterator it_;
+    std::map<AggregateKey, AggregateValue> hash_table_;
+    std::map<AggregateKey, AggregateValue>::iterator it_;
     
     // 元数据
     std::vector<ColMeta> cols_; // scan后生成的记录的字段
@@ -218,9 +260,7 @@ public:
                 else if (agg_types_[i] == AGG_AVG)
                 {
                     values.emplace_back(extractColumnValue(record.get(), sel_cols_[i]));
-                    count++;
                 }
-
                 else if (agg_types_[i] != AGG_COL)
                 {
                     values.emplace_back(extractColumnValue(record.get(), sel_cols_[i]));
@@ -245,7 +285,6 @@ public:
                 else if (having_conds_[i].agg_type == AGG_AVG) 
                 {
                     having_values.emplace_back(extractColumnValue(record.get(), having_cols_[i]));
-                    having_count++;
                 }
                 else
                 {
@@ -253,71 +292,61 @@ public:
                 }
             }
 
-            insertCombine({keys}, {values, having_values});
+            insertCombine({keys}, {values, having_values, {}, {}});
             prev_->nextTuple();
         }
 
-        it_ = hash_table_.begin();
-
-        // 处理AVG聚合函数的结果计算
+        // 计算最终的聚合结果（包括AVG）
         for (auto &[key, agg_val] : hash_table_)
         {
             // 处理SELECT中的AVG聚合
             for (std::size_t i = 0; i < agg_types_.size(); ++i)
             {
-                if (agg_types_[i] == AGG_AVG)
+                if (agg_types_[i] == AGG_AVG && agg_val.counts[i] > 0)
                 {
                     auto &value = agg_val.values[i];
-                    switch (value.type)
+                    // AVG结果统一转换为float类型
+                    float sum_value = 0.0f;
+                    if (value.type == TYPE_INT)
                     {
-                        case TYPE_INT:
-                        {
-                            const int *intPtr = reinterpret_cast<const int *>(value.raw->data);
-                            const int intValue = *intPtr;
-                            const int res = intValue / count;  // 计算平均值
-                            memcpy(value.raw->data, &res, sizeof(int));  // 将结果写回原内存
-                            break;
-                        }
-                        case TYPE_FLOAT:
-                        {
-                            const float *floatPtr = reinterpret_cast<const float *>(value.raw->data);
-                            const float floatValue = *floatPtr;
-                            const float res = floatValue / count;  // 计算平均值
-                            memcpy(value.raw->data, &res, sizeof(float));  // 将结果写回原内存
-                            break;
-                        }
+                        const int *intPtr = reinterpret_cast<const int *>(value.raw->data);
+                        sum_value = static_cast<float>(*intPtr);
                     }
+                    else if (value.type == TYPE_FLOAT)
+                    {
+                        const float *floatPtr = reinterpret_cast<const float *>(value.raw->data);
+                        sum_value = *floatPtr;
+                    }
+                    const float res = sum_value / agg_val.counts[i];
+                    memcpy(value.raw->data, &res, sizeof(float));
                 }
             }
             
             // 处理HAVING中的AVG聚合
             for (std::size_t i = 0; i < having_conds_.size(); ++i)
             {
-                if (having_conds_[i].agg_type == AGG_AVG)
+                if (having_conds_[i].agg_type == AGG_AVG && agg_val.having_counts[i] > 0)
                 {
                     auto &having_value = agg_val.having_values[i];
-                    switch (having_value.type)
+                    // AVG结果统一转换为float类型
+                    float sum_value = 0.0f;
+                    if (having_value.type == TYPE_INT)
                     {
-                        case TYPE_INT:
-                        {
-                            const int *intPtr = reinterpret_cast<const int *>(having_value.raw->data);
-                            const int intValue = *intPtr;
-                            const int res = intValue / having_count;  // 计算平均值
-                            memcpy(having_value.raw->data, &res, sizeof(int));  // 将结果写回原内存
-                            break;
-                        }
-                        case TYPE_FLOAT:
-                        {
-                            const float *floatPtr = reinterpret_cast<const float *>(having_value.raw->data);
-                            const float floatValue = *floatPtr;
-                            const float res = floatValue / having_count;  // 计算平均值
-                            memcpy(having_value.raw->data, &res, sizeof(float));  // 将结果写回原内存
-                            break;
-                        }
+                        const int *intPtr = reinterpret_cast<const int *>(having_value.raw->data);
+                        sum_value = static_cast<float>(*intPtr);
                     }
+                    else if (having_value.type == TYPE_FLOAT)
+                    {
+                        const float *floatPtr = reinterpret_cast<const float *>(having_value.raw->data);
+                        sum_value = *floatPtr;
+                    }
+                    const float res = sum_value / agg_val.having_counts[i];
+                    memcpy(having_value.raw->data, &res, sizeof(float));
                 }
             }
         }
+
+        it_ = hash_table_.begin();
 
         // 处理空表情况
         if (it_ == hash_table_.end())
@@ -437,7 +466,8 @@ private:
     {
         for (std::size_t i = 0; i < having_conds_.size(); ++i)
         {
-            if (!cmp_cond(agg_val.having_values[i], having_conds_[i].rhs_val, having_conds_[i]))
+            Value having_result = agg_val.having_values[i];
+            if (!cmp_cond(having_result, having_conds_[i].rhs_val, having_conds_[i]))
             {
                 return false;
             }
@@ -453,7 +483,19 @@ private:
             throw IncompatibleTypeError(coltype2str(l_rec.type), coltype2str(r_rec.type));
         }
         
-        int cmp = compare(l_rec.raw->data, r_rec.raw->data, l_rec.str_val.size(), l_rec.type);
+        int cmp;
+        // 特殊处理COUNT聚合：如果是COUNT聚合结果，直接使用int_val比较
+        if (cond.agg_type == AGG_COUNT && l_rec.type == TYPE_INT)
+        {
+            if (l_rec.int_val < r_rec.int_val) cmp = -1;
+            else if (l_rec.int_val > r_rec.int_val) cmp = 1;
+            else cmp = 0;
+        }
+        else
+        {
+            cmp = compare(l_rec.raw->data, r_rec.raw->data, l_rec.str_val.size(), l_rec.type);
+        }
+        
         switch (cond.op)
         {
         case OP_EQ: return cmp == 0;
@@ -496,6 +538,8 @@ private:
     {
         std::vector<Value> values;
         std::vector<Value> having_values;
+        std::vector<int> counts(agg_types_.size(), 0);
+        std::vector<int> having_counts(having_conds_.size(), 0);
         
         for (std::size_t i = 0; i < agg_types_.size(); ++i)
         {
@@ -507,12 +551,16 @@ private:
                 v.set_int(1);
                 v.init_raw(sizeof(int));
                 values.emplace_back(v);
+                counts[i] = 1;
                 break;
             }
+            case AGG_AVG:
+                values.emplace_back(input.values[i]);
+                counts[i] = 1;
+                break;
             case AGG_MAX:
             case AGG_MIN:
             case AGG_SUM:
-            case AGG_AVG:
                 values.emplace_back(input.values[i]);
                 break;
             case AGG_COL:
@@ -531,20 +579,23 @@ private:
                 v.set_int(1);
                 v.init_raw(sizeof(int));
                 having_values.emplace_back(v);
+                having_counts[i] = 1;
                 break;
             }
+            case AGG_AVG:
+                having_values.emplace_back(input.having_values[i]);
+                having_counts[i] = 1;
+                break;
             case AGG_MAX:
             case AGG_MIN:
             case AGG_SUM:
-            case AGG_AVG:
                 having_values.emplace_back(input.having_values[i]);
                 break;
             }
         }
 
-        return {values, having_values};
+        return {values, having_values, counts, having_counts};
     }
-
 
     void combineAggregateValues(AggregateValue *result, const AggregateValue &input)
     {
@@ -554,7 +605,16 @@ private:
             {
             case AGG_COUNT:
                 result->values[i].int_val += 1;
+                result->counts[i]++;
                 break;
+            case AGG_AVG:
+            {
+                auto &lhs = result->values[i];
+                const auto &rhs = input.values[i];
+                add(lhs.raw->data, rhs.raw->data, lhs.type);
+                result->counts[i]++;
+                break;
+            }
             case AGG_MAX:
             {
                 auto &lhs = result->values[i];
@@ -582,13 +642,6 @@ private:
                 add(lhs.raw->data, rhs.raw->data, lhs.type);
                 break;
             }
-            case AGG_AVG:
-            {
-                auto &lhs = result->values[i];
-                const auto &rhs = input.values[i];
-                add(lhs.raw->data, rhs.raw->data, lhs.type);
-                break;
-            }
             case AGG_COL:
                 break;
             }
@@ -600,7 +653,16 @@ private:
             {
                 case AGG_COUNT:
                     result->having_values[i].int_val += 1;
+                    result->having_counts[i]++;
                     break;
+                case AGG_AVG:
+                {
+                    auto &lhs = result->having_values[i];
+                    const auto &rhs = input.having_values[i];
+                    add(lhs.raw->data, rhs.raw->data, lhs.type);
+                    result->having_counts[i]++;
+                    break;
+                }
                 case AGG_MAX:
                 {
                     auto &lhs = result->having_values[i];
@@ -622,13 +684,6 @@ private:
                     break;
                 }
                 case AGG_SUM:
-                {
-                    auto &lhs = result->having_values[i];
-                    const auto &rhs = input.having_values[i];
-                    add(lhs.raw->data, rhs.raw->data, lhs.type);
-                    break;
-                }
-                case AGG_AVG:
                 {
                     auto &lhs = result->having_values[i];
                     const auto &rhs = input.having_values[i];

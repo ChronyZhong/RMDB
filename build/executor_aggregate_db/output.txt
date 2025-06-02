@@ -1,20 +1,196 @@
-| max_id |
-| 4 |
-| min_score |
-| 74.500000 |
-| min_score |
-| 74.500000 |
-| avg_score |
-| 360.500000 |
-| avg_score |
-| 360.500000 |
-| avg_score |
-| 360.500000 |
-| avg_score |
-| 360.500000 |
-| avg_score |
-| 23.750000 |
-| avg_score |
-| 0.000000 |
+| id | max_score | min_score | sum_score |
+| 3 | 94.500000 | 89.500000 | 276.500000 |
+| 2 | 93.500000 | 88.500000 | 271.000000 |
+| 1 | 99.000000 | 92.000000 | 286.000000 |
+| id | max_score | min_score | sum_score |
+| 3 | 94.500000 | 89.500000 | 276.500000 |
+| 2 | 93.500000 | 88.500000 | 271.000000 |
+| 1 | 99.000000 | 92.000000 | 286.000000 |
+| course | id | score |
+| DataStructure | 1 | 95.000000 |
+| DataStructure | 2 | 93.500000 |
+| DataStructure | 3 | 94.500000 |
+| ComputerNetworks | 1 | 99.000000 |
+| ComputerNetworks | 2 | 88.500000 |
+| ComputerNetworks | 3 | 92.500000 |
+| C++ | 1 | 92.000000 |
+| C++ | 2 | 89.000000 |
+| C++ | 3 | 89.500000 |
+| id |
+| 1 |
+| 2 |
+| 3 |
+| 1 |
+| 2 |
+| 3 |
+| 1 |
+| 2 |
+| 3 |
+| id | max_score | min_score | sum_score |
+| 3 | 94.500000 | 89.500000 | 276.500000 |
+| 2 | 93.500000 | 88.500000 | 271.000000 |
+| 1 | 99.000000 | 92.000000 | 286.000000 |
+| id | max_score | min_score | sum_score |
+| 3 | 94.500000 | 89.500000 | 276.500000 |
+| 2 | 93.500000 | 88.500000 | 271.000000 |
+| 1 | 99.000000 | 92.000000 | 286.000000 |
+| id | max_score | min_score | sum_score |
+| 1 | 99.000000 | 92.000000 | 286.000000 |
+| 2 | 93.500000 | 88.500000 | 271.000000 |
+| 3 | 94.500000 | 89.500000 | 276.500000 |
+| id | max_score | min_score | sum_score |
+| 1 | 99.000000 | 92.000000 | 286.000000 |
+| 2 | 93.500000 | 88.500000 | 271.000000 |
+| 3 | 94.500000 | 89.500000 | 276.500000 |
+| course | id | score |
+| DataStructure | 1 | 95.000000 |
+| DataStructure | 2 | 93.500000 |
+| DataStructure | 3 | 94.500000 |
+| ComputerNetworks | 1 | 99.000000 |
+| ComputerNetworks | 2 | 88.500000 |
+| ComputerNetworks | 3 | 92.500000 |
+| C++ | 1 | 92.000000 |
+| C++ | 2 | 89.000000 |
+| C++ | 3 | 89.500000 |
+| ParallelCompute | 1 | 100.000000 |
+| id | max_score |
+| id | max_score | min_score |
+| id | COUNT(*) | max_score |
+| 1 | 4 | 100.000000 |
+| 2 | 3 | 93.500000 |
+| 3 | 3 | 94.500000 |
+| course | id | score |
+| DataStructure | 1 | 95.000000 |
+| DataStructure | 2 | 93.500000 |
+| DataStructure | 3 | 94.500000 |
+| ComputerNetworks | 1 | 99.000000 |
+| ComputerNetworks | 2 | 88.500000 |
+| ComputerNetworks | 3 | 92.500000 |
+| C++ | 1 | 92.000000 |
+| C++ | 2 | 89.000000 |
+| C++ | 3 | 89.500000 |
+| ParallelCompute | 1 | 100.000000 |
+| id | max_score | min_score |
+| id | max_score | min_score |
+| course | id | score |
+| DataStructure | 1 | 95.000000 |
+| DataStructure | 2 | 93.500000 |
+| DataStructure | 3 | 94.500000 |
+| ComputerNetworks | 1 | 99.000000 |
+| ComputerNetworks | 2 | 88.500000 |
+| ComputerNetworks | 3 | 92.500000 |
+| C++ | 1 | 92.000000 |
+| C++ | 2 | 89.000000 |
+| C++ | 3 | 89.500000 |
+| ParallelCompute | 1 | 100.000000 |
+| id | max_score |
+| id | max_score |
+| 1 | 100.000000 |
+| id | max_score | min_score |
+| 1 | 100.000000 | 92.000000 |
+| 2 | 93.500000 | 88.500000 |
+| 3 | 94.500000 | 89.500000 |
 | avg_score |
 | 90.125000 |
+| id | max_score | min_score | sum_score |
+| 1 | 99.000000 | 92.000000 | 286.000000 |
+| 2 | 93.500000 | 88.500000 | 271.000000 |
+| 3 | 94.500000 | 89.500000 | 276.500000 |
+| id | max_score |
+| id | max_score |
+| 1 | 100.000000 |
+| id | max_score | min_score |
+| 1 | 100.000000 | 92.000000 |
+| 2 | 93.500000 | 88.500000 |
+| 3 | 94.500000 | 89.500000 |
+| course | row_num | student_num | top_score | lowest_score |
+| C++ | 3 | 3 | 92.000000 | 89.000000 |
+| ComputerNetworks | 3 | 3 | 99.000000 | 88.500000 |
+| DataStructure | 3 | 3 | 95.000000 | 93.500000 |
+| ParallelCompute | 1 | 1 | 100.000000 | 100.000000 |
+| course | id | score |
+| ComputerNetworks | 1 | 99.000000 |
+| ComputerNetworks | 2 | 88.500000 |
+| ComputerNetworks | 3 | 92.500000 |
+| DataStructure | 1 | 95.000000 |
+| DataStructure | 2 | 93.500000 |
+| DataStructure | 3 | 94.500000 |
+| ParallelCompute | 1 | 100.000000 |
+| C++ | 1 | 92.000000 |
+| C++ | 2 | 89.000000 |
+| C++ | 3 | 89.500000 |
+| course | id | score |
+| ParallelCompute | 1 | 100.000000 |
+| ComputerNetworks | 1 | 99.000000 |
+| DataStructure | 1 | 95.000000 |
+| DataStructure | 3 | 94.500000 |
+| DataStructure | 2 | 93.500000 |
+| ComputerNetworks | 3 | 92.500000 |
+| C++ | 1 | 92.000000 |
+| C++ | 3 | 89.500000 |
+| C++ | 2 | 89.000000 |
+| ComputerNetworks | 2 | 88.500000 |
+| course | id | score |
+| ComputerNetworks | 1 | 99.000000 |
+| ComputerNetworks | 2 | 88.500000 |
+| ComputerNetworks | 3 | 92.500000 |
+| DataStructure | 1 | 95.000000 |
+| DataStructure | 2 | 93.500000 |
+| DataStructure | 3 | 94.500000 |
+| ParallelCompute | 1 | 100.000000 |
+| C++ | 1 | 92.000000 |
+| C++ | 2 | 89.000000 |
+| C++ | 3 | 89.500000 |
+| course | id | score |
+| ParallelCompute | 1 | 100.000000 |
+| ComputerNetworks | 1 | 99.000000 |
+| DataStructure | 1 | 95.000000 |
+| DataStructure | 3 | 94.500000 |
+| DataStructure | 2 | 93.500000 |
+| ComputerNetworks | 3 | 92.500000 |
+| C++ | 1 | 92.000000 |
+| C++ | 3 | 89.500000 |
+| C++ | 2 | 89.000000 |
+| ComputerNetworks | 2 | 88.500000 |
+| course | id | score |
+| ComputerNetworks | 1 | 99.000000 |
+| ComputerNetworks | 2 | 88.500000 |
+| ComputerNetworks | 3 | 92.500000 |
+| DataStructure | 1 | 95.000000 |
+| DataStructure | 2 | 93.500000 |
+| DataStructure | 3 | 94.500000 |
+| ParallelCompute | 1 | 100.000000 |
+| C++ | 1 | 92.000000 |
+| C++ | 2 | 89.000000 |
+| C++ | 3 | 89.500000 |
+| course | id | score |
+| ParallelCompute | 1 | 100.000000 |
+| ComputerNetworks | 1 | 99.000000 |
+| DataStructure | 1 | 95.000000 |
+| DataStructure | 3 | 94.500000 |
+| DataStructure | 2 | 93.500000 |
+| ComputerNetworks | 3 | 92.500000 |
+| C++ | 1 | 92.000000 |
+| C++ | 3 | 89.500000 |
+| C++ | 2 | 89.000000 |
+| ComputerNetworks | 2 | 88.500000 |
+| course | id | score |
+| ParallelCompute | 1 | 100.000000 |
+| ComputerNetworks | 1 | 99.000000 |
+| DataStructure | 1 | 95.000000 |
+| DataStructure | 3 | 94.500000 |
+| DataStructure | 2 | 93.500000 |
+| ComputerNetworks | 3 | 92.500000 |
+| C++ | 1 | 92.000000 |
+| C++ | 3 | 89.500000 |
+| C++ | 2 | 89.000000 |
+| ComputerNetworks | 2 | 88.500000 |
+failure
+failure
+| id | score |
+| 1 | 95.000000 |
+| 2 | 93.500000 |
+| 3 | 94.500000 |
+| 1 | 99.000000 |
+| 2 | 88.500000 |
+| 3 | 92.500000 |

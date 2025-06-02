@@ -128,36 +128,34 @@ public:
 
 class SortPlan : public Plan
 {
-    public:
-        // 保持原有构造函数，向后兼容
-        SortPlan(PlanTag tag, std::shared_ptr<Plan> subplan, TabCol sel_col, bool is_desc)
-        {
-            Plan::tag = tag;
-            subplan_ = std::move(subplan);
-            sel_col_ = sel_col;
-            is_desc_ = is_desc;
-            has_limit_ = false;
-            limit_count_ = 0;
-        }
-        
-        // 新增LIMIT支持的构造函数
-        SortPlan(PlanTag tag, std::shared_ptr<Plan> subplan, TabCol sel_col, bool is_desc, size_t limit)
-        {
-            Plan::tag = tag;
-            subplan_ = std::move(subplan);
-            sel_col_ = sel_col;
-            is_desc_ = is_desc;
-            has_limit_ = true;
-            limit_count_ = limit;
-        }
-        
-        ~SortPlan(){}
-        
-        std::shared_ptr<Plan> subplan_;
-        TabCol sel_col_;
-        bool is_desc_;
-        bool has_limit_;
-        size_t limit_count_;
+public:
+    // 多列排序
+    SortPlan(PlanTag tag, std::shared_ptr<Plan> subplan, std::vector<TabCol> sel_cols, std::vector<bool> is_desc)
+    {
+        Plan::tag = tag;
+        subplan_ = std::move(subplan);
+        sel_cols_ = std::move(sel_cols);
+        is_desc_ = std::move(is_desc);
+    }
+
+    // 单列排序（保持向后兼容）
+    SortPlan(PlanTag tag, std::shared_ptr<Plan> subplan, TabCol sel_col, bool is_desc)
+    {
+        Plan::tag = tag;
+        subplan_ = std::move(subplan);
+        sel_cols_.push_back(sel_col);
+        is_desc_.push_back(is_desc);
+    }
+
+    ~SortPlan() {}
+
+    std::shared_ptr<Plan> subplan_;
+    std::vector<TabCol> sel_cols_; // 支持多列排序
+    std::vector<bool> is_desc_;    // 每列的排序方向
+
+    // 为了向后兼容，保留单个字段访问
+    TabCol sel_col() const { return sel_cols_.empty() ? TabCol{} : sel_cols_[0]; }
+    bool is_desc() const { return is_desc_.empty() ? false : is_desc_[0]; }
 };
 
 class AggregatePlan : public Plan

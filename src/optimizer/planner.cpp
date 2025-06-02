@@ -422,8 +422,8 @@ std::shared_ptr<Plan> Planner::generate_sort_plan(std::shared_ptr<Query> query, 
     }
     
     // 创建排序计划，指定排序方向
-    return std::make_shared<SortPlan>(T_Sort, std::move(plan), sel_col, 
-                                    x->order->orderby_dir == ast::OrderBy_DESC);
+    return std::make_shared<SortPlan>(T_Sort, std::move(plan), sel_col,
+                                      x->order ? (x->order->orderby_dir == ast::OrderBy_DESC) : false);
 }
 
 /**

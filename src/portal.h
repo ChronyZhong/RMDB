@@ -249,7 +249,7 @@ public:
         if (auto x = std::dynamic_pointer_cast<SortPlan>(plan))
         {
             return std::make_unique<SortExecutor>(convert_plan_executor(x->subplan_, context),
-                                                  x->sel_col_, x->is_desc_);
+            x->sel_cols_, x->is_desc_);
         }
         return nullptr;
     }

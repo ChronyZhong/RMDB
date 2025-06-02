@@ -112,6 +112,13 @@ std::shared_ptr<Query> Analyze::do_analyze(std::shared_ptr<ast::TreeNode> parse)
         // 处理 where 条件
         get_clause(x->conds, query->conds);
 
+        // 检查 WHERE 子句中是否包含聚合函数
+        for (const auto& cond : query->conds) {
+            if (cond.agg_type != AGG_COL) {
+                throw InternalError("WHERE 子句中不能用聚集函数作为条件表达式");
+            }
+        }
+
         // 处理 group by 条件
         for (auto &group_by : x->group_bys)
         {
