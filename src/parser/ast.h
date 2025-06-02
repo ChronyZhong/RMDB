@@ -251,25 +251,6 @@ namespace ast
         }
     };
 
-    struct BinaryExpr : public TreeNode
-    {
-        std::shared_ptr<Col> lhs;
-        SvCompOp op;
-        std::shared_ptr<Expr> rhs;                    // 可能是列也可能是值
-        std::vector<std::shared_ptr<Value>> rhs_list; // 数值列表
-
-        BinaryExpr(std::shared_ptr<Col> lhs_, SvCompOp op_, std::shared_ptr<Expr> rhs_) : lhs(std::move(lhs_)), op(op_),
-                                                                                          rhs(std::move(rhs_))
-        {
-        }
-
-        BinaryExpr(std::shared_ptr<Col> lhs_, SvCompOp op_,
-                   std::vector<std::shared_ptr<Value>> rhs_list_) : lhs(std::move(lhs_)), op(op_),
-                                                                    rhs_list(std::move(rhs_list_))
-        {
-        }
-    };
-
     struct BoundExpr : public TreeNode
     {
         std::shared_ptr<Col> col;
@@ -287,6 +268,32 @@ namespace ast
         }
 
         inline bool is_aggregate() const { return type != AGG_COL; }
+    };
+
+    struct BinaryExpr : public TreeNode
+    {
+        std::shared_ptr<Col> lhs;
+        std::shared_ptr<BoundExpr> lhs_agg;  // 新增：支持聚合函数作为左操作数
+        SvCompOp op;
+        std::shared_ptr<Expr> rhs;                    // 可能是列也可能是值
+        std::vector<std::shared_ptr<Value>> rhs_list; // 数值列表
+
+        BinaryExpr(std::shared_ptr<Col> lhs_, SvCompOp op_, std::shared_ptr<Expr> rhs_) : lhs(std::move(lhs_)), op(op_),
+                                                                                          rhs(std::move(rhs_))
+        {
+        }
+
+        BinaryExpr(std::shared_ptr<Col> lhs_, SvCompOp op_,
+                   std::vector<std::shared_ptr<Value>> rhs_list_) : lhs(std::move(lhs_)), op(op_),
+                                                                    rhs_list(std::move(rhs_list_))
+        {
+        }
+
+        // 新增：支持聚合函数作为左操作数的构造函数
+        BinaryExpr(std::shared_ptr<BoundExpr> lhs_agg_, SvCompOp op_, std::shared_ptr<Expr> rhs_) : lhs_agg(std::move(lhs_agg_)), op(op_),
+                                                                                                     rhs(std::move(rhs_))
+        {
+        }
     };
 
     struct OrderBy : public TreeNode

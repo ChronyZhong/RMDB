@@ -112,13 +112,6 @@ std::shared_ptr<Query> Analyze::do_analyze(std::shared_ptr<ast::TreeNode> parse)
         // 处理 where 条件
         get_clause(x->conds, query->conds);
 
-        // 检查 WHERE 子句中是否包含聚合函数
-        for (const auto& cond : query->conds) {
-            if (cond.agg_type != AGG_COL) {
-                throw InternalError("WHERE 子句中不能用聚集函数作为条件表达式");
-            }
-        }
-
         // 处理 group by 条件
         for (auto &group_by : x->group_bys)
         {
@@ -298,6 +291,13 @@ void Analyze::get_clause(const std::vector<std::shared_ptr<ast::BinaryExpr>> &sv
     for (auto &expr : sv_conds)
     {
         Condition cond;
+        
+        // 检查是否在WHERE子句中使用了聚合函数
+        if (expr->lhs_agg != nullptr)
+        {
+            throw InternalError("WHERE 子句中不能用聚集函数作为条件表达式");
+        }
+        
         cond.agg_type = AGG_COL;
         cond.lhs_col = {.tab_name = expr->lhs->tab_name, .col_name = expr->lhs->col_name};
         cond.op = convert_sv_comp_op(expr->op);

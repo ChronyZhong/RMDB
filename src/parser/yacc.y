@@ -256,6 +256,10 @@ condition:
     {
         $$ = std::make_shared<BinaryExpr>($1, $2, $4);
     }
+    |   select_item op expr
+    {
+        $$ = std::make_shared<BinaryExpr>($1, $2, $3);
+    }
     ;
 
 optWhereClause:
