@@ -213,6 +213,23 @@ std::shared_ptr<Query> Analyze::do_analyze(std::shared_ptr<ast::TreeNode> parse)
             set.rhs.init_raw(len);
         }
 
+        for (auto &sv_set_clause : x->set_clauses)
+        {
+            SetClause set_clause = {.lhs = {.tab_name = "", .col_name = sv_set_clause->col_name},
+                                    .rhs = convert_sv_value(sv_set_clause->val)};
+            query->set_clauses.push_back(set_clause);
+        }
+        TabMeta &tab = sm_manager_->db_.get_table(x->tab_name);
+        for (auto &set_clause : query->set_clauses)
+        {
+            auto lhs_col = tab.get_col(set_clause.lhs.col_name);
+            if (lhs_col->type != set_clause.rhs.type)
+            {
+                throw IncompatibleTypeError(coltype2str(lhs_col->type), coltype2str(set_clause.rhs.type));
+            }
+            set_clause.rhs.init_raw(lhs_col->len);
+        }
+
         // 处理where条件
         get_clause(x->conds, query->conds);
         check_clause({x->tab_name}, query->conds);
