@@ -187,32 +187,7 @@ std::shared_ptr<Query> Analyze::do_analyze(std::shared_ptr<ast::TreeNode> parse)
     {
         /** TODO: */
         // 构造set_clauses
-        for (auto &set : x->set_clauses)
-        {
-            // set语句只对某个表修改，不需要表名
-            query->set_clauses.emplace_back(SetClause{TabCol{"", set->col_name}, convert_sv_value(set->val)});
-        }
-
-        // 检查set左右值类型是否相同
-        auto &tab_meta = sm_manager_->db_.get_table(x->tab_name);
-        for (auto &set : query->set_clauses)
-        {
-            // 从表元信息中获取列元信息
-            auto &&col_meta = tab_meta.get_col(set.lhs.col_name);
-            int len = col_meta->len;
-            // 兼容 int -> float
-            if (col_meta->type == TYPE_FLOAT && set.rhs.type == TYPE_INT)
-            {
-                len = sizeof(float);
-                set.rhs.set_float(static_cast<float>(set.rhs.int_val));
-            }
-            else if (col_meta->type != set.rhs.type)
-            {
-                throw IncompatibleTypeError(coltype2str(col_meta->type), coltype2str(set.rhs.type));
-            }
-            set.rhs.init_raw(len);
-        }
-
+        // 处理 update 的set 值
         for (auto &sv_set_clause : x->set_clauses)
         {
             SetClause set_clause = {.lhs = {.tab_name = "", .col_name = sv_set_clause->col_name},
@@ -229,7 +204,6 @@ std::shared_ptr<Query> Analyze::do_analyze(std::shared_ptr<ast::TreeNode> parse)
             }
             set_clause.rhs.init_raw(lhs_col->len);
         }
-
         // 处理where条件
         get_clause(x->conds, query->conds);
         check_clause({x->tab_name}, query->conds);
