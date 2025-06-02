@@ -447,9 +447,17 @@ opt_order_clause:
 order_clause:
       col  opt_asc_desc 
     { 
-        $$ = std::make_shared<OrderBy>($1, $2);
+        std::vector<std::shared_ptr<Col>> cols = {$1};
+        std::vector<OrderByDir> dirs = {$2};
+        $$ = std::make_shared<OrderBy>(std::move(cols), std::move(dirs));
     }
-    ;   
+    | order_clause ',' col opt_asc_desc
+    {
+        $1->cols.push_back($3);
+        $1->orderby_dirs.push_back($4);
+        $$ = $1;
+    }
+    ;
 
 opt_asc_desc:
     ASC          { $$ = OrderBy_ASC;     }

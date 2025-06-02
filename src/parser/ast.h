@@ -294,16 +294,22 @@ namespace ast
                                                                                                      rhs(std::move(rhs_))
         {
         }
-    };
-
-    struct OrderBy : public TreeNode
+    };    struct OrderBy : public TreeNode
     {
-        std::shared_ptr<Col> cols;
-        OrderByDir orderby_dir;
+        std::vector<std::shared_ptr<Col>> cols;
+        std::vector<OrderByDir> orderby_dirs;
 
-        OrderBy(std::shared_ptr<Col> cols_, OrderByDir orderby_dir_) : cols(std::move(cols_)),
-                                                                       orderby_dir(orderby_dir_)
+        // 多列排序构造函数
+        OrderBy(std::vector<std::shared_ptr<Col>> cols_, std::vector<OrderByDir> orderby_dirs_) 
+            : cols(std::move(cols_)), orderby_dirs(std::move(orderby_dirs_))
         {
+        }
+
+        // 单列排序构造函数（保持向后兼容）
+        OrderBy(std::shared_ptr<Col> col_, OrderByDir orderby_dir_) 
+        {
+            cols.push_back(std::move(col_));
+            orderby_dirs.push_back(orderby_dir_);
         }
     };
 
@@ -412,9 +418,7 @@ namespace ast
         SetStmt(SetKnobType &type, bool bool_value) : set_knob_type_(type), bool_val_(bool_value)
         {
         }
-    };
-
-    // Semantic value
+    };    // Semantic value
     struct SemValue
     {
         int sv_int;

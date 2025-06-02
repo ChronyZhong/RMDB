@@ -32,10 +32,9 @@ public:
     // group by
     std::vector<TabCol> group_bys;
     // having 条件
-    std::vector<Condition> havings;
-
-    // TODO sortby 条件，支持多列
-    TabCol sort_bys;
+    std::vector<Condition> havings;    // TODO sortby 条件，支持多列
+    std::vector<TabCol> sort_bys;
+    std::vector<bool> sort_dirs;  // 排序方向，true表示DESC，false表示ASC
 
     // 投影列
     std::vector<TabCol> cols;

@@ -399,31 +399,12 @@ std::shared_ptr<Plan> Planner::generate_sort_plan(std::shared_ptr<Query> query, 
 {
     auto x = std::dynamic_pointer_cast<ast::SelectStmt>(query->parse);
     // 如果没有排序子句，直接返回原计划
-    if(!x->has_sort) {
+    if(!x->has_sort || query->sort_bys.empty()) {
         return plan;
     }
     
-    // 获取所有表的所有列信息
-    std::vector<std::string> tables = query->tables;
-    std::vector<ColMeta> all_cols;
-    for (auto &sel_tab_name : tables) {
-        // 这里db_不能写成get_db(), 注意要传指针
-        const auto &sel_tab_cols = sm_manager_->db_.get_table(sel_tab_name).cols;
-        all_cols.insert(all_cols.end(), sel_tab_cols.begin(), sel_tab_cols.end());
-    }
-    
-    // 找到排序列对应的具体列信息
-    TabCol sel_col;
-    for (auto &col : all_cols) {
-        if(col.name.compare(x->order->cols->col_name) == 0) {
-            sel_col = {.tab_name = col.tab_name, .col_name = col.name};
-            break;
-        }
-    }
-    
-    // 创建排序计划，指定排序方向
-    return std::make_shared<SortPlan>(T_Sort, std::move(plan), sel_col,
-                                      x->order ? (x->order->orderby_dir == ast::OrderBy_DESC) : false);
+    // 创建多列排序计划
+    return std::make_shared<SortPlan>(T_Sort, std::move(plan), query->sort_bys, query->sort_dirs);
 }
 
 /**

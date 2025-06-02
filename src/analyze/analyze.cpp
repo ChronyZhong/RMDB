@@ -162,12 +162,21 @@ std::shared_ptr<Query> Analyze::do_analyze(std::shared_ptr<ast::TreeNode> parse)
         }
 
         // 处理 having 条件
-        get_having_clause(x->havings, query->havings);
-
-        // 处理 sortby 条件
+        get_having_clause(x->havings, query->havings);        // 处理 sortby 条件
         if (x->has_sort)
         {
-            query->sort_bys = check_column(all_cols, {x->order->cols->tab_name, x->order->cols->col_name});
+            std::vector<ColMeta> all_cols;
+            get_all_cols(query->tables, all_cols);
+            
+            for (size_t i = 0; i < x->order->cols.size(); ++i) {
+                auto col = x->order->cols[i];
+                TabCol sort_col = check_column(all_cols, {col->tab_name, col->col_name});
+                query->sort_bys.push_back(sort_col);
+                
+                // 转换排序方向
+                bool is_desc = (x->order->orderby_dirs[i] == ast::OrderBy_DESC);
+                query->sort_dirs.push_back(is_desc);
+            }
         }
 
         // 推断表名和检查左右类型是否匹配
