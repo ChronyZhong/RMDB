@@ -50,6 +50,11 @@ public:
     // insert 的values值
     std::vector<Value> values;
 
+    std::unordered_map<std::string, std::vector<Condition>> table_conds; // 每个表的下推条件
+    std::vector<TabCol> needed_cols; // 查询实际需要的列
+
+    bool is_explain = false;    //用于查询优化时判判断是否为EXPLAIN
+
     Query()
     {
     }
