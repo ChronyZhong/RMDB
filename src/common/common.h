@@ -13,6 +13,7 @@ See the Mulan PSL v2 for more details. */
 #include <cassert>
 #include <cstring>
 #include <memory>
+#include <sstream>
 #include <set>
 #include <string>
 #include <utility>
@@ -115,6 +116,27 @@ struct Value {
             return false;
         }
     }
+
+    std::string to_string() const 
+    {
+        std::ostringstream oss;
+        switch (type) {
+            case TYPE_INT:
+                oss << int_val;  // int 类型直接转为字符串
+                break;
+            case TYPE_FLOAT:
+                oss << float_val;  // float 类型直接转为字符串
+                break;
+            case TYPE_STRING:
+                oss << str_val;  // string 类型直接转为字符串
+                break;
+            default:
+                oss << "Unknown Type";  // 默认情况下，类型未知时返回 "Unknown Type"
+                break;
+        }
+        return oss.str();  // 返回转换后的字符串
+    }
+
 };
 
 enum CompOp

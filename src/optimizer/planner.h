@@ -45,8 +45,12 @@ class Planner {
     void set_enable_sortmerge_join(bool set_val) { enable_sortmerge_join = set_val; }
       private:
     std::shared_ptr<Query> logical_optimization(std::shared_ptr<Query> query, Context *context);
+    void Planner::push_down_optimization(std::shared_ptr<Query> query);
+    void Planner::optimize_join_order(std::shared_ptr<Query> query);
+    size_t Planner::estimate_join_result_size(const std::vector<std::string>& joined_tables, 
+        const std::string& new_table,const std::vector<Condition>& join_conds,const std::unordered_map<std::string, size_t>& table_cardinalities);
     std::shared_ptr<Plan> physical_optimization(std::shared_ptr<Query> query, Context *context);
-
+    std::shared_ptr<Plan> Planner::generate_explain_plan(std::shared_ptr<Plan> plan);
     std::shared_ptr<Plan> make_one_rel(std::shared_ptr<Query> query);
     
     JoinType get_join_type(std::shared_ptr<ast::SelectStmt> x, const std::string& left_table, const std::string& right_table);

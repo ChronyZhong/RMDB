@@ -79,8 +79,11 @@ struct TabMeta {
     std::string name;                   // 表名称
     std::vector<ColMeta> cols;          // 表包含的字段
     std::vector<IndexMeta> indexes;     // 表上建立的索引
+    size_t rows;  // 表的行数，用于优化
 
     TabMeta(){}
+
+    size_t get_rows() const { return rows; }
 
     TabMeta(const TabMeta &other) {
         name = other.name;
