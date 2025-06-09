@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/home/zry/rmdb/src
 
-CXX_FLAGS = -Wall -O0 -g -ggdb3
+CXX_FLAGS = -Wall -O0 -g -ggdb3 -std=gnu++17
 

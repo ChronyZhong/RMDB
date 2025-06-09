@@ -6,5 +6,5 @@ CXX_DEFINES = -Drecoverys_EXPORTS
 
 CXX_INCLUDES = -I/home/zry/rmdb/src
 
-CXX_FLAGS = -Wall -O0 -g -ggdb3 -fPIC
+CXX_FLAGS = -Wall -O0 -g -ggdb3 -fPIC -std=gnu++17
 
