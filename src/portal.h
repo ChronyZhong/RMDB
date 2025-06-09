@@ -16,6 +16,7 @@ See the Mulan PSL v2 for more details. */
 #include "optimizer/plan.h"
 #include "execution/executor_abstract.h"
 #include "execution/executor_nestedloop_join.h"
+#include "execution/executor_semi_join.h"
 #include "execution/executor_projection.h"
 #include "execution/executor_seq_scan.h"
 #include "execution/executor_aggregate.h"
@@ -232,14 +233,19 @@ public:
             }
             return std::make_unique<IndexScanExecutor>(sm_manager_, x->tab_name_, x->conds_, x->index_col_names_,
                                                        context, gap_mode);
-        }
-        if (auto x = std::dynamic_pointer_cast<JoinPlan>(plan))
+        }        if (auto x = std::dynamic_pointer_cast<JoinPlan>(plan))
         {
             std::unique_ptr<AbstractExecutor> left = convert_plan_executor(x->left_, context);
             std::unique_ptr<AbstractExecutor> right = convert_plan_executor(x->right_, context);
             if (x->tag == T_NestLoop)
             {
                 return std::make_unique<NestedLoopJoinExecutor>(
+                    std::move(left),
+                    std::move(right), std::move(x->conds_));
+            }
+            if (x->tag == T_SemiJoin)
+            {
+                return std::make_unique<SemiJoinExecutor>(
                     std::move(left),
                     std::move(right), std::move(x->conds_));
             }

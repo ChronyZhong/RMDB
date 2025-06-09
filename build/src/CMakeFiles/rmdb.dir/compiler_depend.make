@@ -388,6 +388,7 @@ src/CMakeFiles/rmdb.dir/rmdb.cpp.o: ../src/rmdb.cpp \
   ../src/recovery/log_recovery.h \
   ../src/portal.h \
   ../src/execution/executor_nestedloop_join.h \
+  ../src/execution/executor_semi_join.h \
   ../src/execution/executor_projection.h \
   ../src/execution/executor_seq_scan.h \
   ../src/execution/executor_aggregate.h \
@@ -420,6 +421,8 @@ src/CMakeFiles/rmdb.dir/rmdb.cpp.o: ../src/rmdb.cpp \
 ../src/execution/executor_abstract.h:
 
 ../src/parser/parser_defs.h:
+
+../src/execution/executor_semi_join.h:
 
 ../src/parser/ast_printer.h:
 

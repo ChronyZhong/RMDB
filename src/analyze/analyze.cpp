@@ -76,11 +76,23 @@ std::shared_ptr<Query> Analyze::do_analyze(std::shared_ptr<ast::TreeNode> parse)
             {
                 query->alias.emplace_back(item->alias);
             }
-        }
-
-        std::vector<ColMeta> all_cols;
+        }        std::vector<ColMeta> all_cols;
         // 得到扫描的表的所有列
         get_all_cols(query->tables, all_cols);
+
+        // 检查是否有SEMI JOIN，如果有则只允许选择左表的列
+        bool has_semi_join = false;
+        std::string left_table;
+        if (!x->jointree.empty()) {
+            for (const auto& join_expr : x->jointree) {
+                if (join_expr->type == SEMI_JOIN) {
+                    has_semi_join = true;
+                    // SEMI JOIN中左表是第一个表
+                    left_table = query->tables[0];
+                    break;
+                }
+            }
+        }
 
         if (query->cols.empty())
         {
@@ -91,7 +103,10 @@ std::shared_ptr<Query> Analyze::do_analyze(std::shared_ptr<ast::TreeNode> parse)
             }
             for (auto &col : all_cols)
             {
-                query->cols.emplace_back(TabCol{col.tab_name, col.name});
+                // 如果有SEMI JOIN，只添加左表的列
+                if (!has_semi_join || col.tab_name == left_table) {
+                    query->cols.emplace_back(TabCol{col.tab_name, col.name});
+                }
             }
         }
         else
@@ -105,12 +120,24 @@ std::shared_ptr<Query> Analyze::do_analyze(std::shared_ptr<ast::TreeNode> parse)
                     continue;
                 }
                 // TODO 直接引用减少拷贝
-                query->cols[i] = check_column(all_cols, query->cols[i]); // 列元数据校验
+                if (has_semi_join) {
+                    query->cols[i] = check_column_for_semi_join(all_cols, query->cols[i], left_table); // SEMI JOIN列元数据校验
+                } else {
+                    query->cols[i] = check_column(all_cols, query->cols[i]); // 列元数据校验
+                }
+            }
+        }        // 处理 where 条件
+        get_clause(x->conds, query->conds);
+
+        // 处理 JOIN ON 条件
+        for (const auto& join_expr : x->jointree) {
+            if (!join_expr->conds.empty()) {
+                std::vector<Condition> join_conds;
+                get_clause(join_expr->conds, join_conds);
+                // 将 JOIN ON 条件添加到总的条件列表中
+                query->conds.insert(query->conds.end(), join_conds.begin(), join_conds.end());
             }
         }
-
-        // 处理 where 条件
-        get_clause(x->conds, query->conds);
 
         // 处理 group by 条件
         for (auto &group_by : x->group_bys)
@@ -260,6 +287,71 @@ TabCol Analyze::check_column(const std::vector<ColMeta> &all_cols, TabCol target
         for (auto &col : all_cols)
         {
             // select t.id from t,d where id = 1;
+            if (col.tab_name == target.tab_name && col.name == target.col_name)
+            {
+                not_exist = false;
+                break;
+            }
+        }
+        if (not_exist)
+        {
+            throw ColumnNotFoundError(target.col_name);
+        }    }
+    return target;
+}
+
+TabCol Analyze::check_column_for_semi_join(const std::vector<ColMeta> &all_cols, TabCol target, const std::string &left_table)
+{
+    if (target.tab_name.empty())
+    {
+        // Table name not specified, infer table name from column name
+        bool found_in_left = false;
+        bool found_in_others = false;
+        
+        // 首先检查列是否在左表中存在
+        for (auto &col : all_cols)
+        {
+            if (col.name == target.col_name)
+            {
+                if (col.tab_name == left_table)
+                {
+                    found_in_left = true;
+                }
+                else
+                {
+                    found_in_others = true;
+                }
+            }
+        }
+        
+        if (found_in_left)
+        {
+            // 如果左表中有此列，自动选择左表的列（即使右表也有同名列）
+            target.tab_name = left_table;
+        }
+        else if (found_in_others)
+        {
+            // 如果只在右表中找到此列，报错
+            throw InternalError("SEMI JOIN中只能选择左表 '" + left_table + "' 的列，不能选择右表的列 '" + target.col_name + "'");
+        }
+        else
+        {
+            // 在任何表中都找不到此列
+            throw ColumnNotFoundError(target.col_name);
+        }
+    }
+    else
+    {
+        // 指定了表名，检查是否是左表
+        if (target.tab_name != left_table)
+        {
+            throw InternalError("SEMI JOIN中只能选择左表 '" + left_table + "' 的列，不能选择右表 '" + target.tab_name + "' 的列");
+        }
+        
+        // 检查列是否存在
+        bool not_exist = true;
+        for (auto &col : all_cols)
+        {
             if (col.tab_name == target.tab_name && col.name == target.col_name)
             {
                 not_exist = false;

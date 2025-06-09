@@ -346,6 +346,7 @@ src/optimizer/CMakeFiles/planner.dir/planner.cpp.o: ../src/optimizer/planner.cpp
   ../src/execution/executor_index_scan.h \
   ../src/execution/executor_insert.h \
   ../src/execution/executor_nestedloop_join.h \
+  ../src/execution/executor_semi_join.h \
   ../src/execution/executor_projection.h \
   ../src/execution/executor_seq_scan.h \
   ../src/execution/executor_update.h \
@@ -394,6 +395,8 @@ src/optimizer/CMakeFiles/planner.dir/planner.cpp.o: ../src/optimizer/planner.cpp
 ../src/execution/executor_abstract.h:
 
 ../src/parser/parser_defs.h:
+
+../src/execution/executor_semi_join.h:
 
 ../src/parser/ast_printer.h:
 

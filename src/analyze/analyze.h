@@ -74,6 +74,8 @@ public:
 private:
     TabCol check_column(const std::vector<ColMeta> &all_cols, TabCol target);
 
+    TabCol check_column_for_semi_join(const std::vector<ColMeta> &all_cols, TabCol target, const std::string &left_table);
+
     void get_all_cols(const std::vector<std::string> &tab_names, std::vector<ColMeta> &all_cols);
 
     void get_clause(const std::vector<std::shared_ptr<ast::BinaryExpr>> &sv_conds, std::vector<Condition> &conds);

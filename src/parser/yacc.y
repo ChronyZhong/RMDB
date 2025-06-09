@@ -22,7 +22,7 @@ using namespace ast;
 
 // keywords
 %token SHOW TABLES CREATE TABLE DROP DESC INSERT INTO VALUES DELETE FROM ASC ORDER BY
-WHERE UPDATE SET SELECT INT CHAR FLOAT INDEX AND JOIN EXIT HELP TXN_BEGIN TXN_COMMIT TXN_ABORT TXN_ROLLBACK ORDER_BY ENABLE_NESTLOOP ENABLE_SORTMERGE
+WHERE UPDATE SET SELECT INT CHAR FLOAT INDEX AND JOIN SEMI ON EXIT HELP TXN_BEGIN TXN_COMMIT TXN_ABORT TXN_ROLLBACK ORDER_BY ENABLE_NESTLOOP ENABLE_SORTMERGE
 COUNT MAX MIN SUM AVG AS GROUP HAVING IN STATIC_CHECKPOINT
 
 // non-keywordsAVG
@@ -45,6 +45,8 @@ COUNT MAX MIN SUM AVG AS GROUP HAVING IN STATIC_CHECKPOINT
 %type <sv_vals> valueList
 %type <sv_str> tbName colName alias asClause
 %type <sv_strs> tableList colNameList
+%type <sv_join_table> joinTable
+%type <sv_join_tables> joinTableList
 %type <sv_col> col
 %type <sv_cols> colList group_by_clause
 %type <sv_bound> select_item
@@ -166,10 +168,32 @@ dml:
     |   UPDATE tbName SET setClauses optWhereClause
     {
         $$ = std::make_shared<UpdateStmt>($2, $4, $5);
-    }
-    |   SELECT select_list FROM tableList optWhereClause group_by_clause having_clauses opt_order_clause
+    }    |   SELECT select_list FROM joinTableList optWhereClause group_by_clause having_clauses opt_order_clause
     {
-        $$ = std::static_pointer_cast<Expr>(std::make_shared<SelectStmt>($2, $4, $5, $6, $7, $8));
+        // Convert joinTableList to tabs and jointree
+        std::vector<std::string> tabs;
+        std::vector<std::shared_ptr<JoinExpr>> jointree;
+        
+        for (size_t i = 0; i < $4.size(); ++i) {
+            tabs.push_back($4[i]->table_name);
+            
+            // Create JoinExpr for each join (except the first table)
+            if (i > 0) {
+                std::string left_table = (i == 1) ? $4[0]->table_name : "";  // First join uses first table
+                JoinType join_type = $4[i]->join_type;
+                  auto join_expr = std::make_shared<JoinExpr>(
+                    left_table,
+                    $4[i]->table_name,
+                    $4[i]->conds,  // Use ON conditions from JoinTable
+                    join_type
+                );
+                jointree.push_back(join_expr);
+            }
+        }
+        
+        auto select_stmt = std::make_shared<SelectStmt>($2, tabs, $5, $6, $7, $8);
+        select_stmt->jointree = jointree;
+        $$ = std::static_pointer_cast<Expr>(select_stmt);
     }
     ;
 
@@ -342,10 +366,33 @@ expr:
     |   col
     {
         $$ = std::static_pointer_cast<Expr>($1);
-    }
-    |   '(' SELECT select_list FROM tableList optWhereClause group_by_clause having_clauses opt_order_clause ')'
+    }    |   '(' SELECT select_list FROM joinTableList optWhereClause group_by_clause having_clauses opt_order_clause ')'
     {
-        $$ = std::make_shared<SelectStmt>($3, $5, $6, $7, $8, $9);
+        // Convert joinTableList to tabs and jointree for subquery
+        std::vector<std::string> tabs;
+        std::vector<std::shared_ptr<JoinExpr>> jointree;
+        
+        for (size_t i = 0; i < $5.size(); ++i) {
+            tabs.push_back($5[i]->table_name);
+            
+            // Create JoinExpr for each join (except the first table)
+            if (i > 0) {
+                std::string left_table = (i == 1) ? $5[0]->table_name : "";  // First join uses first table
+                JoinType join_type = $5[i]->join_type;
+                
+                auto join_expr = std::make_shared<JoinExpr>(
+                    left_table,
+                    $5[i]->table_name,
+                    std::vector<std::shared_ptr<BinaryExpr>>{},  // No ON conditions for now
+                    join_type
+                );
+                jointree.push_back(join_expr);
+            }
+        }
+        
+        auto select_stmt = std::make_shared<SelectStmt>($3, tabs, $6, $7, $8, $9);
+        select_stmt->jointree = jointree;
+        $$ = select_stmt;
     }
     ;
 
@@ -433,6 +480,51 @@ tableList:
     |   tableList JOIN tbName
     {
         $$.push_back($3);
+    }
+    |   tableList SEMI JOIN tbName
+    {
+        $$.push_back($4);
+    }
+    ;
+
+joinTable:
+        tbName
+    {
+        $$ = std::make_shared<JoinTable>($1, INNER_JOIN);
+    }
+    ;
+
+joinTableList:
+        joinTable
+    {
+        $$ = std::vector<std::shared_ptr<JoinTable>>{$1};
+    }
+    |   joinTableList ',' joinTable
+    {
+        $3->join_type = INNER_JOIN;
+        $$.push_back($3);
+    }
+    |   joinTableList JOIN joinTable
+    {
+        $3->join_type = INNER_JOIN;
+        $$.push_back($3);
+    }
+    |   joinTableList JOIN joinTable ON whereClause
+    {
+        $3->join_type = INNER_JOIN;
+        $3->conds = $5;
+        $$.push_back($3);
+    }
+    |   joinTableList SEMI JOIN joinTable
+    {
+        $4->join_type = SEMI_JOIN;
+        $$.push_back($4);
+    }
+    |   joinTableList SEMI JOIN joinTable ON whereClause
+    {
+        $4->join_type = SEMI_JOIN;
+        $4->conds = $6;
+        $$.push_back($4);
     }
     ;
 

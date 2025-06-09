@@ -19,6 +19,7 @@ See the Mulan PSL v2 for more details. */
 #include "execution/execution_defs.h"
 #include "execution/execution_manager.h"
 #include "record/rm.h"
+#include "parser/ast.h"
 #include "system/sm.h"
 #include "common/context.h"
 #include "plan.h"
@@ -42,12 +43,13 @@ class Planner {
     void set_enable_nestedloop_join(bool set_val) { enable_nestedloop_join = set_val; }
     
     void set_enable_sortmerge_join(bool set_val) { enable_sortmerge_join = set_val; }
-    
-   private:
+      private:
     std::shared_ptr<Query> logical_optimization(std::shared_ptr<Query> query, Context *context);
     std::shared_ptr<Plan> physical_optimization(std::shared_ptr<Query> query, Context *context);
 
     std::shared_ptr<Plan> make_one_rel(std::shared_ptr<Query> query);
+    
+    JoinType get_join_type(std::shared_ptr<ast::SelectStmt> x, const std::string& left_table, const std::string& right_table);
 
     std::shared_ptr<Plan> generate_sort_plan(std::shared_ptr<Query> query, std::shared_ptr<Plan> plan);
     

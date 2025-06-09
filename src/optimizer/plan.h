@@ -44,6 +44,7 @@ typedef enum PlanTag
     T_IndexScan,
     T_NestLoop,
     T_SortMerge, // sort merge join
+    T_SemiJoin,  // semi join
     T_Sort,
     T_Projection,
     T_Aggregate
@@ -94,6 +95,16 @@ class JoinPlan : public Plan
             conds_ = std::move(conds);
             type = INNER_JOIN;
         }
+        
+        JoinPlan(PlanTag tag, std::shared_ptr<Plan> left, std::shared_ptr<Plan> right, std::vector<Condition> conds, JoinType join_type)
+        {
+            Plan::tag = tag;
+            left_ = std::move(left);
+            right_ = std::move(right);
+            conds_ = std::move(conds);
+            type = join_type;
+        }
+        
         ~JoinPlan(){}
         // 左节点
         std::shared_ptr<Plan> left_;
@@ -101,7 +112,7 @@ class JoinPlan : public Plan
         std::shared_ptr<Plan> right_;
         // 连接条件
         std::vector<Condition> conds_;
-        // future TODO: 后续可以支持的连接类型
+        // 连接类型
         JoinType type;
 };
 

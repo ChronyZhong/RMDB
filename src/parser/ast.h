@@ -18,7 +18,8 @@ enum JoinType
     INNER_JOIN,
     LEFT_JOIN,
     RIGHT_JOIN,
-    FULL_JOIN
+    FULL_JOIN,
+    SEMI_JOIN
 };
 
 enum AggType
@@ -363,6 +364,17 @@ namespace ast
                                                                                     right(std::move(right_)), conds(std::move(conds_)), type(type_)
         {
         }
+    };    // Structure to hold table information during parsing
+    struct JoinTable : public TreeNode
+    {
+        std::string table_name;
+        JoinType join_type;
+        std::vector<std::shared_ptr<BinaryExpr>> conds;  // ON conditions
+        
+        JoinTable(std::string table_name_, JoinType join_type_ = INNER_JOIN) 
+            : table_name(std::move(table_name_)), join_type(join_type_)
+        {
+        }
     };
 
     struct HavingExpr : public TreeNode
@@ -462,6 +474,10 @@ namespace ast
         std::shared_ptr<OrderBy> sv_orderby;
 
         SetKnobType sv_setKnobType;
+        
+        // Join table information
+        std::shared_ptr<JoinTable> sv_join_table;
+        std::vector<std::shared_ptr<JoinTable>> sv_join_tables;
     };
 
     extern std::shared_ptr<ast::TreeNode> parse_tree;

@@ -305,6 +305,7 @@ src/CMakeFiles/rmdb.dir/rmdb.cpp.o: /home/zry/rmdb/src/rmdb.cpp \
  /home/zry/rmdb/src/analyze/analyze.h \
  /home/zry/rmdb/src/recovery/log_recovery.h /home/zry/rmdb/src/portal.h \
  /home/zry/rmdb/src/execution/executor_nestedloop_join.h \
+ /home/zry/rmdb/src/execution/executor_semi_join.h \
  /home/zry/rmdb/src/execution/executor_projection.h \
  /home/zry/rmdb/src/execution/executor_seq_scan.h \
  /home/zry/rmdb/src/execution/executor_aggregate.h \
