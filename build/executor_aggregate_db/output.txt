@@ -1,8 +1,35 @@
 failure
-| dept_id | dept_name |
-| 1 | HR |
-| 2 | Engineering |
-| dept_name |
-| dept_name |
+| Tables |
+| warehouse |
+| Tables |
+| warehouse |
 failure
-| dept_name |
+| Tables |
+| warehouse |
+| Tables |
+| warehouse |
+failure
+| Tables |
+| warehouse |
+| Tables |
+| warehouse |
+failure
+| Tables |
+| warehouse |
+failure
+failure
+| Tables |
+| warehouse |
+| Tables |
+| warehouse |
+failure
+| Tables |
+| warehouse |
+| Tables |
+| warehouse |
+failure
+| Tables |
+| warehouse |
+| warehouse | unique | (id) |
+| warehouse | unique | (id) |
+| warehouse | unique | (id,name) |

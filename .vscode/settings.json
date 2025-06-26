@@ -66,6 +66,8 @@
         "typeinfo": "cpp",
         "variant": "cpp",
         "cassert": "cpp",
-        "queue": "cpp"
+        "queue": "cpp",
+        "ast.h": "c",
+        "yacc.tab.h": "c"
     }
 }

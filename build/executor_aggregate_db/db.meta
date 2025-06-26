@@ -1,28 +1,8 @@
 executor_aggregate_db
-4
-departments
+1
+warehouse
 2
-departments dept_id 0 4 0 0
-departments dept_name 2 20 4 0
-0
-
-employees
-4
-employees emp_id 0 4 0 0
-employees emp_name 2 20 4 0
-employees dept_id 0 4 24 0
-employees salary 0 4 28 0
-0
-
-empty_departments
-2
-empty_departments dept_id 0 4 0 0
-empty_departments dept_name 2 20 4 0
-0
-
-projects
-2
-projects proj_id 0 4 0 0
-projects dept_id_assigned 0 4 4 0
+warehouse id 0 4 0 0
+warehouse name 2 8 4 0
 0
 

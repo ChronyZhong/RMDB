@@ -211,6 +211,43 @@ void SmManager::desc_table(const std::string& tab_name, Context* context) {
     printer.print_separator(context);
 }
 
+void SmManager::show_index(const std::string &tab_name, Context *context)
+{
+    // 检查表是否存在
+    if (!db_.is_table(tab_name))
+    {
+        throw TableNotFoundError(tab_name);
+    }
+
+    // 获取表的元数据
+    TabMeta &tab = db_.get_table(tab_name);
+
+    // 打开output.txt文件用于追加写入
+    std::fstream outfile;
+    outfile.open("output.txt", std::ios::out | std::ios::app);
+
+    // 遍历表的所有索引
+    for (auto &index : tab.indexes)
+    {
+        // 输出表名
+        outfile << "| " << tab_name << " | unique | (";
+
+        // 输出索引包含的列名
+        for (size_t i = 0; i < index.cols.size(); ++i)
+        {
+            outfile << index.cols[i].name;
+            if (i < index.cols.size() - 1)
+            {
+                outfile << ",";
+            }
+        }
+
+        outfile << ") |\n";
+    }
+
+    outfile.close();
+}
+
 /**
  * @description: 创建表
  * @param {string&} tab_name 表的名称
