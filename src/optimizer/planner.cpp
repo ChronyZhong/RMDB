@@ -11,6 +11,7 @@ See the Mulan PSL v2 for more details. */
 #include "planner.h"
 
 #include <memory>
+#include <set>
 
 #include "execution/executor_delete.h"
 #include "execution/executor_index_scan.h"
@@ -31,25 +32,90 @@ See the Mulan PSL v2 for more details. */
  * @param index_col_names 如果找到匹配的索引，将索引列名填入此参数
  * @return 如果找到匹配的索引返回true，否则返回false
  *
- * 搜索策略：
- * 1. 只考虑等值条件(OP_EQ)的列作为可能的索引列
- * 2. 只有当这些列组合起来正好匹配某个索引时才使用索引
- * 3. 不会自动调整WHERE条件的顺序来匹配索引
+ * 索引使用规则（最左匹配原则）：
+ * 1. 从索引的第一列开始，按顺序连续匹配查询条件
+ * 2. 支持等值条件(=)和范围条件(<, <=, >, >=)
+ * 3. 允许任意列使用范围条件，不限制后续列的匹配
+ * 4. 缺少某一列的条件时，停止匹配
+ * 
+ * 示例(索引为id, name, score)：
+ * - where id = 1 and name = 'abcd' and score = 99.0   ✓ (匹配3列)
+ * - where id = 1 and name = 'abcd' and score > 90.0   ✓ (匹配3列)
+ * - where id > 1 and name = 'abcd' and score > 90.0   ✓ (匹配3列，前面列也可以是范围)
+ * - where id = 1 and name = 'abcd'                    ✓ (匹配2列)
+ * - where id > 1                                      ✓ (匹配1列)
  */
 bool Planner::get_index_cols(std::string tab_name, std::vector<Condition> curr_conds, std::vector<std::string> &index_col_names)
 {
     index_col_names.clear();
-    // 遍历所有条件，找出所有对应表的等值条件的列
+    
+    // 获取表元数据
+    TabMeta &tab = sm_manager_->db_.get_table(tab_name);
+    
+    // 收集所有有效条件的列名（等值和范围条件）
+    std::map<std::string, bool> condition_cols; // col_name -> is_equality
     for (auto &cond : curr_conds)
     {
-        // 判断条件是否是等值条件(右侧是值而非列)且左侧列属于当前表
-        if (cond.is_rhs_val && cond.op == OP_EQ && cond.lhs_col.tab_name.compare(tab_name) == 0)
-            index_col_names.push_back(cond.lhs_col.col_name); // 添加到可能的索引列
+        // 条件必须是右侧为值，左侧为当前表的列
+        if (cond.is_rhs_val && 
+            cond.lhs_col.tab_name.compare(tab_name) == 0)
+        {
+            // 支持等值和范围条件
+            if (cond.op == OP_EQ || cond.op == OP_LT || cond.op == OP_LE || 
+                cond.op == OP_GT || cond.op == OP_GE)
+            {
+                condition_cols[cond.lhs_col.col_name] = (cond.op == OP_EQ);
+            }
+        }
     }
-    // 检查表中是否有与这些列匹配的索引
-    TabMeta &tab = sm_manager_->db_.get_table(tab_name);
-    if (tab.is_index(index_col_names))
+    
+    if (condition_cols.empty())
+    {
+        return false;
+    }
+    
+    // 寻找最佳索引：支持最左匹配原则
+    std::vector<std::string> best_index_cols;
+    int best_match_length = 0;
+    
+    for (const auto &index : tab.indexes)
+    {
+        if (index.cols.empty()) continue;
+        
+        // 从索引第一列开始，检查连续匹配的长度
+        std::vector<std::string> matched_cols;
+        
+        for (size_t i = 0; i < index.cols.size(); ++i)
+        {
+            const std::string &col_name = index.cols[i].name;
+            
+            if (condition_cols.find(col_name) != condition_cols.end())
+            {
+                matched_cols.push_back(col_name);
+                // 允许范围条件，继续匹配后续列
+            }
+            else
+            {
+                // 缺少当前列的条件，停止匹配
+                break;
+            }
+        }
+        
+        // 选择匹配长度最长的索引
+        if (matched_cols.size() > best_match_length)
+        {
+            best_match_length = matched_cols.size();
+            best_index_cols = matched_cols;
+        }
+    }
+    
+    // 如果找到合适的索引
+    if (best_match_length > 0)
+    {
+        index_col_names = best_index_cols;
         return true;
+    }
+    
     return false;
 }
 

@@ -106,7 +106,7 @@ struct TabMeta {
                         break;
                 }
                 if(i == static_cast<size_t>(index.col_num)) return true;
-            }
+            } 
         }
 
         return false;
@@ -189,7 +189,7 @@ class DbMeta {
     TabMeta &get_table(const std::string &tab_name) {
         auto pos = tabs_.find(tab_name);
         if (pos == tabs_.end()) {
-            throw TableNotFoundError(tab_name);
+            // throw TableNotFoundError(tab_name);
         }
 
         return pos->second;

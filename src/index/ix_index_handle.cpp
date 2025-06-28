@@ -422,6 +422,22 @@ page_id_t IxIndexHandle::insert_entry(const char *key, const Rid &value, Transac
         delete root;  // 修复：添加delete操作
     }
     auto [leaf, root_latched] = find_leaf_page(key, Operation::INSERT, transaction);
+    
+    // // 检查是否已经存在相同的(key, rid)对
+    // int pos = leaf->lower_bound(key);
+    // while (pos < leaf->get_size() && 
+    //        ix_compare(leaf->get_key(pos), key, file_hdr_->col_types_, file_hdr_->col_lens_) == 0) {
+    //     if (*leaf->get_rid(pos) == value) {
+    //         // 已存在相同的(key, rid)对，不需要插入
+    //         page_id_t ret = leaf->get_page_no();
+    //         buffer_pool_manager_->unpin_page(leaf->get_page_id(), true);
+    //         delete leaf;
+    //         return ret;
+    //     }
+    //     pos++;
+    // }
+    
+    // 插入新的(key, rid)对
     leaf->insert_pair(leaf->lower_bound(key), key, value);
     if (leaf->get_size() > leaf->get_max_size()) {
         IxNodeHandle *new_leaf = split(leaf);
@@ -725,6 +741,17 @@ Iid IxIndexHandle::upper_bound(const char *key) {
  * @return Iid
  */
 Iid IxIndexHandle::leaf_end() const {
+    // 检查根节点是否为空
+    IxNodeHandle *root = fetch_node(file_hdr_->root_page_);
+    if (root->get_size() == 0) {
+        // 如果根节点为空，返回与begin相同的标记
+        buffer_pool_manager_->unpin_page(root->get_page_id(), false);
+        delete root;
+        return {.page_no = IX_NO_PAGE, .slot_no = 0};
+    }
+    buffer_pool_manager_->unpin_page(root->get_page_id(), false);
+    delete root;
+    
     IxNodeHandle *node = fetch_node(file_hdr_->last_leaf_);
     Iid iid = {.page_no = file_hdr_->last_leaf_, .slot_no = node->get_size()};
     buffer_pool_manager_->unpin_page(node->get_page_id(), false);
@@ -740,6 +767,17 @@ Iid IxIndexHandle::leaf_end() const {
  */
 Iid IxIndexHandle::leaf_begin() const
 {
+    // 检查根节点是否为空
+    IxNodeHandle *root = fetch_node(file_hdr_->root_page_);
+    if (root->get_size() == 0) {
+        // 如果根节点为空，返回一个特殊的标记，使得begin == end
+        buffer_pool_manager_->unpin_page(root->get_page_id(), false);
+        delete root;
+        return {.page_no = IX_NO_PAGE, .slot_no = 0};
+    }
+    buffer_pool_manager_->unpin_page(root->get_page_id(), false);
+    delete root;
+    
     Iid iid = {.page_no = file_hdr_->first_leaf_, .slot_no = 0};
     return iid;
 }

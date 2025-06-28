@@ -29,8 +29,21 @@ inline int ix_compare(const char *a, const char *b, ColType type, int col_len) {
             float fb = *(float *)b;
             return (fa < fb) ? -1 : ((fa > fb) ? 1 : 0);
         }
-        case TYPE_STRING:
-            return memcmp(a, b, col_len);
+        case TYPE_STRING: {
+            // 找到实际字符串的长度（到第一个\0或col_len为止）
+            int len_a = 0, len_b = 0;
+            while (len_a < col_len && a[len_a] != '\0') len_a++;
+            while (len_b < col_len && b[len_b] != '\0') len_b++;
+            
+            // 比较实际内容
+            int min_len = (len_a < len_b) ? len_a : len_b;
+            int cmp = memcmp(a, b, min_len);
+            
+            if (cmp != 0) return cmp;
+            
+            // 如果前缀相同，比较长度
+            return (len_a < len_b) ? -1 : ((len_a > len_b) ? 1 : 0);
+        }
         default:
             throw InternalError("Unexpected data type");
     }
@@ -209,7 +222,17 @@ class IxIndexHandle {
     // 辅助函数
     void update_root_page_no(page_id_t root) { file_hdr_->root_page_ = root; }
 
-    bool is_empty() const { return file_hdr_->root_page_ == IX_NO_PAGE; }
+    bool is_empty() const { 
+        if (file_hdr_->root_page_ == IX_NO_PAGE) {
+            return true;
+        }
+        // 检查根节点是否真的为空
+        IxNodeHandle *root = fetch_node(file_hdr_->root_page_);
+        bool empty = (root->get_size() == 0);
+        buffer_pool_manager_->unpin_page(root->get_page_id(), false);
+        delete root;
+        return empty;
+    }
 
     // for get/create node
     IxNodeHandle *fetch_node(int page_no) const;

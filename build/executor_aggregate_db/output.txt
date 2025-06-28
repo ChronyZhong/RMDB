@@ -1,35 +1,20 @@
-failure
-| Tables |
-| warehouse |
-| Tables |
-| warehouse |
-failure
-| Tables |
-| warehouse |
-| Tables |
-| warehouse |
-failure
-| Tables |
-| warehouse |
-| Tables |
-| warehouse |
-failure
-| Tables |
-| warehouse |
-failure
-failure
-| Tables |
-| warehouse |
-| Tables |
-| warehouse |
-failure
-| Tables |
-| warehouse |
-| Tables |
-| warehouse |
-failure
-| Tables |
-| warehouse |
-| warehouse | unique | (id) |
-| warehouse | unique | (id) |
-| warehouse | unique | (id,name) |
+| w_id | name |
+| 100 | qwerghjk |
+| w_id | name |
+| 10 | qweruiop |
+| 100 | qwerghjk |
+| w_id | name |
+| 10 | qweruiop |
+| w_id | name |
+| 500 | bgtyhnmj |
+| w_id | name |
+| 10 | qweruiop |
+| w_id | name |
+| 10 | qweruiop |
+| w_id | name |
+| 500 | bgtyhnmj |
+| w_id | name |
+| 100 | qwerghjk |
+| w_id | name |
+| 10 | qweruiop |
+| 100 | qwerghjk |
