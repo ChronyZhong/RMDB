@@ -199,20 +199,6 @@ unit_test/fast:
 	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/unit_test.dir/build.make src/CMakeFiles/unit_test.dir/build
 .PHONY : unit_test/fast
 
-# Convenience name for target.
-src/CMakeFiles/query_test.dir/rule:
-	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/CMakeFiles/query_test.dir/rule
-.PHONY : src/CMakeFiles/query_test.dir/rule
-
-# Convenience name for target.
-query_test: src/CMakeFiles/query_test.dir/rule
-.PHONY : query_test
-
-# fast build rule for target.
-query_test/fast:
-	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/query_test.dir/build.make src/CMakeFiles/query_test.dir/build
-.PHONY : query_test/fast
-
 rmdb.o: rmdb.cpp.o
 .PHONY : rmdb.o
 
@@ -236,30 +222,6 @@ rmdb.s: rmdb.cpp.s
 rmdb.cpp.s:
 	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/rmdb.dir/build.make src/CMakeFiles/rmdb.dir/rmdb.cpp.s
 .PHONY : rmdb.cpp.s
-
-test/query/query_test.o: test/query/query_test.cpp.o
-.PHONY : test/query/query_test.o
-
-# target to build an object file
-test/query/query_test.cpp.o:
-	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/query_test.dir/build.make src/CMakeFiles/query_test.dir/test/query/query_test.cpp.o
-.PHONY : test/query/query_test.cpp.o
-
-test/query/query_test.i: test/query/query_test.cpp.i
-.PHONY : test/query/query_test.i
-
-# target to preprocess a source file
-test/query/query_test.cpp.i:
-	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/query_test.dir/build.make src/CMakeFiles/query_test.dir/test/query/query_test.cpp.i
-.PHONY : test/query/query_test.cpp.i
-
-test/query/query_test.s: test/query/query_test.cpp.s
-.PHONY : test/query/query_test.s
-
-# target to generate assembly for a file
-test/query/query_test.cpp.s:
-	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/query_test.dir/build.make src/CMakeFiles/query_test.dir/test/query/query_test.cpp.s
-.PHONY : test/query/query_test.cpp.s
 
 unit_test.o: unit_test.cpp.o
 .PHONY : unit_test.o
@@ -298,15 +260,11 @@ help:
 	@echo "... list_install_components"
 	@echo "... rebuild_cache"
 	@echo "... test"
-	@echo "... query_test"
 	@echo "... rmdb"
 	@echo "... unit_test"
 	@echo "... rmdb.o"
 	@echo "... rmdb.i"
 	@echo "... rmdb.s"
-	@echo "... test/query/query_test.o"
-	@echo "... test/query/query_test.i"
-	@echo "... test/query/query_test.s"
 	@echo "... unit_test.o"
 	@echo "... unit_test.i"
 	@echo "... unit_test.s"

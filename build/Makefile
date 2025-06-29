@@ -198,19 +198,6 @@ unit_test/fast:
 .PHONY : unit_test/fast
 
 #=============================================================================
-# Target rules for targets named query_test
-
-# Build rule for target.
-query_test: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 query_test
-.PHONY : query_test
-
-# fast build rule for target.
-query_test/fast:
-	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/query_test.dir/build.make src/CMakeFiles/query_test.dir/build
-.PHONY : query_test/fast
-
-#=============================================================================
 # Target rules for targets named analyze
 
 # Build rule for target.
@@ -393,6 +380,19 @@ recoverys/fast:
 .PHONY : recoverys/fast
 
 #=============================================================================
+# Target rules for targets named transaction_test
+
+# Build rule for target.
+transaction_test: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 transaction_test
+.PHONY : transaction_test
+
+# fast build rule for target.
+transaction_test/fast:
+	$(MAKE) $(MAKESILENT) -f src/test/CMakeFiles/transaction_test.dir/build.make src/test/CMakeFiles/transaction_test.dir/build
+.PHONY : transaction_test/fast
+
+#=============================================================================
 # Target rules for targets named gmock
 
 # Build rule for target.
@@ -467,7 +467,6 @@ help:
 	@echo "... lru_replacer"
 	@echo "... parser"
 	@echo "... planner"
-	@echo "... query_test"
 	@echo "... record"
 	@echo "... records"
 	@echo "... recovery"
@@ -477,6 +476,7 @@ help:
 	@echo "... system"
 	@echo "... test_parser"
 	@echo "... transaction"
+	@echo "... transaction_test"
 	@echo "... unit_test"
 .PHONY : help
 

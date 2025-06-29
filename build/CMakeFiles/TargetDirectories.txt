@@ -7,7 +7,6 @@
 /home/zry/rmdb/build/CMakeFiles/install/strip.dir
 /home/zry/rmdb/build/src/CMakeFiles/rmdb.dir
 /home/zry/rmdb/build/src/CMakeFiles/unit_test.dir
-/home/zry/rmdb/build/src/CMakeFiles/query_test.dir
 /home/zry/rmdb/build/src/CMakeFiles/test.dir
 /home/zry/rmdb/build/src/CMakeFiles/edit_cache.dir
 /home/zry/rmdb/build/src/CMakeFiles/rebuild_cache.dir
@@ -113,6 +112,7 @@
 /home/zry/rmdb/build/src/recovery/CMakeFiles/install.dir
 /home/zry/rmdb/build/src/recovery/CMakeFiles/install/local.dir
 /home/zry/rmdb/build/src/recovery/CMakeFiles/install/strip.dir
+/home/zry/rmdb/build/src/test/CMakeFiles/transaction_test.dir
 /home/zry/rmdb/build/src/test/CMakeFiles/test.dir
 /home/zry/rmdb/build/src/test/CMakeFiles/edit_cache.dir
 /home/zry/rmdb/build/src/test/CMakeFiles/rebuild_cache.dir

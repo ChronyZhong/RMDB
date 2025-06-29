@@ -171,6 +171,44 @@ depend:
 	cd /home/zry/rmdb/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
+# Convenience name for target.
+src/test/CMakeFiles/transaction_test.dir/rule:
+	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/test/CMakeFiles/transaction_test.dir/rule
+.PHONY : src/test/CMakeFiles/transaction_test.dir/rule
+
+# Convenience name for target.
+transaction_test: src/test/CMakeFiles/transaction_test.dir/rule
+.PHONY : transaction_test
+
+# fast build rule for target.
+transaction_test/fast:
+	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f src/test/CMakeFiles/transaction_test.dir/build.make src/test/CMakeFiles/transaction_test.dir/build
+.PHONY : transaction_test/fast
+
+transaction/transaction_test.o: transaction/transaction_test.cpp.o
+.PHONY : transaction/transaction_test.o
+
+# target to build an object file
+transaction/transaction_test.cpp.o:
+	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f src/test/CMakeFiles/transaction_test.dir/build.make src/test/CMakeFiles/transaction_test.dir/transaction/transaction_test.cpp.o
+.PHONY : transaction/transaction_test.cpp.o
+
+transaction/transaction_test.i: transaction/transaction_test.cpp.i
+.PHONY : transaction/transaction_test.i
+
+# target to preprocess a source file
+transaction/transaction_test.cpp.i:
+	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f src/test/CMakeFiles/transaction_test.dir/build.make src/test/CMakeFiles/transaction_test.dir/transaction/transaction_test.cpp.i
+.PHONY : transaction/transaction_test.cpp.i
+
+transaction/transaction_test.s: transaction/transaction_test.cpp.s
+.PHONY : transaction/transaction_test.s
+
+# target to generate assembly for a file
+transaction/transaction_test.cpp.s:
+	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f src/test/CMakeFiles/transaction_test.dir/build.make src/test/CMakeFiles/transaction_test.dir/transaction/transaction_test.cpp.s
+.PHONY : transaction/transaction_test.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -184,6 +222,10 @@ help:
 	@echo "... list_install_components"
 	@echo "... rebuild_cache"
 	@echo "... test"
+	@echo "... transaction_test"
+	@echo "... transaction/transaction_test.o"
+	@echo "... transaction/transaction_test.i"
+	@echo "... transaction/transaction_test.s"
 .PHONY : help
 
 
