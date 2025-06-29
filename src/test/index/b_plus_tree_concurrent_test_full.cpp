@@ -69,6 +69,7 @@ class BPlusTreeConcurrentTest : public ::testing::Test {
         sm_->create_table(TEST_FILE_NAME, coldef, nullptr);
         sm_->create_index(TEST_FILE_NAME, TEST_COL, nullptr);
         assert(ix_manager_->exists(TEST_FILE_NAME, TEST_COL));
+        ix_manager_->close_index(sm_->ihs_[ix_manager_->get_index_name(TEST_FILE_NAME, TEST_COL)].get());
         // 打开测试文件
         ih_ = ix_manager_->open_index(TEST_FILE_NAME, TEST_COL);
         assert(ih_ != nullptr);
@@ -347,6 +348,16 @@ void InsertHelper(IxIndexHandle *tree, const std::vector<int64_t> &keys,
         tree->insert_entry(index_key, rid, transaction);
     }
 
+    delete transaction;
+}
+
+// helper function to search
+void SearchHelper(IxIndexHandle *tree, const std::vector<int64_t> &keys,
+                  __attribute__((unused)) uint64_t thread_itr = 0) {
+    // create transaction
+    Transaction *transaction = new Transaction(0);  // 注意，每个线程都有一个事务；不能从上层传入一个共用的事务
+
+    const char *index_key;
     std::vector<Rid> rids;
     for (auto key : keys) {
         rids.clear();
@@ -376,12 +387,117 @@ void DeleteHelper(IxIndexHandle *tree, const std::vector<int64_t> &keys,
     delete transaction;
 }
 
+// helper function to insert and search
+void InsertAndSearchHelper(IxIndexHandle *tree, const std::vector<int64_t> &keys,
+                  __attribute__((unused)) uint64_t thread_itr = 0) {
+    // create transaction
+    Transaction *transaction = new Transaction(0);  // 注意，每个线程都有一个事务；不能从上层传入一个共用的事务
+
+    const char *index_key;
+    for (auto key : keys) {
+        int32_t value = key & 0xFFFFFFFF;
+        Rid rid = {.page_no = static_cast<int32_t>(key >> 32), .slot_no = value};
+        index_key = (const char *)&key;
+        tree->insert_entry(index_key, rid, transaction);
+    }
+
+    std::vector<Rid> rids;
+    for (auto key : keys) {
+        rids.clear();
+        index_key = (const char *)&key;
+        tree->get_value(index_key, &rids, transaction);  // 调用GetValue
+        EXPECT_EQ(rids.size(), 1);
+
+        int64_t value = key & 0xFFFFFFFF;
+        EXPECT_EQ(rids[0].slot_no, value);
+    }
+
+    delete transaction;
+}
+
+// helper function to insert and delete
+void InsertAndDeleteHelper(IxIndexHandle *tree, const std::vector<int64_t> &insert_keys, const std::vector<int64_t> &delete_keys,
+                  __attribute__((unused)) uint64_t thread_itr = 0) {
+    // create transaction
+    Transaction *transaction = new Transaction(0);  // 注意，每个线程都有一个事务；不能从上层传入一个共用的事务
+
+    const char *index_key;
+    for (auto key : insert_keys) {
+        int32_t value = key & 0xFFFFFFFF;
+        Rid rid = {.page_no = static_cast<int32_t>(key >> 32), .slot_no = value};
+        index_key = (const char *)&key;
+        tree->insert_entry(index_key, rid, transaction);
+    }
+
+    for (auto key : delete_keys) {
+        index_key = (const char *)&key;
+        tree->delete_entry(index_key, transaction);
+    }
+
+    delete transaction;
+}
+
+// helper function to search and delete
+void SearchAndDeleteHelper(IxIndexHandle *tree, const std::vector<int64_t> &keys, const std::vector<int64_t> &delete_keys,
+                  __attribute__((unused)) uint64_t thread_itr = 0) {
+    // create transaction
+    Transaction *transaction = new Transaction(0);  // 注意，每个线程都有一个事务；不能从上层传入一个共用的事务
+
+    const char *index_key;
+    std::vector<Rid> rids;
+    for (auto key : keys) {
+        rids.clear();
+        index_key = (const char *)&key;
+        tree->get_value(index_key, &rids, transaction);  // 调用GetValue
+    }
+
+    for (auto key : delete_keys) {
+        index_key = (const char *)&key;
+        tree->delete_entry(index_key, transaction);
+    }
+
+    delete transaction;
+}
+
+// helper function to insert, search and delete
+void MixHelper(IxIndexHandle *tree, const std::vector<int64_t> &insert_keys, const std::vector<int64_t> &delete_keys,
+                  __attribute__((unused)) uint64_t thread_itr = 0) {
+    // create transaction
+    Transaction *transaction = new Transaction(0);  // 注意，每个线程都有一个事务；不能从上层传入一个共用的事务
+
+    const char *index_key;
+    for (auto key : insert_keys) {
+        int32_t value = key & 0xFFFFFFFF;
+        Rid rid = {.page_no = static_cast<int32_t>(key >> 32), .slot_no = value};
+        index_key = (const char *)&key;
+        tree->insert_entry(index_key, rid, transaction);
+    }
+
+    std::vector<Rid> rids;
+    for (auto key : insert_keys) {
+        rids.clear();
+        index_key = (const char *)&key;
+        tree->get_value(index_key, &rids, transaction);  // 调用GetValue
+        EXPECT_EQ(rids.size(), 1);
+
+        int64_t value = key & 0xFFFFFFFF;
+        EXPECT_EQ(rids[0].slot_no, value);
+    }
+
+    for (auto key : delete_keys) {
+        index_key = (const char *)&key;
+        tree->delete_entry(index_key, transaction);
+    }
+
+    delete transaction;
+}
+
 /**
  * @brief concurrent insert 1~10000
  * 
  * @note lab2 计分：10 points
  */
-TEST_F(BPlusTreeConcurrentTest, InsertScaleTest) {
+TEST_F(BPlusTreeConcurrentTest, InsertTest) {
     const int64_t scale = 10000;
     const int thread_num = 50;
     const int order = 255;
@@ -400,8 +516,9 @@ TEST_F(BPlusTreeConcurrentTest, InsertScaleTest) {
     std::shuffle(keys.begin(), keys.end(), rng);
 
     // 这里调用了insert_entry，并且用thread_num个进程并发插入（并发查找也放进去了）
+    printf("Insert keys 1-%ld...", scale);
     LaunchParallelTest(thread_num, InsertHelper, ih_.get(), keys);
-    printf("Insert key 1~%ld finished\n", scale);
+    printf("Done\n");
 
     int64_t start_key = 1;
     int64_t current_key = start_key;
@@ -418,11 +535,99 @@ TEST_F(BPlusTreeConcurrentTest, InsertScaleTest) {
 }
 
 /**
- * @brief concurrent insert 1~10000 and delete 1~9900
+ * @brief concurrent insert then concurrent search 1~10000
  * 
- * @note lab2 计分：20 points
+ * @note lab2 计分：10 points
  */
-TEST_F(BPlusTreeConcurrentTest, MixScaleTest) {
+TEST_F(BPlusTreeConcurrentTest, SearchTest) {
+    const int64_t scale = 10000;
+    const int thread_num = 50;
+    const int order = 255;
+
+    assert(order > 2 && order <= ih_->file_hdr_->btree_order_);
+    ih_->file_hdr_->btree_order_ = order;
+
+    // keys to Insert
+    std::vector<int64_t> keys;
+    for (int64_t key = 1; key <= scale; key++) {
+        keys.push_back(key);
+    }
+
+    // randomized the insertion order
+    auto rng = std::default_random_engine{};
+    std::shuffle(keys.begin(), keys.end(), rng);
+
+    // 这里调用了insert_entry，并且用thread_num个进程并发插入（并发查找也放进去了）
+    printf("Insert keys 1-%ld...", scale);
+    LaunchParallelTest(thread_num, InsertHelper, ih_.get(), keys);
+    printf("Done\n");
+
+    printf("Search keys 1-%ld...", scale);
+    LaunchParallelTest(thread_num, SearchHelper, ih_.get(), keys);
+    printf("Done\n");
+
+    int64_t start_key = 1;
+    int64_t current_key = start_key;
+
+    IxScan scan(ih_.get(), ih_->leaf_begin(), ih_->leaf_end(), buffer_pool_manager_.get());
+    while (!scan.is_end()) {
+        auto rid = scan.rid();
+        EXPECT_EQ(rid.page_no, 0);
+        EXPECT_EQ(rid.slot_no, current_key);
+        current_key = current_key + 1;
+        scan.next();
+    }
+    EXPECT_EQ(current_key, keys.size() + 1);
+}
+
+/**
+ * @brief concurrent insert and search 1~10000
+ * 
+ * @note lab2 计分：10 points
+ */
+TEST_F(BPlusTreeConcurrentTest, InsertAndSearchTest) {
+    const int64_t scale = 10000;
+    const int thread_num = 50;
+    const int order = 255;
+
+    assert(order > 2 && order <= ih_->file_hdr_->btree_order_);
+    ih_->file_hdr_->btree_order_ = order;
+
+    // keys to Insert
+    std::vector<int64_t> keys;
+    for (int64_t key = 1; key <= scale; key++) {
+        keys.push_back(key);
+    }
+
+    // randomized the insertion order
+    auto rng = std::default_random_engine{};
+    std::shuffle(keys.begin(), keys.end(), rng);
+
+    // 这里调用了insert_entry，并且用thread_num个进程并发插入（并发查找也放进去了）
+    printf("Insert and search keys 1-%ld...", scale);
+    LaunchParallelTest(thread_num, InsertAndSearchHelper, ih_.get(), keys);
+    printf("Done\n");
+
+    int64_t start_key = 1;
+    int64_t current_key = start_key;
+
+    IxScan scan(ih_.get(), ih_->leaf_begin(), ih_->leaf_end(), buffer_pool_manager_.get());
+    while (!scan.is_end()) {
+        auto rid = scan.rid();
+        EXPECT_EQ(rid.page_no, 0);
+        EXPECT_EQ(rid.slot_no, current_key);
+        current_key = current_key + 1;
+        scan.next();
+    }
+    EXPECT_EQ(current_key, keys.size() + 1);
+}
+
+/**
+ * @brief concurrent insert then concurrent delete 1~10000
+ * 
+ * @note lab2 计分：10 points
+ */
+TEST_F(BPlusTreeConcurrentTest, DeleteTest) {
     const int64_t scale = 10000;
     const int64_t delete_scale = 9900;
     const int thread_num = 50;
@@ -437,16 +642,155 @@ TEST_F(BPlusTreeConcurrentTest, MixScaleTest) {
         keys.push_back(key);
     }
     // 这里调用了insert_entry，并且用thread_num个进程并发插入（包括并发查找）
+    printf("Insert keys 1-%ld...", scale);
     LaunchParallelTest(thread_num, InsertHelper, ih_.get(), keys);
-    printf("Insert key 1~%ld finished\n", scale);
+    printf("Done\n");
 
     // keys to Delete
     std::vector<int64_t> delete_keys;
     for (int64_t key = 1; key <= delete_scale; key++) {
         delete_keys.push_back(key);
     }
+    printf("Delete keys 1-%ld...", delete_scale);
     LaunchParallelTest(thread_num, DeleteHelper, ih_.get(), delete_keys);
-    printf("Delete key 1~%ld finished\n", delete_scale);
+    printf("Done\n");
+
+    int64_t start_key = *delete_keys.rbegin() + 1;
+    int64_t current_key = start_key;
+    int64_t size = 0;
+
+    IxScan scan(ih_.get(), ih_->leaf_begin(), ih_->leaf_end(), buffer_pool_manager_.get());
+    while (!scan.is_end()) {
+        auto rid = scan.rid();
+        EXPECT_EQ(rid.page_no, 0);
+        EXPECT_EQ(rid.slot_no, current_key);
+        current_key++;
+        size++;
+        scan.next();
+    }
+    EXPECT_EQ(size, keys.size() - delete_keys.size());
+}
+
+/**
+ * @brief concurrent insert and concurrent delete 1~10000
+ * 
+ * @note lab2 计分：10 points
+ */
+TEST_F(BPlusTreeConcurrentTest, InsertAndDeleteTest) {
+    const int64_t scale = 10000;
+    const int64_t delete_scale = 9900;
+    const int thread_num = 50;
+    const int order = 255;
+
+    assert(order > 2 && order <= ih_->file_hdr_->btree_order_);
+    ih_->file_hdr_->btree_order_ = order;
+
+    // keys to Insert
+    std::vector<int64_t> keys;
+    for (int64_t key = 1; key <= scale; key++) {
+        keys.push_back(key);
+    }
+    // keys to Delete
+    std::vector<int64_t> delete_keys;
+    for (int64_t key = 1; key <= delete_scale; key++) {
+        delete_keys.push_back(key);
+    }
+    printf("Insert keys 1-%ld and delete keys 1-%ld...", scale, delete_scale);
+    LaunchParallelTest(thread_num, InsertAndDeleteHelper, ih_.get(), keys, delete_keys);
+    printf("Done\n");
+
+    int64_t start_key = *delete_keys.rbegin() + 1;
+    int64_t current_key = start_key;
+    int64_t size = 0;
+
+    IxScan scan(ih_.get(), ih_->leaf_begin(), ih_->leaf_end(), buffer_pool_manager_.get());
+    while (!scan.is_end()) {
+        auto rid = scan.rid();
+        EXPECT_EQ(rid.page_no, 0);
+        EXPECT_EQ(rid.slot_no, current_key);
+        current_key++;
+        size++;
+        scan.next();
+    }
+    EXPECT_EQ(size, keys.size() - delete_keys.size());
+}
+
+/**
+ * @brief concurrent insert 1~10000 and delete 1~9900
+ * 
+ * @note lab2 计分：20 points
+ */
+TEST_F(BPlusTreeConcurrentTest, SearchAndDeleteTest) {
+    const int64_t scale = 10000;
+    const int64_t delete_scale = 9900;
+    const int thread_num = 50;
+    const int order = 255;
+
+    assert(order > 2 && order <= ih_->file_hdr_->btree_order_);
+    ih_->file_hdr_->btree_order_ = order;
+
+    // keys to Insert
+    std::vector<int64_t> keys;
+    for (int64_t key = 1; key <= scale; key++) {
+        keys.push_back(key);
+    }
+    // 这里调用了insert_entry，并且用thread_num个进程并发插入（包括并发查找）
+    printf("Insert keys 1-%ld...", scale);
+    LaunchParallelTest(thread_num, InsertHelper, ih_.get(), keys);
+    printf("Done\n");
+
+    // keys to Delete
+    std::vector<int64_t> delete_keys;
+    for (int64_t key = 1; key <= delete_scale; key++) {
+        delete_keys.push_back(key);
+    }
+    printf("Search keys 1-%ld and delete keys 1-%ld...", scale, delete_scale);
+    LaunchParallelTest(thread_num, SearchAndDeleteHelper, ih_.get(), keys, delete_keys);
+    printf("Done\n");
+
+    int64_t start_key = *delete_keys.rbegin() + 1;
+    int64_t current_key = start_key;
+    int64_t size = 0;
+
+    IxScan scan(ih_.get(), ih_->leaf_begin(), ih_->leaf_end(), buffer_pool_manager_.get());
+    while (!scan.is_end()) {
+        auto rid = scan.rid();
+        EXPECT_EQ(rid.page_no, 0);
+        EXPECT_EQ(rid.slot_no, current_key);
+        current_key++;
+        size++;
+        scan.next();
+    }
+    EXPECT_EQ(size, keys.size() - delete_keys.size());
+}
+
+/**
+ * @brief concurrent insert 1~10000 and delete 1~9900
+ * 
+ * @note lab2 计分：20 points
+ */
+TEST_F(BPlusTreeConcurrentTest, MixedTest) {
+    const int64_t scale = 10000;
+    const int64_t delete_scale = 9900;
+    const int thread_num = 50;
+    const int order = 255;
+
+    assert(order > 2 && order <= ih_->file_hdr_->btree_order_);
+    ih_->file_hdr_->btree_order_ = order;
+
+    // keys to Insert
+    std::vector<int64_t> keys;
+    for (int64_t key = 1; key <= scale; key++) {
+        keys.push_back(key);
+    }
+    // keys to Delete
+    std::vector<int64_t> delete_keys;
+    for (int64_t key = 1; key <= delete_scale; key++) {
+        delete_keys.push_back(key);
+    }
+    printf("Insert keys 1-%ld, search keys 1-%ld, and delete keys 1-%ld...", scale, scale, delete_scale);
+    LaunchParallelTest(thread_num, MixHelper, ih_.get(), keys, delete_keys);
+    printf("Done\n");
 
     int64_t start_key = *delete_keys.rbegin() + 1;
     int64_t current_key = start_key;
