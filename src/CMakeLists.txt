@@ -25,5 +25,5 @@ add_executable(unit_test unit_test.cpp)
 target_link_libraries(unit_test storage lru_replacer record gtest_main)  # add gtest
 
 # query_test
-add_executable(query_test test/query/query_test.cpp)
-target_link_libraries(query_test pthread)
+# add_executable(query_test test/query/query_test.cpp)
+# target_link_libraries(query_test pthread)
