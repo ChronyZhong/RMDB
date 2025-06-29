@@ -17,3 +17,5 @@ set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} -O0 -g")
 enable_testing()
 add_subdirectory(src)
 add_subdirectory(deps)
+
+

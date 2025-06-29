@@ -198,6 +198,19 @@ unit_test/fast:
 .PHONY : unit_test/fast
 
 #=============================================================================
+# Target rules for targets named query_test
+
+# Build rule for target.
+query_test: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 query_test
+.PHONY : query_test
+
+# fast build rule for target.
+query_test/fast:
+	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/query_test.dir/build.make src/CMakeFiles/query_test.dir/build
+.PHONY : query_test/fast
+
+#=============================================================================
 # Target rules for targets named analyze
 
 # Build rule for target.
@@ -454,6 +467,7 @@ help:
 	@echo "... lru_replacer"
 	@echo "... parser"
 	@echo "... planner"
+	@echo "... query_test"
 	@echo "... record"
 	@echo "... records"
 	@echo "... recovery"
