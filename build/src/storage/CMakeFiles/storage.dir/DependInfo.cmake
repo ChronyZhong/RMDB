@@ -11,6 +11,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/zry/rmdb/src/replacer/lru_replacer.cpp" "src/storage/CMakeFiles/storage.dir/__/replacer/lru_replacer.cpp.o" "gcc" "src/storage/CMakeFiles/storage.dir/__/replacer/lru_replacer.cpp.o.d"
   "/home/zry/rmdb/src/storage/buffer_pool_manager.cpp" "src/storage/CMakeFiles/storage.dir/buffer_pool_manager.cpp.o" "gcc" "src/storage/CMakeFiles/storage.dir/buffer_pool_manager.cpp.o.d"
   "/home/zry/rmdb/src/storage/disk_manager.cpp" "src/storage/CMakeFiles/storage.dir/disk_manager.cpp.o" "gcc" "src/storage/CMakeFiles/storage.dir/disk_manager.cpp.o.d"
+  "/home/zry/rmdb/src/storage/page_guard.cpp" "src/storage/CMakeFiles/storage.dir/page_guard.cpp.o" "gcc" "src/storage/CMakeFiles/storage.dir/page_guard.cpp.o.d"
   )
 
 # Targets to which this target links.

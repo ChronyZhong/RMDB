@@ -97,10 +97,24 @@ src/storage/CMakeFiles/storage.dir/buffer_pool_manager.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/storage.dir/buffer_pool_manager.cpp.s"
 	cd /home/zry/rmdb/build/src/storage && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/zry/rmdb/src/storage/buffer_pool_manager.cpp -o CMakeFiles/storage.dir/buffer_pool_manager.cpp.s
 
+src/storage/CMakeFiles/storage.dir/page_guard.cpp.o: src/storage/CMakeFiles/storage.dir/flags.make
+src/storage/CMakeFiles/storage.dir/page_guard.cpp.o: ../src/storage/page_guard.cpp
+src/storage/CMakeFiles/storage.dir/page_guard.cpp.o: src/storage/CMakeFiles/storage.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/zry/rmdb/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object src/storage/CMakeFiles/storage.dir/page_guard.cpp.o"
+	cd /home/zry/rmdb/build/src/storage && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/storage/CMakeFiles/storage.dir/page_guard.cpp.o -MF CMakeFiles/storage.dir/page_guard.cpp.o.d -o CMakeFiles/storage.dir/page_guard.cpp.o -c /home/zry/rmdb/src/storage/page_guard.cpp
+
+src/storage/CMakeFiles/storage.dir/page_guard.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/storage.dir/page_guard.cpp.i"
+	cd /home/zry/rmdb/build/src/storage && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/zry/rmdb/src/storage/page_guard.cpp > CMakeFiles/storage.dir/page_guard.cpp.i
+
+src/storage/CMakeFiles/storage.dir/page_guard.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/storage.dir/page_guard.cpp.s"
+	cd /home/zry/rmdb/build/src/storage && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/zry/rmdb/src/storage/page_guard.cpp -o CMakeFiles/storage.dir/page_guard.cpp.s
+
 src/storage/CMakeFiles/storage.dir/__/replacer/lru_replacer.cpp.o: src/storage/CMakeFiles/storage.dir/flags.make
 src/storage/CMakeFiles/storage.dir/__/replacer/lru_replacer.cpp.o: ../src/replacer/lru_replacer.cpp
 src/storage/CMakeFiles/storage.dir/__/replacer/lru_replacer.cpp.o: src/storage/CMakeFiles/storage.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/zry/rmdb/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object src/storage/CMakeFiles/storage.dir/__/replacer/lru_replacer.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/zry/rmdb/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object src/storage/CMakeFiles/storage.dir/__/replacer/lru_replacer.cpp.o"
 	cd /home/zry/rmdb/build/src/storage && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/storage/CMakeFiles/storage.dir/__/replacer/lru_replacer.cpp.o -MF CMakeFiles/storage.dir/__/replacer/lru_replacer.cpp.o.d -o CMakeFiles/storage.dir/__/replacer/lru_replacer.cpp.o -c /home/zry/rmdb/src/replacer/lru_replacer.cpp
 
 src/storage/CMakeFiles/storage.dir/__/replacer/lru_replacer.cpp.i: cmake_force
@@ -115,6 +129,7 @@ src/storage/CMakeFiles/storage.dir/__/replacer/lru_replacer.cpp.s: cmake_force
 storage_OBJECTS = \
 "CMakeFiles/storage.dir/disk_manager.cpp.o" \
 "CMakeFiles/storage.dir/buffer_pool_manager.cpp.o" \
+"CMakeFiles/storage.dir/page_guard.cpp.o" \
 "CMakeFiles/storage.dir/__/replacer/lru_replacer.cpp.o"
 
 # External object files for target storage
@@ -122,10 +137,11 @@ storage_EXTERNAL_OBJECTS =
 
 lib/libstorage.a: src/storage/CMakeFiles/storage.dir/disk_manager.cpp.o
 lib/libstorage.a: src/storage/CMakeFiles/storage.dir/buffer_pool_manager.cpp.o
+lib/libstorage.a: src/storage/CMakeFiles/storage.dir/page_guard.cpp.o
 lib/libstorage.a: src/storage/CMakeFiles/storage.dir/__/replacer/lru_replacer.cpp.o
 lib/libstorage.a: src/storage/CMakeFiles/storage.dir/build.make
 lib/libstorage.a: src/storage/CMakeFiles/storage.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/zry/rmdb/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX static library ../../lib/libstorage.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/zry/rmdb/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX static library ../../lib/libstorage.a"
 	cd /home/zry/rmdb/build/src/storage && $(CMAKE_COMMAND) -P CMakeFiles/storage.dir/cmake_clean_target.cmake
 	cd /home/zry/rmdb/build/src/storage && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/storage.dir/link.txt --verbose=$(VERBOSE)
 

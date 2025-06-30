@@ -257,6 +257,30 @@ disk_manager.cpp.s:
 	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f src/storage/CMakeFiles/storage.dir/build.make src/storage/CMakeFiles/storage.dir/disk_manager.cpp.s
 .PHONY : disk_manager.cpp.s
 
+page_guard.o: page_guard.cpp.o
+.PHONY : page_guard.o
+
+# target to build an object file
+page_guard.cpp.o:
+	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f src/storage/CMakeFiles/storage.dir/build.make src/storage/CMakeFiles/storage.dir/page_guard.cpp.o
+.PHONY : page_guard.cpp.o
+
+page_guard.i: page_guard.cpp.i
+.PHONY : page_guard.i
+
+# target to preprocess a source file
+page_guard.cpp.i:
+	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f src/storage/CMakeFiles/storage.dir/build.make src/storage/CMakeFiles/storage.dir/page_guard.cpp.i
+.PHONY : page_guard.cpp.i
+
+page_guard.s: page_guard.cpp.s
+.PHONY : page_guard.s
+
+# target to generate assembly for a file
+page_guard.cpp.s:
+	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f src/storage/CMakeFiles/storage.dir/build.make src/storage/CMakeFiles/storage.dir/page_guard.cpp.s
+.PHONY : page_guard.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -280,6 +304,9 @@ help:
 	@echo "... disk_manager.o"
 	@echo "... disk_manager.i"
 	@echo "... disk_manager.s"
+	@echo "... page_guard.o"
+	@echo "... page_guard.i"
+	@echo "... page_guard.s"
 .PHONY : help
 
 

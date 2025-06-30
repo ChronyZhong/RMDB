@@ -209,5 +209,6 @@ src/recovery/CMakeFiles/recovery.dir/log_manager.cpp.o: \
  /usr/include/c++/11/list /usr/include/c++/11/bits/stl_list.h \
  /usr/include/c++/11/bits/allocated_ptr.h \
  /usr/include/c++/11/bits/list.tcc /home/zry/rmdb/src/storage/page.h \
+ /home/zry/rmdb/src/storage/rwlatch.h /usr/include/c++/11/shared_mutex \
  /home/zry/rmdb/src/replacer/lru_replacer.h \
  /home/zry/rmdb/src/replacer/replacer.h

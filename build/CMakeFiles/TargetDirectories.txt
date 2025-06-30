@@ -1,3 +1,4 @@
+/home/zry/rmdb/build/CMakeFiles/b_plus_tree_test.dir
 /home/zry/rmdb/build/CMakeFiles/test.dir
 /home/zry/rmdb/build/CMakeFiles/edit_cache.dir
 /home/zry/rmdb/build/CMakeFiles/rebuild_cache.dir

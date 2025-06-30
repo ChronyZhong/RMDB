@@ -235,6 +235,7 @@ src/transaction/CMakeFiles/transaction.dir/transaction_manager.cpp.o: \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++io.h \
  /usr/include/c++/11/bits/fstream.tcc /home/zry/rmdb/src/common/config.h \
  /home/zry/rmdb/src/errors.h /home/zry/rmdb/src/storage/page.h \
+ /home/zry/rmdb/src/storage/rwlatch.h \
  /home/zry/rmdb/src/replacer/lru_replacer.h /usr/include/c++/11/mutex \
  /usr/include/c++/11/bits/unique_lock.h \
  /home/zry/rmdb/src/replacer/replacer.h \
@@ -247,6 +248,9 @@ src/transaction/CMakeFiles/transaction.dir/transaction_manager.cpp.o: \
  /home/zry/rmdb/src/system/sm_manager.h /home/zry/rmdb/src/index/ix.h \
  /home/zry/rmdb/src/index/ix_scan.h /home/zry/rmdb/src/index/ix_defs.h \
  /home/zry/rmdb/src/index/ix_index_handle.h \
+ /usr/include/readline/readline.h /usr/include/readline/rlstdc.h \
+ /usr/include/readline/rltypedefs.h /usr/include/readline/keymaps.h \
+ /usr/include/readline/chardefs.h /usr/include/readline/tilde.h \
  /home/zry/rmdb/src/index/ix_manager.h \
  /home/zry/rmdb/src/system/sm_meta.h /usr/include/c++/11/algorithm \
  /usr/include/c++/11/pstl/glue_algorithm_defs.h \

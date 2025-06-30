@@ -63,36 +63,49 @@ item i_data 2 50 36 0
 
 new_orders
 3
-new_orders no_o_id 0 4 0 0
-new_orders no_d_id 0 4 4 0
+new_orders no_o_id 0 4 0 1
+new_orders no_d_id 0 4 4 1
+new_orders no_w_id 0 4 8 1
+1
+new_orders 12 3
 new_orders no_w_id 0 4 8 0
-0
+new_orders no_d_id 0 4 4 0
+new_orders no_o_id 0 4 0 0
 
 order_line
 10
-order_line ol_o_id 0 4 0 0
-order_line ol_d_id 0 4 4 0
-order_line ol_w_id 0 4 8 0
-order_line ol_number 0 4 12 0
+order_line ol_o_id 0 4 0 1
+order_line ol_d_id 0 4 4 1
+order_line ol_w_id 0 4 8 1
+order_line ol_number 0 4 12 1
 order_line ol_i_id 0 4 16 0
 order_line ol_supply_w_id 0 4 20 0
 order_line ol_delivery_d 2 19 24 0
 order_line ol_quantity 0 4 43 0
 order_line ol_amount 1 4 47 0
 order_line ol_dist_info 2 24 51 0
-0
+1
+order_line 16 4
+order_line ol_w_id 0 4 8 0
+order_line ol_d_id 0 4 4 0
+order_line ol_o_id 0 4 0 0
+order_line ol_number 0 4 12 0
 
 orders
 8
-orders o_id 0 4 0 0
-orders o_d_id 0 4 4 0
-orders o_w_id 0 4 8 0
+orders o_id 0 4 0 1
+orders o_d_id 0 4 4 1
+orders o_w_id 0 4 8 1
 orders o_c_id 0 4 12 0
 orders o_entry_d 2 19 16 0
 orders o_carrier_id 0 4 35 0
 orders o_ol_cnt 0 4 39 0
 orders o_all_local 0 4 43 0
-0
+1
+orders 12 3
+orders o_w_id 0 4 8 0
+orders o_d_id 0 4 4 0
+orders o_id 0 4 0 0
 
 stock
 17
