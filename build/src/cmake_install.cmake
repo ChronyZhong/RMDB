@@ -1,4 +1,4 @@
-# Install script for directory: /home/zry/rmdb/src
+# Install script for directory: /home/zry/db2025/src
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -44,66 +44,66 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/zry/rmdb/build/src/analyze/cmake_install.cmake")
+  include("/home/zry/db2025/build/src/analyze/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/zry/rmdb/build/src/record/cmake_install.cmake")
+  include("/home/zry/db2025/build/src/record/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/zry/rmdb/build/src/index/cmake_install.cmake")
+  include("/home/zry/db2025/build/src/index/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/zry/rmdb/build/src/system/cmake_install.cmake")
+  include("/home/zry/db2025/build/src/system/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/zry/rmdb/build/src/execution/cmake_install.cmake")
+  include("/home/zry/db2025/build/src/execution/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/zry/rmdb/build/src/parser/cmake_install.cmake")
+  include("/home/zry/db2025/build/src/parser/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/zry/rmdb/build/src/optimizer/cmake_install.cmake")
+  include("/home/zry/db2025/build/src/optimizer/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/zry/rmdb/build/src/storage/cmake_install.cmake")
+  include("/home/zry/db2025/build/src/storage/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/zry/rmdb/build/src/common/cmake_install.cmake")
+  include("/home/zry/db2025/build/src/common/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/zry/rmdb/build/src/replacer/cmake_install.cmake")
+  include("/home/zry/db2025/build/src/replacer/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/zry/rmdb/build/src/transaction/cmake_install.cmake")
+  include("/home/zry/db2025/build/src/transaction/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/zry/rmdb/build/src/recovery/cmake_install.cmake")
+  include("/home/zry/db2025/build/src/recovery/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/zry/rmdb/build/src/test/cmake_install.cmake")
+  include("/home/zry/db2025/build/src/test/cmake_install.cmake")
 endif()
 

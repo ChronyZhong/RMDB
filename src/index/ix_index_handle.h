@@ -277,7 +277,18 @@ private:
     // 辅助函数
     void update_root_page_no(page_id_t root) { file_hdr_->root_page_ = root; }
 
-    bool is_empty() const { return file_hdr_->root_page_ == IX_NO_PAGE; }
+    bool is_empty() const
+    {
+        if (file_hdr_->root_page_ == IX_NO_PAGE)
+        {
+            return true;
+        }
+        // 检查根节点是否真的为空
+        auto root = fetch_node(file_hdr_->root_page_);
+        bool empty = (root->get_size() == 0);
+        buffer_pool_manager_->unpin_page(root->get_page_id(), false);
+        return empty;
+    }
 
     // for get/create node
     std::shared_ptr<IxNodeHandle> fetch_node(int page_no) const;

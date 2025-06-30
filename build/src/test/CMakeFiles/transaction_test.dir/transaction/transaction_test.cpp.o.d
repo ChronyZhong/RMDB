@@ -1,5 +1,5 @@
 src/test/CMakeFiles/transaction_test.dir/transaction/transaction_test.cpp.o: \
- /home/zry/rmdb/src/test/transaction/transaction_test.cpp \
+ /home/zry/db2025/src/test/transaction/transaction_test.cpp \
  /usr/include/stdc-predef.h /usr/include/netdb.h /usr/include/features.h \
  /usr/include/features-time64.h \
  /usr/include/x86_64-linux-gnu/bits/wordsize.h \

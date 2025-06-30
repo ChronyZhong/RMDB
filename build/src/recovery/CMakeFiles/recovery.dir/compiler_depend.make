@@ -273,7 +273,8 @@ src/recovery/CMakeFiles/recovery.dir/log_manager.cpp.o: ../src/recovery/log_mana
   ../src/storage/rwlatch.h \
   /usr/include/c++/11/shared_mutex \
   ../src/replacer/lru_replacer.h \
-  ../src/replacer/replacer.h
+  ../src/replacer/replacer.h \
+  ../src/storage/page_guard.h
 
 src/recovery/CMakeFiles/recovery.dir/log_recovery.cpp.o: ../src/recovery/log_recovery.cpp \
   /usr/include/stdc-predef.h \
@@ -549,6 +550,7 @@ src/recovery/CMakeFiles/recovery.dir/log_recovery.cpp.o: ../src/recovery/log_rec
   /usr/include/c++/11/shared_mutex \
   ../src/replacer/lru_replacer.h \
   ../src/replacer/replacer.h \
+  ../src/storage/page_guard.h \
   ../src/system/sm_manager.h \
   ../src/index/ix.h \
   ../src/index/ix_scan.h \
@@ -590,8 +592,9 @@ src/recovery/CMakeFiles/recovery.dir/log_recovery.cpp.o: ../src/recovery/log_rec
   /usr/include/c++/11/bits/stl_multiset.h \
   ../src/parser/ast.h \
   ../src/transaction/txn_defs.h \
-  ../src/storage/page_guard.h \
   ../src/index/ix_manager.h \
+  /usr/include/c++/11/sstream \
+  /usr/include/c++/11/bits/sstream.tcc \
   ../src/system/sm_meta.h \
   /usr/include/c++/11/algorithm \
   /usr/include/c++/11/bits/stl_algo.h \
@@ -618,6 +621,8 @@ src/recovery/CMakeFiles/recovery.dir/log_recovery.cpp.o: ../src/recovery/log_rec
 /usr/include/c++/11/algorithm:
 
 ../src/system/sm_meta.h:
+
+/usr/include/c++/11/sstream:
 
 ../src/parser/ast.h:
 
@@ -902,6 +907,8 @@ src/recovery/CMakeFiles/recovery.dir/log_recovery.cpp.o: ../src/recovery/log_rec
 /usr/include/c++/11/thread:
 
 /usr/include/c++/11/ratio:
+
+/usr/include/c++/11/bits/sstream.tcc:
 
 /usr/include/c++/11/new:
 

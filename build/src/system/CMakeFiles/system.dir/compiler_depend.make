@@ -275,6 +275,7 @@ src/system/CMakeFiles/system.dir/sm_manager.cpp.o: ../src/system/sm_manager.cpp 
   /usr/include/c++/11/mutex \
   /usr/include/c++/11/bits/unique_lock.h \
   ../src/replacer/replacer.h \
+  ../src/storage/page_guard.h \
   ../src/index/ix_index_handle.h \
   /usr/include/c++/11/optional \
   /usr/include/readline/readline.h \
@@ -313,8 +314,9 @@ src/system/CMakeFiles/system.dir/sm_manager.cpp.o: ../src/system/sm_manager.cpp 
   ../src/parser/ast.h \
   ../src/record/rm_defs.h \
   ../src/transaction/txn_defs.h \
-  ../src/storage/page_guard.h \
   ../src/index/ix_manager.h \
+  /usr/include/c++/11/sstream \
+  /usr/include/c++/11/bits/sstream.tcc \
   ../src/system/sm_meta.h \
   /usr/include/c++/11/algorithm \
   /usr/include/c++/11/bits/stl_algo.h \
@@ -346,12 +348,8 @@ src/system/CMakeFiles/system.dir/sm_manager.cpp.o: ../src/system/sm_manager.cpp 
   /usr/include/libintl.h \
   /usr/include/c++/11/bits/locale_facets_nonio.tcc \
   /usr/include/c++/11/bits/locale_conv.h \
-  /usr/include/c++/11/bits/quoted_string.h \
-  /usr/include/c++/11/sstream \
-  /usr/include/c++/11/bits/sstream.tcc
+  /usr/include/c++/11/bits/quoted_string.h
 
-
-/usr/include/c++/11/sstream:
 
 /usr/include/c++/11/bits/quoted_string.h:
 
@@ -380,6 +378,8 @@ src/system/CMakeFiles/system.dir/sm_manager.cpp.o: ../src/system/sm_manager.cpp 
 /usr/include/c++/11/algorithm:
 
 ../src/system/sm_meta.h:
+
+/usr/include/c++/11/sstream:
 
 ../src/parser/ast.h:
 

@@ -1,6 +1,6 @@
 src/parser/CMakeFiles/parser.dir/yacc.tab.cpp.o: \
- /home/zry/rmdb/src/parser/yacc.tab.cpp /usr/include/stdc-predef.h \
- /home/zry/rmdb/src/parser/ast.h /usr/include/c++/11/vector \
+ /home/zry/db2025/src/parser/yacc.tab.cpp /usr/include/stdc-predef.h \
+ /home/zry/db2025/src/parser/ast.h /usr/include/c++/11/vector \
  /usr/include/c++/11/bits/stl_algobase.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \
@@ -154,7 +154,7 @@ src/parser/CMakeFiles/parser.dir/yacc.tab.cpp.o: \
  /usr/include/c++/11/backward/auto_ptr.h \
  /usr/include/c++/11/pstl/glue_memory_defs.h \
  /usr/include/c++/11/pstl/execution_defs.h \
- /home/zry/rmdb/src/parser/yacc.tab.h /usr/include/c++/11/iostream \
+ /home/zry/db2025/src/parser/yacc.tab.h /usr/include/c++/11/iostream \
  /usr/include/c++/11/ostream /usr/include/c++/11/ios \
  /usr/include/c++/11/bits/ios_base.h \
  /usr/include/c++/11/bits/locale_classes.h \

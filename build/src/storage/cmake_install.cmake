@@ -1,4 +1,4 @@
-# Install script for directory: /home/zry/rmdb/src/storage
+# Install script for directory: /home/zry/db2025/src/storage
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

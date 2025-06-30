@@ -462,7 +462,8 @@ src/storage/CMakeFiles/storage.dir/buffer_pool_manager.cpp.o: ../src/storage/buf
   ../src/replacer/lru_replacer.h \
   /usr/include/c++/11/mutex \
   /usr/include/c++/11/bits/unique_lock.h \
-  ../src/replacer/replacer.h
+  ../src/replacer/replacer.h \
+  ../src/storage/page_guard.h
 
 src/storage/CMakeFiles/storage.dir/disk_manager.cpp.o: ../src/storage/disk_manager.cpp \
   /usr/include/stdc-predef.h \
@@ -986,6 +987,7 @@ src/storage/CMakeFiles/storage.dir/page_guard.cpp.o: ../src/storage/page_guard.c
   /usr/include/c++/11/mutex \
   /usr/include/c++/11/bits/unique_lock.h \
   ../src/replacer/replacer.h \
+  ../src/storage/page_guard.h \
   ../src/storage/page_guard.h
 
 

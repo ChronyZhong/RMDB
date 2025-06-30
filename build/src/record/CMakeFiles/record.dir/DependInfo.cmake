@@ -8,17 +8,17 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/zry/rmdb/src/record/rm_file_handle.cpp" "src/record/CMakeFiles/record.dir/rm_file_handle.cpp.o" "gcc" "src/record/CMakeFiles/record.dir/rm_file_handle.cpp.o.d"
-  "/home/zry/rmdb/src/record/rm_scan.cpp" "src/record/CMakeFiles/record.dir/rm_scan.cpp.o" "gcc" "src/record/CMakeFiles/record.dir/rm_scan.cpp.o.d"
+  "/home/zry/db2025/src/record/rm_file_handle.cpp" "src/record/CMakeFiles/record.dir/rm_file_handle.cpp.o" "gcc" "src/record/CMakeFiles/record.dir/rm_file_handle.cpp.o.d"
+  "/home/zry/db2025/src/record/rm_scan.cpp" "src/record/CMakeFiles/record.dir/rm_scan.cpp.o" "gcc" "src/record/CMakeFiles/record.dir/rm_scan.cpp.o.d"
   )
 
 # Targets to which this target links.
 set(CMAKE_TARGET_LINKED_INFO_FILES
-  "/home/zry/rmdb/build/src/system/CMakeFiles/system.dir/DependInfo.cmake"
-  "/home/zry/rmdb/build/src/transaction/CMakeFiles/transaction.dir/DependInfo.cmake"
-  "/home/zry/rmdb/build/src/storage/CMakeFiles/storage.dir/DependInfo.cmake"
-  "/home/zry/rmdb/build/src/recovery/CMakeFiles/recovery.dir/DependInfo.cmake"
-  "/home/zry/rmdb/build/src/index/CMakeFiles/index.dir/DependInfo.cmake"
+  "/home/zry/db2025/build/src/system/CMakeFiles/system.dir/DependInfo.cmake"
+  "/home/zry/db2025/build/src/transaction/CMakeFiles/transaction.dir/DependInfo.cmake"
+  "/home/zry/db2025/build/src/storage/CMakeFiles/storage.dir/DependInfo.cmake"
+  "/home/zry/db2025/build/src/recovery/CMakeFiles/recovery.dir/DependInfo.cmake"
+  "/home/zry/db2025/build/src/index/CMakeFiles/index.dir/DependInfo.cmake"
   )
 
 # Fortran module output directory.

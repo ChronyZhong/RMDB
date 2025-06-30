@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/zry/rmdb
+CMAKE_SOURCE_DIR = /home/zry/db2025
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/zry/rmdb/build
+CMAKE_BINARY_DIR = /home/zry/db2025/build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -142,14 +142,14 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	cd /home/zry/rmdb/build && $(CMAKE_COMMAND) -E cmake_progress_start /home/zry/rmdb/build/CMakeFiles /home/zry/rmdb/build/src/test//CMakeFiles/progress.marks
-	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/test/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/zry/rmdb/build/CMakeFiles 0
+	cd /home/zry/db2025/build && $(CMAKE_COMMAND) -E cmake_progress_start /home/zry/db2025/build/CMakeFiles /home/zry/db2025/build/src/test//CMakeFiles/progress.marks
+	cd /home/zry/db2025/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/test/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/zry/db2025/build/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
 clean:
-	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/test/clean
+	cd /home/zry/db2025/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/test/clean
 .PHONY : clean
 
 # The main clean target
@@ -158,22 +158,22 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/test/preinstall
+	cd /home/zry/db2025/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/test/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/test/preinstall
+	cd /home/zry/db2025/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/test/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd /home/zry/rmdb/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
+	cd /home/zry/db2025/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 # Convenience name for target.
 src/test/CMakeFiles/transaction_test.dir/rule:
-	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/test/CMakeFiles/transaction_test.dir/rule
+	cd /home/zry/db2025/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/test/CMakeFiles/transaction_test.dir/rule
 .PHONY : src/test/CMakeFiles/transaction_test.dir/rule
 
 # Convenience name for target.
@@ -182,7 +182,7 @@ transaction_test: src/test/CMakeFiles/transaction_test.dir/rule
 
 # fast build rule for target.
 transaction_test/fast:
-	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f src/test/CMakeFiles/transaction_test.dir/build.make src/test/CMakeFiles/transaction_test.dir/build
+	cd /home/zry/db2025/build && $(MAKE) $(MAKESILENT) -f src/test/CMakeFiles/transaction_test.dir/build.make src/test/CMakeFiles/transaction_test.dir/build
 .PHONY : transaction_test/fast
 
 transaction/transaction_test.o: transaction/transaction_test.cpp.o
@@ -190,7 +190,7 @@ transaction/transaction_test.o: transaction/transaction_test.cpp.o
 
 # target to build an object file
 transaction/transaction_test.cpp.o:
-	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f src/test/CMakeFiles/transaction_test.dir/build.make src/test/CMakeFiles/transaction_test.dir/transaction/transaction_test.cpp.o
+	cd /home/zry/db2025/build && $(MAKE) $(MAKESILENT) -f src/test/CMakeFiles/transaction_test.dir/build.make src/test/CMakeFiles/transaction_test.dir/transaction/transaction_test.cpp.o
 .PHONY : transaction/transaction_test.cpp.o
 
 transaction/transaction_test.i: transaction/transaction_test.cpp.i
@@ -198,7 +198,7 @@ transaction/transaction_test.i: transaction/transaction_test.cpp.i
 
 # target to preprocess a source file
 transaction/transaction_test.cpp.i:
-	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f src/test/CMakeFiles/transaction_test.dir/build.make src/test/CMakeFiles/transaction_test.dir/transaction/transaction_test.cpp.i
+	cd /home/zry/db2025/build && $(MAKE) $(MAKESILENT) -f src/test/CMakeFiles/transaction_test.dir/build.make src/test/CMakeFiles/transaction_test.dir/transaction/transaction_test.cpp.i
 .PHONY : transaction/transaction_test.cpp.i
 
 transaction/transaction_test.s: transaction/transaction_test.cpp.s
@@ -206,7 +206,7 @@ transaction/transaction_test.s: transaction/transaction_test.cpp.s
 
 # target to generate assembly for a file
 transaction/transaction_test.cpp.s:
-	cd /home/zry/rmdb/build && $(MAKE) $(MAKESILENT) -f src/test/CMakeFiles/transaction_test.dir/build.make src/test/CMakeFiles/transaction_test.dir/transaction/transaction_test.cpp.s
+	cd /home/zry/db2025/build && $(MAKE) $(MAKESILENT) -f src/test/CMakeFiles/transaction_test.dir/build.make src/test/CMakeFiles/transaction_test.dir/transaction/transaction_test.cpp.s
 .PHONY : transaction/transaction_test.cpp.s
 
 # Help Target
@@ -237,6 +237,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd /home/zry/rmdb/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
+	cd /home/zry/db2025/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

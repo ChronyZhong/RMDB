@@ -1,4 +1,4 @@
-# Install script for directory: /home/zry/rmdb/src/parser
+# Install script for directory: /home/zry/db2025/src/parser
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

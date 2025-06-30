@@ -274,6 +274,7 @@ src/CMakeFiles/unit_test.dir/unit_test.cpp.o: ../src/unit_test.cpp \
   /usr/include/c++/11/mutex \
   /usr/include/c++/11/bits/unique_lock.h \
   ../src/replacer/replacer.h \
+  ../src/storage/page_guard.h \
   ../src/record/rm_manager.h \
   ../src/record/bitmap.h \
   /usr/include/c++/11/cinttypes \
@@ -605,6 +606,8 @@ src/CMakeFiles/unit_test.dir/unit_test.cpp.o: ../src/unit_test.cpp \
 ../src/storage/rwlatch.h:
 
 /usr/include/signal.h:
+
+../src/storage/page_guard.h:
 
 /usr/include/strings.h:
 

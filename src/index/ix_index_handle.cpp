@@ -256,13 +256,11 @@ Iid IxIndexHandle::leaf_begin() const
     return iid;
 }
 
-// fetch_node/create_node 适配 shared_ptr
 std::shared_ptr<IxNodeHandle> IxIndexHandle::fetch_node(int page_no) const
 {
-    auto *page = buffer_pool_manager_->fetch_page({fd_, page_no});
+    Page *page = buffer_pool_manager_->fetch_page(PageId{fd_, page_no});
     return std::make_shared<IxNodeHandle>(file_hdr_, page);
 }
-
 std::shared_ptr<IxNodeHandle> IxIndexHandle::create_node()
 {
     ++file_hdr_->num_pages_;

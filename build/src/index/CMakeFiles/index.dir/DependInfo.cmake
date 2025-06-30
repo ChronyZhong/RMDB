@@ -8,13 +8,13 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/zry/rmdb/src/index/ix_index_handle.cpp" "src/index/CMakeFiles/index.dir/ix_index_handle.cpp.o" "gcc" "src/index/CMakeFiles/index.dir/ix_index_handle.cpp.o.d"
-  "/home/zry/rmdb/src/index/ix_scan.cpp" "src/index/CMakeFiles/index.dir/ix_scan.cpp.o" "gcc" "src/index/CMakeFiles/index.dir/ix_scan.cpp.o.d"
+  "/home/zry/db2025/src/index/ix_index_handle.cpp" "src/index/CMakeFiles/index.dir/ix_index_handle.cpp.o" "gcc" "src/index/CMakeFiles/index.dir/ix_index_handle.cpp.o.d"
+  "/home/zry/db2025/src/index/ix_scan.cpp" "src/index/CMakeFiles/index.dir/ix_scan.cpp.o" "gcc" "src/index/CMakeFiles/index.dir/ix_scan.cpp.o.d"
   )
 
 # Targets to which this target links.
 set(CMAKE_TARGET_LINKED_INFO_FILES
-  "/home/zry/rmdb/build/src/storage/CMakeFiles/storage.dir/DependInfo.cmake"
+  "/home/zry/db2025/build/src/storage/CMakeFiles/storage.dir/DependInfo.cmake"
   )
 
 # Fortran module output directory.

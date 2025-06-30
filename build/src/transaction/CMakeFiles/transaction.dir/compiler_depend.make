@@ -302,6 +302,7 @@ src/transaction/CMakeFiles/transaction.dir/concurrency/lock_manager.cpp.o: ../sr
   /usr/include/c++/11/shared_mutex \
   ../src/replacer/lru_replacer.h \
   ../src/replacer/replacer.h \
+  ../src/storage/page_guard.h \
   ../src/transaction/txn_defs.h
 
 src/transaction/CMakeFiles/transaction.dir/transaction_manager.cpp.o: ../src/transaction/transaction_manager.cpp \
@@ -611,6 +612,7 @@ src/transaction/CMakeFiles/transaction.dir/transaction_manager.cpp.o: ../src/tra
   /usr/include/c++/11/mutex \
   /usr/include/c++/11/bits/unique_lock.h \
   ../src/replacer/replacer.h \
+  ../src/storage/page_guard.h \
   ../src/transaction/txn_defs.h \
   ../src/transaction/watermark.h \
   ../src/recovery/log_manager.h \
@@ -628,8 +630,9 @@ src/transaction/CMakeFiles/transaction.dir/transaction_manager.cpp.o: ../src/tra
   /usr/include/readline/keymaps.h \
   /usr/include/readline/chardefs.h \
   /usr/include/readline/tilde.h \
-  ../src/storage/page_guard.h \
   ../src/index/ix_manager.h \
+  /usr/include/c++/11/sstream \
+  /usr/include/c++/11/bits/sstream.tcc \
   ../src/system/sm_meta.h \
   /usr/include/c++/11/algorithm \
   /usr/include/c++/11/pstl/glue_algorithm_defs.h \
@@ -941,6 +944,7 @@ src/transaction/CMakeFiles/transaction.dir/watermark.cpp.o: ../src/transaction/w
   /usr/include/c++/11/mutex \
   /usr/include/c++/11/bits/unique_lock.h \
   ../src/replacer/replacer.h \
+  ../src/storage/page_guard.h \
   ../src/transaction/txn_defs.h
 
 
@@ -955,6 +959,8 @@ src/transaction/CMakeFiles/transaction.dir/watermark.cpp.o: ../src/transaction/w
 /usr/include/c++/11/algorithm:
 
 ../src/system/sm_meta.h:
+
+/usr/include/c++/11/sstream:
 
 ../src/record/bitmap.h:
 
@@ -1153,6 +1159,8 @@ src/transaction/CMakeFiles/transaction.dir/watermark.cpp.o: ../src/transaction/w
 /usr/include/c++/11/bits/exception_defines.h:
 
 /usr/include/c++/11/atomic:
+
+/usr/include/c++/11/bits/sstream.tcc:
 
 /usr/include/c++/11/new:
 

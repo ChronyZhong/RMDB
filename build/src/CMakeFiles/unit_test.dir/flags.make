@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/zry/rmdb/src -isystem /home/zry/rmdb/deps/googletest/googletest/include -isystem /home/zry/rmdb/deps/googletest/googletest
+CXX_INCLUDES = -I/home/zry/db2025/src -isystem /home/zry/db2025/deps/googletest/googletest/include -isystem /home/zry/db2025/deps/googletest/googletest
 
 CXX_FLAGS = -Wall -O0 -g -ggdb3 -std=gnu++17
 

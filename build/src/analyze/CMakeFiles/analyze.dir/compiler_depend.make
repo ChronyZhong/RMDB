@@ -295,6 +295,7 @@ src/analyze/CMakeFiles/analyze.dir/analyze.cpp.o: ../src/analyze/analyze.cpp \
   /usr/include/c++/11/mutex \
   /usr/include/c++/11/bits/unique_lock.h \
   ../src/replacer/replacer.h \
+  ../src/storage/page_guard.h \
   ../src/index/ix_index_handle.h \
   /usr/include/c++/11/optional \
   /usr/include/readline/readline.h \
@@ -319,6 +320,8 @@ src/analyze/CMakeFiles/analyze.dir/analyze.cpp.o: ../src/analyze/analyze.cpp \
   ../src/record/rm_defs.h \
   ../src/transaction/txn_defs.h \
   ../src/index/ix_manager.h \
+  /usr/include/c++/11/sstream \
+  /usr/include/c++/11/bits/sstream.tcc \
   ../src/system/sm_meta.h \
   /usr/include/c++/11/algorithm \
   /usr/include/c++/11/bits/stl_algo.h \
@@ -351,6 +354,8 @@ src/analyze/CMakeFiles/analyze.dir/analyze.cpp.o: ../src/analyze/analyze.cpp \
 /usr/include/c++/11/algorithm:
 
 ../src/system/sm_meta.h:
+
+/usr/include/c++/11/sstream:
 
 /usr/include/c++/11/bits/stl_multiset.h:
 
@@ -454,6 +459,8 @@ src/analyze/CMakeFiles/analyze.dir/analyze.cpp.o: ../src/analyze/analyze.cpp \
 
 /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
 
+../src/storage/page_guard.h:
+
 /usr/include/strings.h:
 
 /usr/include/linux/stddef.h:
@@ -553,6 +560,8 @@ src/analyze/CMakeFiles/analyze.dir/analyze.cpp.o: ../src/analyze/analyze.cpp \
 /usr/include/c++/11/streambuf:
 
 /usr/include/c++/11/array:
+
+/usr/include/c++/11/bits/sstream.tcc:
 
 /usr/include/c++/11/new:
 

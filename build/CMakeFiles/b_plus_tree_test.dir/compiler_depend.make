@@ -398,6 +398,7 @@ CMakeFiles/b_plus_tree_test.dir/src/test/index/b_plus_tree_concurrent_test_full.
   /usr/include/c++/11/shared_mutex \
   ../src/replacer/lru_replacer.h \
   ../src/replacer/replacer.h \
+  ../src/storage/page_guard.h \
   ../src/index/ix_index_handle.h \
   /usr/include/readline/readline.h \
   /usr/include/readline/rlstdc.h \
@@ -415,7 +416,6 @@ CMakeFiles/b_plus_tree_test.dir/src/test/index/b_plus_tree_concurrent_test_full.
   ../src/parser/ast.h \
   ../src/record/rm_defs.h \
   ../src/transaction/txn_defs.h \
-  ../src/storage/page_guard.h \
   ../src/index/ix_manager.h \
   ../src/system/sm_meta.h \
   /usr/include/c++/11/algorithm \

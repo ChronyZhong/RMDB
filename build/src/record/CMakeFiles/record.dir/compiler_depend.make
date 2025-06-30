@@ -305,6 +305,7 @@ src/record/CMakeFiles/record.dir/rm_file_handle.cpp.o: ../src/record/rm_file_han
   /usr/include/c++/11/mutex \
   /usr/include/c++/11/bits/unique_lock.h \
   ../src/replacer/replacer.h \
+  ../src/storage/page_guard.h \
   ../src/transaction/txn_defs.h \
   ../src/transaction/concurrency/lock_manager.h \
   /usr/include/c++/11/condition_variable \
@@ -583,6 +584,7 @@ src/record/CMakeFiles/record.dir/rm_scan.cpp.o: ../src/record/rm_scan.cpp \
   /usr/include/c++/11/mutex \
   /usr/include/c++/11/bits/unique_lock.h \
   ../src/replacer/replacer.h \
+  ../src/storage/page_guard.h \
   ../src/record/rm_file_handle.h \
   /usr/include/c++/11/memory \
   /usr/include/c++/11/bits/stl_tempbuf.h \
@@ -722,6 +724,8 @@ src/record/CMakeFiles/record.dir/rm_scan.cpp.o: ../src/record/rm_scan.cpp \
 /usr/include/pthread.h:
 
 /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
+
+../src/storage/page_guard.h:
 
 /usr/include/strings.h:
 

@@ -280,6 +280,7 @@ src/index/CMakeFiles/index.dir/ix_index_handle.cpp.o: ../src/index/ix_index_hand
   /usr/include/c++/11/mutex \
   /usr/include/c++/11/bits/unique_lock.h \
   ../src/replacer/replacer.h \
+  ../src/storage/page_guard.h \
   ../src/transaction/transaction.h \
   /usr/include/c++/11/deque \
   /usr/include/c++/11/bits/stl_deque.h \
@@ -310,7 +311,6 @@ src/index/CMakeFiles/index.dir/ix_index_handle.cpp.o: ../src/index/ix_index_hand
   ../src/parser/ast.h \
   ../src/record/rm_defs.h \
   ../src/transaction/txn_defs.h \
-  ../src/storage/page_guard.h \
   ../src/index/ix_scan.h
 
 src/index/CMakeFiles/index.dir/ix_scan.cpp.o: ../src/index/ix_scan.cpp \
@@ -585,6 +585,7 @@ src/index/CMakeFiles/index.dir/ix_scan.cpp.o: ../src/index/ix_scan.cpp \
   /usr/include/c++/11/mutex \
   /usr/include/c++/11/bits/unique_lock.h \
   ../src/replacer/replacer.h \
+  ../src/storage/page_guard.h \
   ../src/index/ix_index_handle.h \
   /usr/include/c++/11/optional \
   /usr/include/readline/readline.h \
@@ -622,8 +623,7 @@ src/index/CMakeFiles/index.dir/ix_scan.cpp.o: ../src/index/ix_scan.cpp \
   /usr/include/c++/11/bits/stl_multiset.h \
   ../src/parser/ast.h \
   ../src/record/rm_defs.h \
-  ../src/transaction/txn_defs.h \
-  ../src/storage/page_guard.h
+  ../src/transaction/txn_defs.h
 
 
 ../src/index/ix_scan.h:

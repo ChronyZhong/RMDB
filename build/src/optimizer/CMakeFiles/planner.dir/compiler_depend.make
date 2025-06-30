@@ -291,6 +291,7 @@ src/optimizer/CMakeFiles/planner.dir/planner.cpp.o: ../src/optimizer/planner.cpp
   /usr/include/c++/11/mutex \
   /usr/include/c++/11/bits/unique_lock.h \
   ../src/replacer/replacer.h \
+  ../src/storage/page_guard.h \
   ../src/record/rm_manager.h \
   ../src/record/bitmap.h \
   /usr/include/c++/11/cinttypes \
@@ -329,8 +330,9 @@ src/optimizer/CMakeFiles/planner.dir/planner.cpp.o: ../src/optimizer/planner.cpp
   /usr/include/readline/keymaps.h \
   /usr/include/readline/chardefs.h \
   /usr/include/readline/tilde.h \
-  ../src/storage/page_guard.h \
   ../src/index/ix_manager.h \
+  /usr/include/c++/11/sstream \
+  /usr/include/c++/11/bits/sstream.tcc \
   ../src/system/sm_meta.h \
   /usr/include/c++/11/algorithm \
   /usr/include/c++/11/bits/stl_algo.h \
@@ -367,12 +369,8 @@ src/optimizer/CMakeFiles/planner.dir/planner.cpp.o: ../src/optimizer/planner.cpp
   /usr/include/libintl.h \
   /usr/include/c++/11/bits/locale_facets_nonio.tcc \
   /usr/include/c++/11/bits/locale_conv.h \
-  /usr/include/c++/11/bits/quoted_string.h \
-  /usr/include/c++/11/sstream \
-  /usr/include/c++/11/bits/sstream.tcc
+  /usr/include/c++/11/bits/quoted_string.h
 
-
-/usr/include/c++/11/sstream:
 
 /usr/include/c++/11/bits/quoted_string.h:
 
@@ -409,6 +407,8 @@ src/optimizer/CMakeFiles/planner.dir/planner.cpp.o: ../src/optimizer/planner.cpp
 /usr/include/c++/11/algorithm:
 
 ../src/system/sm_meta.h:
+
+/usr/include/c++/11/sstream:
 
 /usr/include/readline/rltypedefs.h:
 
