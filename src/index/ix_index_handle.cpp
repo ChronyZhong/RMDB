@@ -199,7 +199,6 @@ IxIndexHandle::IxIndexHandle(DiskManager *disk_manager, BufferPoolManager *buffe
     disk_manager_->set_fd2pageno(fd, now_page_no + 1);
 }
 
-// ========== 以下为 shared_ptr 风格重构 ========== //
 
 // 释放所有在事务中加锁的页面
 void IxIndexHandle::release_all_index_latch_page(Transaction *transaction)
@@ -657,6 +656,11 @@ bool IxIndexHandle::adjust_root(std::shared_ptr<IxNodeHandle> &old_root_node)
  */
 page_id_t IxIndexHandle::insert_entry(const char *key, const Rid &value, Transaction *transaction)
 {
+    // 唯一性约束检查：如果key已存在，抛出异常
+    std::vector<Rid> exist_rids;
+    if (get_value(key, &exist_rids, transaction)) {
+        throw NonUniqueIndexError("", {}); // 可根据需要传入表名和列名
+    }
     auto [leaf_node, is_root_locked] = find_leaf_page(key, Operation::INSERT, transaction, false);
     int old_size = leaf_node->get_size();
     const auto &[new_size, pos] = leaf_node->insert(key, value);
@@ -666,7 +670,7 @@ page_id_t IxIndexHandle::insert_entry(const char *key, const Rid &value, Transac
             root_latch_.unlock();
         release_all_index_latch_page(transaction);
         leaf_node->page->WUnlatch();
-        buffer_pool_manager_->unpin_page(leaf_node->page->get_page_id(), false);
+        buffer_pool_manager_->unpin_page(leaf_node->get_page_id(), false);
         return IX_NO_PAGE;
     }
     if (pos == 0)
@@ -785,4 +789,14 @@ Iid IxIndexHandle::upper_bound(const char *key) {
     leaf_node->page->RUnlatch();
     buffer_pool_manager_->unpin_page(leaf_node->get_page_id(), false);
     return iid;
+}
+
+// 检查 key 是否唯一，如果唯一返回 true，否则返回 false，并将已存在的 rid 赋值给 value
+bool IxIndexHandle::is_unique(const char *key, Rid &value, Transaction *transaction) {
+    std::vector<Rid> result;
+    if (get_value(key, &result, transaction)) {
+        value = result[0];
+        return false;
+    }
+    return true;
 }

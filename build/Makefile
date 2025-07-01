@@ -172,17 +172,17 @@ depend:
 .PHONY : depend
 
 #=============================================================================
-# Target rules for targets named b_plus_tree_test
+# Target rules for targets named b_plus_tree_insert_test
 
 # Build rule for target.
-b_plus_tree_test: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 b_plus_tree_test
-.PHONY : b_plus_tree_test
+b_plus_tree_insert_test: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 b_plus_tree_insert_test
+.PHONY : b_plus_tree_insert_test
 
 # fast build rule for target.
-b_plus_tree_test/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/b_plus_tree_test.dir/build.make CMakeFiles/b_plus_tree_test.dir/build
-.PHONY : b_plus_tree_test/fast
+b_plus_tree_insert_test/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/b_plus_tree_insert_test.dir/build.make CMakeFiles/b_plus_tree_insert_test.dir/build
+.PHONY : b_plus_tree_insert_test/fast
 
 #=============================================================================
 # Target rules for targets named rmdb
@@ -457,29 +457,29 @@ gtest_main/fast:
 	$(MAKE) $(MAKESILENT) -f deps/googletest/googletest/CMakeFiles/gtest_main.dir/build.make deps/googletest/googletest/CMakeFiles/gtest_main.dir/build
 .PHONY : gtest_main/fast
 
-src/test/index/b_plus_tree_concurrent_test_full.o: src/test/index/b_plus_tree_concurrent_test_full.cpp.o
-.PHONY : src/test/index/b_plus_tree_concurrent_test_full.o
+src/test/index/b_plus_tree_insert_test.o: src/test/index/b_plus_tree_insert_test.cpp.o
+.PHONY : src/test/index/b_plus_tree_insert_test.o
 
 # target to build an object file
-src/test/index/b_plus_tree_concurrent_test_full.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/b_plus_tree_test.dir/build.make CMakeFiles/b_plus_tree_test.dir/src/test/index/b_plus_tree_concurrent_test_full.cpp.o
-.PHONY : src/test/index/b_plus_tree_concurrent_test_full.cpp.o
+src/test/index/b_plus_tree_insert_test.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/b_plus_tree_insert_test.dir/build.make CMakeFiles/b_plus_tree_insert_test.dir/src/test/index/b_plus_tree_insert_test.cpp.o
+.PHONY : src/test/index/b_plus_tree_insert_test.cpp.o
 
-src/test/index/b_plus_tree_concurrent_test_full.i: src/test/index/b_plus_tree_concurrent_test_full.cpp.i
-.PHONY : src/test/index/b_plus_tree_concurrent_test_full.i
+src/test/index/b_plus_tree_insert_test.i: src/test/index/b_plus_tree_insert_test.cpp.i
+.PHONY : src/test/index/b_plus_tree_insert_test.i
 
 # target to preprocess a source file
-src/test/index/b_plus_tree_concurrent_test_full.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/b_plus_tree_test.dir/build.make CMakeFiles/b_plus_tree_test.dir/src/test/index/b_plus_tree_concurrent_test_full.cpp.i
-.PHONY : src/test/index/b_plus_tree_concurrent_test_full.cpp.i
+src/test/index/b_plus_tree_insert_test.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/b_plus_tree_insert_test.dir/build.make CMakeFiles/b_plus_tree_insert_test.dir/src/test/index/b_plus_tree_insert_test.cpp.i
+.PHONY : src/test/index/b_plus_tree_insert_test.cpp.i
 
-src/test/index/b_plus_tree_concurrent_test_full.s: src/test/index/b_plus_tree_concurrent_test_full.cpp.s
-.PHONY : src/test/index/b_plus_tree_concurrent_test_full.s
+src/test/index/b_plus_tree_insert_test.s: src/test/index/b_plus_tree_insert_test.cpp.s
+.PHONY : src/test/index/b_plus_tree_insert_test.s
 
 # target to generate assembly for a file
-src/test/index/b_plus_tree_concurrent_test_full.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/b_plus_tree_test.dir/build.make CMakeFiles/b_plus_tree_test.dir/src/test/index/b_plus_tree_concurrent_test_full.cpp.s
-.PHONY : src/test/index/b_plus_tree_concurrent_test_full.cpp.s
+src/test/index/b_plus_tree_insert_test.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/b_plus_tree_insert_test.dir/build.make CMakeFiles/b_plus_tree_insert_test.dir/src/test/index/b_plus_tree_insert_test.cpp.s
+.PHONY : src/test/index/b_plus_tree_insert_test.cpp.s
 
 # Help Target
 help:
@@ -495,7 +495,7 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... test"
 	@echo "... analyze"
-	@echo "... b_plus_tree_test"
+	@echo "... b_plus_tree_insert_test"
 	@echo "... execution"
 	@echo "... gmock"
 	@echo "... gmock_main"
@@ -516,9 +516,9 @@ help:
 	@echo "... transaction"
 	@echo "... transaction_test"
 	@echo "... unit_test"
-	@echo "... src/test/index/b_plus_tree_concurrent_test_full.o"
-	@echo "... src/test/index/b_plus_tree_concurrent_test_full.i"
-	@echo "... src/test/index/b_plus_tree_concurrent_test_full.s"
+	@echo "... src/test/index/b_plus_tree_insert_test.o"
+	@echo "... src/test/index/b_plus_tree_insert_test.i"
+	@echo "... src/test/index/b_plus_tree_insert_test.s"
 .PHONY : help
 
 

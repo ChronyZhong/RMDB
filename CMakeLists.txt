@@ -18,10 +18,10 @@ enable_testing()
 add_subdirectory(src)
 add_subdirectory(deps)
 
-add_executable(b_plus_tree_test
-    src/test/index/b_plus_tree_concurrent_test_full.cpp
+add_executable(b_plus_tree_insert_test
+    src/test/index/b_plus_tree_insert_test.cpp
 )
-target_link_libraries(b_plus_tree_test
+target_link_libraries(b_plus_tree_insert_test
     index
     storage
     system

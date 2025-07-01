@@ -8,7 +8,7 @@
             "name": "b_plus_tree_insert_test",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/bin/b_plus_tree_insert_test",
+            "program": "${workspaceFolder}/build/bin/b_plus_tree_i nsert_test",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}/build",

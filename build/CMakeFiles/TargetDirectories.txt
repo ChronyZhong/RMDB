@@ -1,4 +1,4 @@
-/home/zry/db2025/build/CMakeFiles/b_plus_tree_test.dir
+/home/zry/db2025/build/CMakeFiles/b_plus_tree_insert_test.dir
 /home/zry/db2025/build/CMakeFiles/test.dir
 /home/zry/db2025/build/CMakeFiles/edit_cache.dir
 /home/zry/db2025/build/CMakeFiles/rebuild_cache.dir
