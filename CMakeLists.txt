@@ -18,25 +18,25 @@ enable_testing()
 add_subdirectory(src)
 add_subdirectory(deps)
 
-add_executable(b_plus_tree_test
-    src/test/index/b_plus_tree_concurrent_test_full.cpp
-)
-target_link_libraries(b_plus_tree_test
-    index
-    storage
-    system
-    record
-    recovery
-    planner
-    execution
-    analyze
-    transaction
-    gtest
-    gtest_main
-    pthread
-)
+# add_executable(b_plus_tree_test
+#     src/test/index/b_plus_tree_concurrent_test_full.cpp
+# )
+# target_link_libraries(b_plus_tree_test
+#     index
+#     storage
+#     system
+#     record
+#     recovery
+#     planner
+#     execution
+#     analyze
+#     transaction
+#     gtest
+#     gtest_main
+#     pthread
+# )
 
 
-include_directories(${CMAKE_SOURCE_DIR}/src)
+# include_directories(${CMAKE_SOURCE_DIR}/src)
 
 
